@@ -692,6 +692,7 @@ InitBmps PROC
 	PUSH BQUEEN
 	PUSH BKING
 
+	MOV edi, OFFSET imgPath
 	initBMPLoop:
 	POP eax		; Get piece ASCII
 	PUSH ecx	; Save ecx, syscalls change val
@@ -699,12 +700,20 @@ InitBmps PROC
 	MOV esi, eax
 	DEC esi
 	INVOKE LoadImageA,			NULL,\							; hInst
-								imgNames[esi * TYPE DWORD],\	; lpszName
+								edi,\							; lpszName
 								IMAGE_BITMAP,\					; uType
 								sqrLen,\						; cxDesired
 								sqrLen,\						; cyDesired
 								LR_LOADFROMFILE					; fuLoad
 	MOV hBMP[esi * TYPE DWORD], eax
+
+	PUSH eax
+	PUSH ecx
+	XOR eax, eax
+	MOV ecx, -1
+	REPNZ SCASB
+	POP ecx
+	POP eax
 
 	INVOKE CreateCompatibleDC,	NULL							; hDC
 	MOV hPieceDC[esi * TYPE DWORD], eax

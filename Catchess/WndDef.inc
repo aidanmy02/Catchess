@@ -15,6 +15,7 @@ IMG_BB EQU 10
 IMG_BQ EQU 11
 IMG_BK EQU 12
 
+.data
 ; Piece BMP Images Paths
 imgPath BYTE "Pieces\white_pawn.bmp", 0
 		BYTE "Pieces\white_rook.bmp", 0
