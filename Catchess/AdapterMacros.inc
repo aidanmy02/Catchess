@@ -36,8 +36,12 @@ wndToBoardImg MACRO imgCode
 ; @ Params:		imgCode:	the code for the image of the piece
 ; @ Result:		al:			piece code
 	PUSH esi
+	PUSH ebp
+	PUSH imgCode
+	POP ebp
 	MOV esi, OFFSET pcImgAdapt
-	MOV al, [esi + imgCode]
+	MOV al, [esi + ebp]
+	POP ebp
 	POP esi
 ENDM
 
