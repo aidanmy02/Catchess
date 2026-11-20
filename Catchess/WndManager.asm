@@ -6,23 +6,6 @@ INCLUDE AdapterDef.inc
 
 WndProc PROTO, wpHWnd:DWORD, wpUMsg:DWORD, wpWParam:DWORD, wpLParam:DWORD
 
-; Structs
-; Source: http://learn.microsoft.com/en-us/windows/win32/api/winuser/ns-winuser-wndclassexa
-WNDCLASSEXA STRUCT
-	cbSize DWORD ?
-	style DWORD ?
-	lpfnWndProc DWORD ?
-	cbClsExtra DWORD ?
-	cbWndExtra DWORD ?
-	hInstance DWORD ?
-	hIcon DWORD ?
-	hCursor DWORD ?
-	hbrBackground DWORD ?
-	lpszMenuName DWORD ?
-	lpszClassName DWORD ?
-	hIconSm DWORD ?
-WNDCLASSEXA ENDS
-
 ; Source: https://learn.microsoft.com/en-us/windows/win32/api/windef/ns-windef-rect
 RECT STRUCT
 	left DWORD ?
