@@ -6,15 +6,7 @@ INCLUDE AdapterDef.inc
 
 WndProc PROTO, wpHWnd:DWORD, wpUMsg:DWORD, wpWParam:DWORD, wpLParam:DWORD
 
-; Source: https://learn.microsoft.com/en-us/previous-versions/ms961291(v=msdn.10)
-PAINTSTRUCT STRUCT
-	hdc DWORD ?
-	fErase DWORD NULL				; BOOL
-	rcPaint RECT <>					; RECT STRUCT
-	fRestore DWORD NULL				; BOOL, reserved
-	fIncUpdate DWORD NULL			; BOOL, reserved
-	rgbReserved BYTE 32 DUP(NULL)	; reserveD
-PAINTSTRUCT ENDS
+
 
 EXTERNDEF curHL:MOVESTRUCT
 EXTERNDEF prevHL:MOVESTRUCT
