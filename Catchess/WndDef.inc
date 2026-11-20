@@ -1,4 +1,6 @@
+; Constants
 SQRLEN EQU 60
+NUM_IMGS EQU 12
 
 ; Data for bitmap images of pieces
 ; Codes for piece array offsets
