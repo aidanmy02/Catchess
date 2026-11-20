@@ -6,14 +6,6 @@ INCLUDE AdapterDef.inc
 
 WndProc PROTO, wpHWnd:DWORD, wpUMsg:DWORD, wpWParam:DWORD, wpLParam:DWORD
 
-; Source: https://learn.microsoft.com/en-us/windows/win32/api/windef/ns-windef-rect
-RECT STRUCT
-	left DWORD ?
-	top DWORD ?
-	right DWORD ?
-	bottom DWORD ?
-RECT ENDS
-
 ; Source: https://learn.microsoft.com/en-us/previous-versions/ms961291(v=msdn.10)
 PAINTSTRUCT STRUCT
 	hdc DWORD ?

@@ -41,5 +41,13 @@ WNDCLASSEXA STRUCT
 	hIconSm DWORD ?
 WNDCLASSEXA ENDS
 
+; Source: https://learn.microsoft.com/en-us/windows/win32/api/windef/ns-windef-rect
+RECT STRUCT
+	left DWORD ?
+	top DWORD ?
+	right DWORD ?
+	bottom DWORD ?
+RECT ENDS
+
 ; For message passing
 EXTERNDEF wndAdapt:WNDMSG
