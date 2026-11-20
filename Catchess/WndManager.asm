@@ -359,6 +359,7 @@ WndProc PROC, hWnd:DWORD, wpUMsg:DWORD, wpWParam:DWORD, wpLParam:DWORD
 		CALL getImgOffset
 
 		MOV esi, eax
+		DEC esi
 		INVOKE TransparentBlt,	hdc,\							; hdcDest
 								(RECT PTR [edi]).left,\			; xoriginDest
 								(RECT PTR [edi]).top,\			; yoriginDest
@@ -737,6 +738,7 @@ InitBmps PROC
 	PUSH ecx	; Save ecx, syscalls change val
 	CALL GetImgOffset
 	MOV esi, eax
+	DEC esi
 	INVOKE LoadImageA,			NULL,\							; hInst
 								imgNames[esi * TYPE DWORD],\	; lpszName
 								IMAGE_BITMAP,\					; uType
