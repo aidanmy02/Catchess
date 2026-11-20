@@ -35,7 +35,10 @@ ENDM
 wndToBoardImg MACRO imgCode
 ; @ Params:		imgCode:	the code for the image of the piece
 ; @ Result:		al:			piece code
-
+	PUSH esi
+	MOV esi, OFFSET pcImgAdapt
+	MOV al, [esi + imgCode]
+	POP esi
 ENDM
 
 ; @ Description: Converts a wnd color code a board sqrColor code
@@ -53,7 +56,7 @@ boardToWndBc MACRO
 ENDM
 
 ; @ Description: Converts an image code to a piece code
-boardToWndPc MACRO
+boardToWndPc MACRO pcCode
 ; @ Params:		eax:	piece code
 ; @ Result:		al:		image code
 
