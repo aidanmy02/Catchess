@@ -1,5 +1,6 @@
 SQRLEN EQU 60
 
+; Data for bitmap images of pieces
 ; Codes for piece array offsets
 IMG_WP EQU 1
 IMG_WR EQU 2
@@ -13,3 +14,17 @@ IMG_BN EQU 9
 IMG_BB EQU 10
 IMG_BQ EQU 11
 IMG_BK EQU 12
+
+; Piece BMP Images Paths
+imgPath BYTE "Pieces\white_pawn.bmp", 0
+		BYTE "Pieces\white_rook.bmp", 0
+		BYTE "Pieces\white_knight.bmp", 0
+		BYTE "Pieces\white_bishop.bmp", 0
+		BYTE "Pieces\white_queen.bmp", 0
+		BYTE "Pieces\white_king.bmp", 0
+		BYTE "Pieces\black_pawn.bmp", 0
+		BYTE "Pieces\black_rook.bmp", 0
+		BYTE "Pieces\black_knight.bmp", 0
+		BYTE "Pieces\black_bishop.bmp", 0
+		BYTE "Pieces\black_queen.bmp", 0
+		BYTE "Pieces\black_king.bmp", 0
