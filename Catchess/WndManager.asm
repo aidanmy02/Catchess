@@ -13,13 +13,10 @@ EXTERNDEF prevHL:MOVESTRUCT
 
 .data?
 ; Window Attributes
-classAtom DWORD ?		; From RegisterClassA
 hWndMain DWORD ?		; From CreateWindowExA
 hdc DWORD ?				; From GetDC
 wndWidth DWORD ?
 wndHeight DWORD ?
-hHeap DWORD ?
-hThread DWORD ?
 pid DWORD ?
 hWhiteBr DWORD ?
 hBlackBr DWORD ?
@@ -178,7 +175,6 @@ WinMain PROC, hInstance:DWORD, hPrevInstance:DWORD, lpCmdLine:DWORD, nShowCmd:DW
 							ADDR move,\			; lpParameter
 							NULL,\				; dwCreationFlags
 							ADDR pid			; lpThreadId
-	MOV hThread, eax
 	
 	CALL InitBMPs
 
@@ -539,8 +535,6 @@ createWnd PROC
 	CALL errWnd
 
 	classRegistered:
-	MOV classAtom, eax
-
 	INVOKE AdjustWindowRect,ADDR defaultRect,\
 							WS_OVERLAPPEDWINDOW,\
 							FALSE
@@ -557,11 +551,9 @@ createWnd PROC
 	windowAdjusted:
 	MOV eax, defaultRect.right
 	SUB eax, defaultRect.left
-	MOV wndWidth, eax
 
-	MOV eax, defaultRect.bottom
-	SUB eax, defaultRect.top
-	MOV wndHeight, eax
+	MOV ebx, defaultRect.bottom
+	SUB ebx, defaultRect.top
 
 	INVOKE CreateWindowExA, NULL,\					; dwExStyle
 							ADDR className,\		; lpClassName
@@ -569,8 +561,8 @@ createWnd PROC
 							WS_OVERLAPPEDWINDOW,\	; dwStyle
 							CW_USEDEFAULT,\			; x
 							CW_USEDEFAULT,\			; y
-							wndWidth,\				; nWidth
-							wndHeight,\				; nHeight
+							eax,\					; nWidth
+							ebx,\					; nHeight
 							NULL,\					; hWndParent
 							NULL,\					; hMenu
 							WndClass.hInstance,\	; hInstance
