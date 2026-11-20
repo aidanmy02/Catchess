@@ -59,7 +59,21 @@ ENDM
 boardToWndPc MACRO pcCode
 ; @ Params:		eax:	piece code
 ; @ Result:		al:		image code
+LOCAL done
+	PUSH edi
+	PUSH ecx
 
+	MOV ecx, NUM_PIECE_TYPES	; Scan for piece in array to get offset of imgs
+	MOV edi, OFFSET pcImgAdapt	;
+	MOV al, pcCode				;
+	REPNE SCASB					;
+	DEC edi						;
+	SUB edi, OFFSET pcImgAdapt	;
+	MOV eax, edi				;
+
+	POP ecx
+	POP edi
+done:
 ENDM
 
 ; @ Description: Converts sqrColor code a wnd color code
