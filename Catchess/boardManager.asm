@@ -22,7 +22,7 @@ numRows EQU 8
 board BOARDSTRUCT <>
 
 ; For initialization
-move MOVESTRUCT 64 DUP(<>)
+move MOVESTRUCT <>
 curHL MOVESTRUCT <>
 prevHL MOVESTRUCT <,<NULL,NULL>,,>
 
@@ -240,21 +240,21 @@ InitBoard PROC
 		JMP endRow
 		loopRow:
 			; Set uMsg
-			MOV (MOVESTRUCT PTR [esi]).uMsg, WM_SQR
+			MOV move.uMsg, WM_SQR
 			; Set x coordinate of board
-			MOV (MOVESTRUCT PTR [esi]).coord.x, bx		; ebx contains col
+			MOV move.coord.x, bx		; ebx contains col
 			; Set y coordinate of board
-			MOV (MOVESTRUCT PTR [esi]).coord.y, cx		; ecx contains row
+			MOV move.coord.y, cx		; ecx contains row
 
 			; Set piece
-			MOV eax, (MOVESTRUCT PTR [esi]).coord
+			MOV eax, move.coord
 			CALL GetSqrContent
-			MOV (MOVESTRUCT PTR [esi]).piece, al
+			MOV move.piece, al
 
 			; Get square Color
-			MOV eax, (MOVESTRUCT PTR [esi]).coord
+			MOV eax, move.coord
 			CALL GetSqrColor
-			MOV (MOVESTRUCT PTR [esi]).sqrColor, al
+			MOV move.sqrColor, al
 			
 			; Save counters
 			PUSH ebx
@@ -263,7 +263,7 @@ InitBoard PROC
 			PUSH esi
 
 			; Send WM_PAINT message to GetMessage
-			INVOKE PostMessageA,	hWndMain,\			; hWnd
+			INVOKE SendMessageA,	hWndMain,\			; hWnd
 									WM_SQR,\			; uMsg
 									esi,\				; wParam
 									NULL				; lParam
@@ -271,7 +271,6 @@ InitBoard PROC
 			POP esi
 			POP ecx
 			POP ebx
-			ADD esi, SIZEOF MOVESTRUCT		; Move to next MOVESTRUCT
 		JMP startRow
 		endRow:
 		; Return outer loop counter to ecx
