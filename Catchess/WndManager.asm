@@ -278,7 +278,7 @@ WndProc PROC, hWnd:DWORD, wpUMsg:DWORD, wpWParam:DWORD, wpLParam:DWORD
 		DEC esi
 		INVOKE TransparentBlt,	hdc,\							; hdcDest
 								updateRect.left,\				; xoriginDest
-								updateRect.top,\				; yoriginDest
+								updateRect.top,\	 			; yoriginDest
 								sqrLen,\						; wDest
 								sqrLen,\						; hDest
 								hPieceDC[esi * TYPE DWORD],\	; hdcSrc
