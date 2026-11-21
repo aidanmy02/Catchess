@@ -1,3 +1,6 @@
+; Error Types
+ERRTYPE_SYSCALL EQU 0
+
 ; Error Codes
 ERR_CREATE EQU 0
 ERR_GETHANDLE EQU 1

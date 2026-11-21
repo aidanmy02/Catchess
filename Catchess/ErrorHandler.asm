@@ -11,14 +11,19 @@ ErrorProc PROC
 ; @ Return:		DWORD:	eax			-	Value at [esp + 8] if no error, else terminate app
 	PUSH ebp
 	MOV esp, ebp
-	CMP al, ERR_CREATE
-	CMP al, ERR_GETHANDLE
-	CMP al, ERR_CURSOR
-	CMP al, ERR_REGCLASS
-	CMP al, ERR_ADJRECT
-	CMP al, ERR_BEGINPAINT
-	CMP al, ERR_GETMSG
-	CMP al, ERR_DISPMSG
+
+	CMP al, ERRTYPE_SYSCALL
+	JZ syscallErr
+
+	syscallErr:
+	CMP ah, ERR_CREATE
+	CMP ah, ERR_GETHANDLE
+	CMP ah, ERR_CURSOR
+	CMP ah, ERR_REGCLASS
+	CMP ah, ERR_ADJRECT
+	CMP ah, ERR_BEGINPAINT
+	CMP ah, ERR_GETMSG
+	CMP ah, ERR_DISPMSG
 
 	POP ebp
 	RET 4
