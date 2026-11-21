@@ -54,7 +54,7 @@ defaultRect RECT	<	0,\						; left
 						clientLen		>		; bottom
 
 ; For painting
-updateRect RECT 64 DUP(<>)
+updateRect RECT <>
 
 ; Initialize PAINTSTRUCT
 paintParam PAINTSTRUCT <>
@@ -265,7 +265,7 @@ WndProc PROC, hWnd:DWORD, wpUMsg:DWORD, wpWParam:DWORD, wpLParam:DWORD
 		; Return brush handle to eax
 		POP eax
 		INVOKE FillRect,		hdc,\				; hDC
-								edi,\				; lprc
+								ADDR updateRect,\				; lprc
 								eax					; hbr
 
 		XOR eax, eax
@@ -277,8 +277,8 @@ WndProc PROC, hWnd:DWORD, wpUMsg:DWORD, wpWParam:DWORD, wpLParam:DWORD
 		MOV esi, eax
 		DEC esi
 		INVOKE TransparentBlt,	hdc,\							; hdcDest
-								(RECT PTR [edi]).left,\			; xoriginDest
-								(RECT PTR [edi]).top,\			; yoriginDest
+								updateRect.left,\				; xoriginDest
+								updateRect.top,\				; yoriginDest
 								sqrLen,\						; wDest
 								sqrLen,\						; hDest
 								hPieceDC[esi * TYPE DWORD],\	; hdcSrc
@@ -403,9 +403,9 @@ transCoordsToWnd PROC
 	MOVZX eax, cx
 	MOV ebx, sqrLen
 	MUL ebx
-	MOV (RECT PTR [esi]).right, eax
+	MOV updateRect.right, eax
 	SUB eax, sqrLen
-	MOV (RECT PTR [esi]).left, eax
+	MOV updateRect.left, eax
 
 	; Flip y coordinate to align with window coord layout
 	MOV eax, ecx
@@ -414,9 +414,9 @@ transCoordsToWnd PROC
 	ADD eax, 8
 	MOV ebx, sqrLen
 	MUL ebx
-	MOV (RECT PTR [esi]).top, eax
+	MOV updateRect.top, eax
 	ADD eax, sqrLen
-	MOV (RECT PTR [esi]).bottom, eax
+	MOV updateRect.bottom, eax
 
 	; Return address of RECT
 	MOV eax, esi
