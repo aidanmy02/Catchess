@@ -39,7 +39,7 @@
     <MASM Include="ErrorHandler.asm">
       <Filter>Source Files</Filter>
     </MASM>
-    <MASM Include="InitHeap.asm">
+    <MASM Include="HeapHandler.asm">
       <Filter>Source Files</Filter>
     </MASM>
   </ItemGroup>

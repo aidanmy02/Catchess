@@ -18,10 +18,11 @@ copyStruct MACRO structSize, hSrc, hDest
 ENDM
 
 ; @ Description: Allocates memory on the heap for a string
-strCreate MACRO str, bufSize
+strCreate MACRO str, bufSize, hHeap
 ; @ Params:		BYTE:	str		-	String (array of byte characters)
 ;				DWORD:	bufSize	-	Size of buffer for string
+;				DWORD:	hHeap	-	Handle to the heap to be used
 ; @ Result:		DWORD:	eax		-	Pointer to the offset of the string
 ; @ Comments:	Allocates a memory block of bufSize + 1 to include the null terminator of the string
-	
+
 ENDM

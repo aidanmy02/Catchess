@@ -2,6 +2,8 @@ INCLUDE Config.inc
 INCLUDE Chess.inc
 INCLUDE Error.inc
 
+SIZE_HEAP_ERR EQU 128
+
 .data
 hHeapErr DWORD ?
 
@@ -31,7 +33,7 @@ ErrorProc PROC
 		JMP done
 
 	initErr:
-		MOV eax, 128			; Create a heap for error messages
+		MOV eax, SIZE_HEAP_ERR	; Create a heap for error messages
 		CALL InitHeap			;
 		MOV hHeapErr, eax		;
 		JMP done

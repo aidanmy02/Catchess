@@ -152,7 +152,7 @@
     <MASM Include="BoardAdapter.asm" />
     <MASM Include="BoardManager.asm" />
     <MASM Include="ErrorHandler.asm" />
-    <MASM Include="InitHeap.asm" />
+    <MASM Include="HeapHandler.asm" />
     <MASM Include="InitWnd.asm" />
     <MASM Include="WndProc.asm" />
     <None Include="ChessMacros.inc">
