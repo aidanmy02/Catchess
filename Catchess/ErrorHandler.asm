@@ -1,4 +1,5 @@
 INCLUDE Config.inc
+INCLUDE Chess.inc
 INCLUDE Error.inc
 
 .code
@@ -12,10 +13,15 @@ ErrorProc PROC
 	PUSH ebp
 	MOV esp, ebp
 
+	PUSH ebx
+	MOV ebx, [ebp + 8]
+
 	CMP al, ERRTYPE_SYSCALL
 	JZ syscallErr
 
 	syscallErr:
+	CMP ebx, NULL			; All system calls that are used return null if there is an error
+	JNZ done				;
 	CMP ah, ERR_CREATE
 	CMP ah, ERR_GETHANDLE
 	CMP ah, ERR_CURSOR
@@ -25,11 +31,21 @@ ErrorProc PROC
 	CMP ah, ERR_GETMSG
 	CMP ah, ERR_DISPMSG
 
+	done:
+	POP ebx
 	POP ebp
 	RET 4
 ErrorProc ENDP
 
 ErrWnd PROC
+	CMP ah, ERR_CREATE
+	CMP ah, ERR_GETHANDLE
+	CMP ah, ERR_CURSOR
+	CMP ah, ERR_REGCLASS
+	CMP ah, ERR_ADJRECT
+	CMP ah, ERR_BEGINPAINT
+	CMP ah, ERR_GETMSG
+	CMP ah, ERR_DISPMSG
 
 ErrWnd ENDP
 
