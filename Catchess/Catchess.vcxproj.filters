@@ -39,6 +39,9 @@
     <MASM Include="ErrorHandler.asm">
       <Filter>Source Files</Filter>
     </MASM>
+    <MASM Include="InitHeap.asm">
+      <Filter>Source Files</Filter>
+    </MASM>
   </ItemGroup>
   <ItemGroup>
     <None Include="Chess.inc">

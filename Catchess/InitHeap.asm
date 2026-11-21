@@ -1,0 +1,17 @@
+INCLUDE Config.inc
+INCLUDE Chess.inc
+
+HeapCreate PROTO,	flOptions:DWORD,
+					dwInitialSize:DWORD,
+					dwMaximumSize:DWORD
+
+.code
+; @ Desc:		Creates a new heap object
+InitHeap PROC
+; @ Params:		DWORD:	eax		-	Initial size of heap
+; @ Return:		DWORD:	eax		-	hHeap handle to the new heap object
+
+	RET
+InitHeap ENDP
+
+END
