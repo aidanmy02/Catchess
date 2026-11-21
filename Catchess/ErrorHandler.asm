@@ -22,14 +22,8 @@ ErrorProc PROC
 	syscallErr:
 	CMP ebx, NULL			; All system calls that are used return null if there is an error
 	JNZ done				;
-	CMP ah, ERR_CREATE
-	CMP ah, ERR_GETHANDLE
-	CMP ah, ERR_CURSOR
-	CMP ah, ERR_REGCLASS
-	CMP ah, ERR_ADJRECT
-	CMP ah, ERR_BEGINPAINT
-	CMP ah, ERR_GETMSG
-	CMP ah, ERR_DISPMSG
+	CALL ErrorPost
+	JMP done
 
 	done:
 	POP ebx
@@ -38,10 +32,14 @@ ErrorProc PROC
 ErrorProc ENDP
 
 ; @ Description:	Displays a message box with the error type if there is an error
-ErrWnd PROC
+ErrorPost PROC
 ; @ Params:		BYTE:	al			-	Error type (e.g. syscall error)
 ;				BYTE:	ah			-	Error code
 ; @ Return:		VOID:				-	Terminates program
+	CMP al, ERRTYPE_SYSCALL
+	JZ syscallErr
+
+	syscallErr:
 	CMP ah, ERR_CREATE
 	JZ errCreate
 	CMP ah, ERR_GETHANDLE
@@ -67,6 +65,6 @@ ErrWnd PROC
 	errGetMsg:
 	errDispMsg:
 
-ErrWnd ENDP
+ErrorPost ENDP
 
 END
