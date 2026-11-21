@@ -52,8 +52,6 @@ WndToBoard PROC
 
 	wndToBoardImg wndBuf.img
 	MOV boardBuf.pc, al
-
-
 WndToBoard ENDP
 
 END
