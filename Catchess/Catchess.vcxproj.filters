@@ -15,9 +15,6 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <MASM Include="Init.asm">
-      <Filter>Source Files</Filter>
-    </MASM>
     <MASM Include="WndManager.asm">
       <Filter>Source Files</Filter>
     </MASM>

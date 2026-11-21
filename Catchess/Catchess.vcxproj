@@ -155,7 +155,6 @@
     <None Include="ChessMacros.inc">
       <FileType>Document</FileType>
     </None>
-    <MASM Include="Init.asm" />
     <MASM Include="Moves.asm" />
     <MASM Include="WndAdapter.asm" />
     <MASM Include="WndManager.asm" />
