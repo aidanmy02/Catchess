@@ -37,15 +37,35 @@ ErrorProc PROC
 	RET 4
 ErrorProc ENDP
 
+; @ Description:	Displays a message box with the error type if there is an error
 ErrWnd PROC
+; @ Params:		BYTE:	al			-	Error type (e.g. syscall error)
+;				BYTE:	ah			-	Error code
+; @ Return:		VOID:				-	Terminates program
 	CMP ah, ERR_CREATE
+	JZ errCreate
 	CMP ah, ERR_GETHANDLE
+	JZ errGetHandle
 	CMP ah, ERR_CURSOR
+	JZ errLoadCursor
 	CMP ah, ERR_REGCLASS
+	JZ errRegClass
 	CMP ah, ERR_ADJRECT
+	JZ errAdjRect
 	CMP ah, ERR_BEGINPAINT
+	JZ errBeginPaint
 	CMP ah, ERR_GETMSG
+	JZ errGetMsg
 	CMP ah, ERR_DISPMSG
+	JZ errDispMsg
+	errCreate:
+	errGetHandle:
+	errLoadCursor:
+	errRegClass:
+	errAdjRect:
+	errBeginPaint:
+	errGetMsg:
+	errDispMsg:
 
 ErrWnd ENDP
 
