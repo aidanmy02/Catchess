@@ -1,7 +1,6 @@
 INCLUDE Chess.inc
 INCLUDE ChessMacros.inc
 INCLUDE WndStructs.inc
-INCLUDE WndDef.inc
 INCLUDE BoardStructs.inc
 INCLUDE WndDef.inc
 INCLUDE AdapterDef.inc
@@ -54,7 +53,7 @@ WndToBoard PROC
 	wndToBoardImg wndBuf.img
 	MOV boardBuf.pc, al
 
-	wndToBoardBr wndBuf.br
+	wndToBoardBr wndBuf.pt.x, wndBuf.pt.y
 	MOV boardBuf.sqrColor, al
 WndToBoard ENDP
 

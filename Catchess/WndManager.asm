@@ -80,20 +80,6 @@ imgBB BYTE "Pieces\black_bishop.bmp", 0
 imgBQ BYTE "Pieces\black_queen.bmp", 0
 imgBK BYTE "Pieces\black_king.bmp", 0
 
-; Offsets of img names
-imgNames DWORD	OFFSET imgWP,\
-				OFFSET imgWR,\
-				OFFSET imgWN,\
-				OFFSET imgWB,\
-				OFFSET imgWQ,\
-				OFFSET imgWK,\
-				OFFSET imgBP,\
-				OFFSET imgBR,\
-				OFFSET imgBN,\
-				OFFSET imgBB,\
-				OFFSET imgBQ,\
-				OFFSET imgBK,\
-
 ; Number of different piece types
 numPieceTypes EQU 12
 

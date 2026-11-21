@@ -53,7 +53,7 @@ wndToBoardBr MACRO x, y
 LOCAL done
 	PUSH edx
 	MOVZX eax, x
-	ADD eax, y
+	ADD ax, y
 	TEST al, 1
 	JNZ whiteSqr
 	MOV al, BLACK
