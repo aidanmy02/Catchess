@@ -53,8 +53,7 @@ WndToBoard PROC
 	wndToBoardImg wndBuf.img
 	MOV boardBuf.pc, al
 
-	wndToBoardBr wndBuf.pt.x, wndBuf.pt.y
-	MOV boardBuf.sqrColor, al
+
 WndToBoard ENDP
 
 END

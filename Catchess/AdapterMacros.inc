@@ -45,23 +45,7 @@ wndToBoardImg MACRO imgCode
 	POP esi
 ENDM
 
-; @ Description: Converts a wnd color code a board sqrColor code
-wndToBoardBr MACRO x, y
-; @ Params:		x	-	column of board coord
-;				y	-	row of board coord
-; @ Result:		al	-	sqrColor code
-LOCAL done
-	PUSH edx
-	MOVZX eax, x
-	ADD ax, y
-	TEST al, 1
-	JNZ whiteSqr
-	MOV al, BLACK
-	JMP done
-	whiteSqr:
-	MOV al, WHITE
-done:
-ENDM
+
 
 ; @ Description: Converts a board coord to a point
 boardToWndBc MACRO
