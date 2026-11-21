@@ -17,6 +17,16 @@ copyStruct MACRO structSize, hSrc, hDest
 	POP edi
 ENDM
 
+; @ Description: Restores all registers after a PUSHAD instruction except eax, which is kept the same
+POPADRET MACRO
+; @ Params:		DWORD:	eax		-	Value to be saved
+; @ Result:		All registers restored except eax, which has its initial value
+; @ Req:		Can only be called where a POPAD instruction can
+; @ Comments:	Used to save registers during syscalls while not corrupting the return value of the syscall
+	MOV [esp + 28], eax
+	POPAD
+ENDM
+
 ; @ Description: Allocates memory on the heap for a string
 strCreate MACRO str, bufSize, hHeap
 ; @ Params:		BYTE:	str		-	String (array of byte characters)
