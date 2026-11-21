@@ -56,6 +56,12 @@ ErrorPost PROC
 	JZ errGetMsg
 	CMP ah, ERR_DISPMSG
 	JZ errDispMsg
+	CMP ah, ERR_HEAPALLOC
+	JZ errHeapAlloc
+	CMP ah, ERR_HEAPFREE
+	JZ errHeapFree
+	CMP ah, ERR_HEAPCREATE
+	JZ errHeapCreate
 	errCreate:
 	errGetHandle:
 	errLoadCursor:
@@ -64,6 +70,9 @@ ErrorPost PROC
 	errBeginPaint:
 	errGetMsg:
 	errDispMsg:
+	errHeapAlloc:
+	errHeapFree:
+	errHeapCreate:
 
 ErrorPost ENDP
 

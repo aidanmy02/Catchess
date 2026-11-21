@@ -10,7 +10,9 @@ HeapCreate PROTO,	flOptions:DWORD,
 InitHeap PROC
 ; @ Params:		DWORD:	eax		-	Initial size of heap
 ; @ Return:		DWORD:	eax		-	hHeap handle to the new heap object
-
+	INVOKE HeapCreate,	NULL,	; flOptions
+						eax,	; dwinitialSize
+						NULL	; dwMaximumSize
 	RET
 InitHeap ENDP
 
