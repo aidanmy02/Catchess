@@ -36,6 +36,9 @@
     <MASM Include="InitWnd.asm">
       <Filter>Source Files</Filter>
     </MASM>
+    <MASM Include="ErrorHandler.asm">
+      <Filter>Source Files</Filter>
+    </MASM>
   </ItemGroup>
   <ItemGroup>
     <None Include="Chess.inc">
