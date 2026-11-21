@@ -4,6 +4,8 @@ INCLUDE WndStructs.inc
 INCLUDE WndDef.inc
 INCLUDE AdapterDef.inc
 
+PUBLIC InitWnd
+
 WndProc PROTO, wpHWnd:DWORD, wpUMsg:DWORD, wpWParam:DWORD, wpLParam:DWORD
 
 EXTERNDEF curHL:MOVESTRUCT
@@ -112,8 +114,6 @@ OldWinMain PROC, hInstance:DWORD, hPrevInstance:DWORD, lpCmdLine:DWORD, nShowCmd
 							ADDR move,\			; lpParameter
 							NULL,\				; dwCreationFlags
 							ADDR pid			; lpThreadId
-	
-	CALL InitBMPs
 
 	msgLoop:
 	INVOKE GetMessageA,		ADDR msg,\			; lpMsg
@@ -530,6 +530,8 @@ InitWnd PROC
 
 	windowCreated:
 	MOV hWndMain, eax
+
+	CALL InitBMPs
 
 	INVOKE ShowWindow,			hWndMain,				; hWnd
 								SW_SHOWDEFAULT			; nCmdShow

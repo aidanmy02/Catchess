@@ -2,8 +2,6 @@
 INCLUDELIB Gdi32.lib	; Source:	https://learn.microsoft.com/en-us/windows/win32/gdi/windows-gdi
 INCLUDELIB Msimg32.lib	; Source:	https://learn.microsoft.com/en-us/windows/win32/api/wingdi/nf-wingdi-transparentblt
 
-PUBLIC InitWnd
-
 ; System Call Prototypes and Sources for Information
 ; Source: https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-adjustwindowrect
 AdjustWindowRect PROTO,	lpRect:DWORD,\

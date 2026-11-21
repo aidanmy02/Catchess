@@ -151,6 +151,7 @@
   <ItemGroup>
     <MASM Include="BoardAdapter.asm" />
     <MASM Include="BoardManager.asm" />
+    <MASM Include="InitWnd.asm" />
     <MASM Include="WndProc.asm" />
     <None Include="ChessMacros.inc">
       <FileType>Document</FileType>
