@@ -106,20 +106,7 @@ WinMain PROC, hInstance:DWORD, hPrevInstance:DWORD, lpCmdLine:DWORD, nShowCmd:DW
 	MOV eax, hPrevInstance
 	CMP eax, NULL
 	JNZ msgLoop
-	
-	INVOKE GetModuleHandleA, NULL
 
-	; Check if handle was successfully obtained
-	CMP eax, NULL
-	JNZ gotHandle
-
-	; GetModuleHandleA failed
-	MOV eax, ERR_GETHANDLE
-	PUSH eax
-	CALL errWnd
-
-	gotHandle:
-	MOV WndClass.hInstance, eax
 	CALL InitWnd
 	MOV move.uMsg, BP_INIT
 	INVOKE CreateThread,	NULL,\				; lpThreadAttributes
