@@ -6,8 +6,6 @@ INCLUDE AdapterDef.inc
 
 WndProc PROTO, wpHWnd:DWORD, wpUMsg:DWORD, wpWParam:DWORD, wpLParam:DWORD
 
-
-
 EXTERNDEF curHL:MOVESTRUCT
 EXTERNDEF prevHL:MOVESTRUCT
 
@@ -107,7 +105,6 @@ OldWinMain PROC, hInstance:DWORD, hPrevInstance:DWORD, lpCmdLine:DWORD, nShowCmd
 	CMP eax, NULL
 	JNZ msgLoop
 
-	CALL InitWnd
 	MOV move.uMsg, BP_INIT
 	INVOKE CreateThread,	NULL,\				; lpThreadAttributes
 							NULL,\				; dwStackSize
