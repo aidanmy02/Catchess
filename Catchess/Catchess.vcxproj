@@ -156,9 +156,6 @@
       <FileType>Document</FileType>
     </None>
     <MASM Include="Init.asm" />
-    <MASM Include="main.asm">
-      <FileType>Document</FileType>
-    </MASM>
     <MASM Include="Moves.asm" />
     <MASM Include="WndAdapter.asm" />
     <MASM Include="WndManager.asm" />

@@ -6,7 +6,7 @@ INCLUDE AdapterDef.inc
 
 .code
 WinMain PROC, hInstance:DWORD, hPrevInstance:DWORD, lpCmdLine:DWORD, nShowCmd:DWORD
-	INVOKE OldWinMain, hInstance, hPrevInstance, lpCmdLine, nShowCmd
+	INVOKE OldWinMain, hInstance, NULL, lpCmdLine, nShowCmd
 	RET
 WinMain ENDP
-END
+END WinMain
