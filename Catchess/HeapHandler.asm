@@ -29,6 +29,7 @@ AllocHeap PROC
 ; @ Return:		DWORD:	eax			-	Pointer to the allocated memory block
 	PUSHAD
 	MOV ebp, esp
+
 	MOV ebx, [ebp + 8]
 	INVOKE HeapAlloc,	eax,		; hHeap
 						NULL,		; dwFlags
@@ -40,7 +41,21 @@ AllocHeap ENDP
 
 ; @Desc:		Deallocates space on a heap
 DeallocHeap PROC
+; @ Params:		DWORD:	eax			-	hHeap handle to heap
+; @				DWORD:	[esp + 8]	-	Pointer to the memory block to be deallocated
+; @ Return:		VOID
+	PUSH ebp
+	MOV ebp, esp
+	PUSH ebx
 
+	MOV ebx, [ebp + 8]
+	INVOKE HeapFree,	eax,		; hHeap
+						NULL,		; dwFlags
+						ebx			; dwBytes
+
+	POP ebx
+	POP ebp
+	RET
 DeallocHeap ENDP
 
 ; @ Desc:		Creates a new heap object
