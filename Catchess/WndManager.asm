@@ -66,20 +66,6 @@ wndName BYTE "CatChess", 0
 PUBLIC msg
 msg MSGSTRUCT <>
 
-; Piece BMP Images Paths
-imgWP BYTE "Pieces\white_pawn.bmp", 0
-imgWR BYTE "Pieces\white_rook.bmp", 0
-imgWN BYTE "Pieces\white_knight.bmp", 0
-imgWB BYTE "Pieces\white_bishop.bmp", 0
-imgWQ BYTE "Pieces\white_queen.bmp", 0
-imgWK BYTE "Pieces\white_king.bmp", 0
-imgBP BYTE "Pieces\black_pawn.bmp", 0
-imgBR BYTE "Pieces\black_rook.bmp", 0
-imgBN BYTE "Pieces\black_knight.bmp", 0
-imgBB BYTE "Pieces\black_bishop.bmp", 0
-imgBQ BYTE "Pieces\black_queen.bmp", 0
-imgBK BYTE "Pieces\black_king.bmp", 0
-
 ; Number of different piece types
 numPieceTypes EQU 12
 
