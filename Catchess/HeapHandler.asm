@@ -1,5 +1,6 @@
 INCLUDE Config.inc
 INCLUDE Chess.inc
+INCLUDE ChessMacros.inc
 
 PUBLIC InitHeap
 PUBLIC AllocHeap
@@ -26,17 +27,14 @@ AllocHeap PROC
 ; @ Params:		DWORD:	eax			-	hHeap handle to heap
 ; @				DWORD:	[esp + 8]	-	Num bytes of heap memory to be allocated
 ; @ Return:		DWORD:	eax			-	Pointer to the allocated memory block
-	PUSH ebp
+	PUSHAD
 	MOV ebp, esp
-	
-	PUSH ebx
 	MOV ebx, [ebp + 8]
 	INVOKE HeapAlloc,	eax,		; hHeap
 						NULL,		; dwFlags
 						ebx			; dwBytes
 
-	POP ebx
-	POP ebp
+	POPADRET
 	RET
 AllocHeap ENDP
 
@@ -49,9 +47,11 @@ DeallocHeap ENDP
 InitHeap PROC
 ; @ Params:		DWORD:	eax		-	Initial size of heap
 ; @ Return:		DWORD:	eax		-	hHeap handle to the new heap object
+	PUSHAD
 	INVOKE HeapCreate,	NULL,	; flOptions
 						eax,	; dwinitialSize
 						NULL	; dwMaximumSize
+	POPADRET
 	RET
 InitHeap ENDP
 
