@@ -1,4 +1,5 @@
 INCLUDE Config.inc
+INCLUDE Error.inc
 
 .code
 ErrorProc PROC

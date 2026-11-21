@@ -1,4 +1,5 @@
 INCLUDE Chess.inc
+INCLUDE Error.inc
 INCLUDE Wnd.inc
 INCLUDE WndStructs.inc
 INCLUDE WndDef.inc
@@ -88,17 +89,6 @@ loadCursorErrMsg BYTE "LoadCursorA failed", 0
 regClassErrMsg BYTE "RegisterClassExA failed", 0
 adjRectErrMsg BYTE "AdjustWindowRect failed", 0
 beginPaintErrMsg BYTE "BeginPaint failed", 0
-
-; Codes
-; Error Codes
-ERR_CREATE EQU 0
-ERR_GETHANDLE EQU 1
-ERR_CURSOR EQU 2
-ERR_REGCLASS EQU 3
-ERR_ADJRECT EQU 4
-ERR_BEGINPAINT EQU 5
-ERR_GETMSG EQU 6
-ERR_DISPMSG EQU 7
 
 .code
 ; Implementation of WinMain for message passing to window
