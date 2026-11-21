@@ -32,6 +32,25 @@ IMG_BB EQU 10
 IMG_BQ EQU 11
 IMG_BK EQU 12
 
+; WNDCLASSEXA Codes
+COLOR_WINDOW EQU 5		; hbrBackground		; Source: https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getsyscolor
+
+; LoadCursorA Codes
+IDC_ARROW EQU 32512		; lpCursorName		; Source: https://learn.microsoft.com/en-us/windows/win32/menurc/about-cursors
+
+; CreateWindowExA Codes
+WS_OVERLAPPEDWINDOW EQU 00CF0000h	; style		; Source: https://learn.microsoft.com/en-us/windows/win32/winmsg/window-styles
+CW_USEDEFAULT EQU 80000000h			; x, y		; Source: https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-createmdiwindowa
+
+; LoadImageA Codes
+IMAGE_BITMAP EQU 0		; uType				; Source: https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-copyimage
+LR_LOADFROMFILE EQU 10h	; fuLoad			; Source: https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-loadimagea
+
+; Window event codes
+; Sources:	https://learn.microsoft.com/en-us/windows/win32/inputdev/wm-lbuttondown
+;			https://learn.microsoft.com/en-us/windows/win32/learnwin32/mouse-clicks
+WM_LBUTTONDOWN EQU 0201h
+
 .data
 ; Piece BMP Images Paths
 imgPath BYTE "Pieces\white_pawn.bmp", 0
