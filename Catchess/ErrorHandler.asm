@@ -2,6 +2,9 @@ INCLUDE Config.inc
 INCLUDE Chess.inc
 INCLUDE Error.inc
 
+.data
+hHeapErr DWORD ?
+
 .code
 ; @ Description:	Processses errors. If there is an error, calls ErrWnd to display a message box
 ;						and terminates the application
@@ -18,12 +21,20 @@ ErrorProc PROC
 
 	CMP al, ERRTYPE_SYSCALL
 	JZ syscallErr
+	CMP al, ERRTYPE_INIT
+	JZ initErr
 
 	syscallErr:
-	CMP ebx, NULL			; All system calls that are used return null if there is an error
-	JNZ done				;
-	CALL ErrorPost
-	JMP done
+		CMP ebx, NULL			; All system calls that are used return null if there is an error
+		JNZ done				;
+		CALL ErrorPost
+		JMP done
+
+	initErr:
+		MOV eax, 128			; Create a heap for error messages
+		CALL InitHeap			;
+		MOV hHeapErr, eax		;
+		JMP done
 
 	done:
 	POP ebx

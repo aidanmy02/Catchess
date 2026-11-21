@@ -107,10 +107,7 @@ EXTERNDEF prevMove:MOVESTRUCT
 ; Subroutine Prototypes
 BoardProc PROTO
 
-main PROTO
-
-init PROTO
-
+InitHeap PROTO
 ; Source: https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-winmain
 ;		  https://learn.microsoft.com/en-us/windows/win32/winmsg/using-messages-and-message-queues
 WinMain PROTO,			hInstance:DWORD,\

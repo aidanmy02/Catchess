@@ -1,6 +1,8 @@
 INCLUDE Config.inc
 INCLUDE Chess.inc
 
+PUBLIC InitHeap
+
 HeapCreate PROTO,	flOptions:DWORD,
 					dwInitialSize:DWORD,
 					dwMaximumSize:DWORD
