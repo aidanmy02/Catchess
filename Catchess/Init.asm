@@ -8,7 +8,7 @@ init PROC
 	PUSH ebp
 	MOV ebp, esp
 
-	INVOKE WinMain,		NULL,\				; hInstance
+	INVOKE OldWinMain,		NULL,\				; hInstance
 						NULL,\				; hPrevInstance
 						NULL,\				; lpCmdLine
 						SW_SHOWDEFAULT		; nShowCmd

@@ -118,3 +118,4 @@ WinMain PROTO,			hInstance:DWORD,\
 						lpCmdLine:DWORD,\
 						nShowCmd:DWORD
 
+OldWinMain PROTO, hInstance:DWORD, hPrevInstance:DWORD, lpCmdLine:DWORD, nShowCmd:DWORD

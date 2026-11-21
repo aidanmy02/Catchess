@@ -102,7 +102,7 @@ ERR_DISPMSG EQU 7
 
 .code
 ; Implementation of WinMain for message passing to window
-WinMain PROC, hInstance:DWORD, hPrevInstance:DWORD, lpCmdLine:DWORD, nShowCmd:DWORD
+OldWinMain PROC, hInstance:DWORD, hPrevInstance:DWORD, lpCmdLine:DWORD, nShowCmd:DWORD
 	MOV eax, hPrevInstance
 	CMP eax, NULL
 	JNZ msgLoop
@@ -147,7 +147,7 @@ WinMain PROC, hInstance:DWORD, hPrevInstance:DWORD, lpCmdLine:DWORD, nShowCmd:DW
 						NULL				; lParam
 	
 	RET
-WinMain ENDP
+OldWinMain ENDP
 
 ; Implementation of WndProc for message processing
 ; Source: https://learn.microsoft.com/en-us/windows/win32/api/winuser/nc-winuser-wndproc
