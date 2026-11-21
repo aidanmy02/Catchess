@@ -15,5 +15,13 @@ copyStruct MACRO structSize, hSrc, hDest
 	POP ecx
 	POP esi
 	POP edi
+ENDM
 
+; @ Description: Allocates memory on the heap for a string
+strCreate MACRO str, bufSize
+; @ Params:		BYTE:	str		-	String (array of byte characters)
+;				DWORD:	bufSize	-	Size of buffer for string
+; @ Result:		DWORD:	eax		-	Pointer to the offset of the string
+; @ Comments:	Allocates a memory block of bufSize + 1 to include the null terminator of the string
+	
 ENDM
