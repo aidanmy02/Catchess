@@ -120,7 +120,7 @@ WinMain PROC, hInstance:DWORD, hPrevInstance:DWORD, lpCmdLine:DWORD, nShowCmd:DW
 
 	gotHandle:
 	MOV WndClass.hInstance, eax
-	CALL createWnd
+	CALL InitWnd
 	MOV move.uMsg, BP_INIT
 	INVOKE CreateThread,	NULL,\				; lpThreadAttributes
 							NULL,\				; dwStackSize
@@ -460,7 +460,21 @@ transCoordsToBoard PROC
 transCoordsToBoard ENDP
 
 ; Registers window class and creates window
-createWnd PROC
+InitWnd PROC
+	INVOKE GetModuleHandleA, NULL
+
+	; Check if handle was successfully obtained
+	CMP eax, NULL
+	JNZ gotHandle
+
+	; GetModuleHandleA failed
+	MOV eax, ERR_GETHANDLE
+	PUSH eax
+	CALL errWnd
+
+	gotHandle:
+	MOV WndClass.hInstance, eax
+
 	INVOKE LoadCursorA, NULL,\					; hInstance
 						IDC_ARROW				; lpCursorName
 
@@ -552,7 +566,7 @@ createWnd PROC
 	MOV hCheckMateHLBr, eax
 
 	RET 
-createWnd ENDP
+InitWnd ENDP
 
 ;
 GetImgOffset PROC
