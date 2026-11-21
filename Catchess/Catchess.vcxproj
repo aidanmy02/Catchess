@@ -170,6 +170,7 @@
     <None Include="Chess.inc" />
     <None Include="ChessDef.inc" />
     <None Include="Config.inc" />
+    <None Include="Error.inc" />
     <None Include="Wnd.inc" />
     <None Include="WndDef.inc" />
     <None Include="WndStructs.inc" />
