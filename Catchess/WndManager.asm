@@ -254,11 +254,27 @@ GetBrushHandle PROC
 	JZ blackBr
 	CMP al, CLICKHL
 	JZ clickHLBr
+	CMP al, CHECKHL
+	JZ checkHLBr
+	CMP al, CHECKMATEHL
+	JZ checkMateHLBr
+	
 	whiteBr:
+		MOV eax, hWhiteBr
+		JMP done
 	blackBr:
+		MOV eax, hBlackBr
+		JMP done
 	clickHLBr:
+		MOV eax, hHLBr
+		JMP done
 	checkHLBr:
+		MOV eax, hCheckHLBr
+		JMP done
 	checkMateHLBr:
+		MOV eax, hCheckMateHLBr
+		JMP done
+
 	done:
 	RET
 GetBrushHandle ENDP
