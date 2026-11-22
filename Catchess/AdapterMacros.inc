@@ -1,7 +1,7 @@
 ; hMsg and hRet must be registers that can be used for base-index ops
 
 ; @ Description: Converts a point to a board coord
-wndToBoardPt MACRO sqrLen, pt
+wndToBoardBc MACRO sqrLen, pt
 ; @ Params:		sqrLen	-	size of a square in the window
 ;				pt		-	a point with x and y as words
 ;
@@ -32,7 +32,7 @@ wndToBoardPt MACRO sqrLen, pt
 ENDM
 
 ; @ Description: Converts an image code to a piece code
-wndToBoardImg MACRO imgCode
+wndToBoardPc MACRO imgCode
 ; @ Params:		imgCode:	the code for the image of the piece
 ; @ Result:		al:			piece code
 	PUSH esi
@@ -58,12 +58,17 @@ boardToWndPt MACRO sqrlen, bc
 	POP eax
 	POP ebx
 
+	MUL bx			; Get x coord of point
+	ROR eax, 16		; Rotate y coord into ax
+	MUL bx			; Get y coord of point
+	ROR eax, 16		; Rotate x, y back into correct positions
+
 	POP ebx
 	POP edx
 ENDM
 
 ; @ Description: Converts an image code to a piece code
-boardToWndPc MACRO pcCode
+boardToWndImg MACRO pcCode
 ; @ Params:		eax:	piece code
 ; @ Result:		al:		image code
 LOCAL done
