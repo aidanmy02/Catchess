@@ -35,12 +35,16 @@ WinMain PROC, hInstance:DWORD, hPrevInstance:DWORD, lpCmdLine:DWORD, nShowCmd:DW
 	PUSH eax
 	MOV eax, OFFSET WndProc
 	CALL InitWnd
-	INVOKE GetMessageA,			ADDR msg,		; lpMsg
-								hWndMain,		; hWnd
-								NULL,			; wMsgFilterMin
-								NULL			; wMsgFilterMax
+	
+	msgLoop:
+		INVOKE GetMessageA,			ADDR msg,		; lpMsg
+									hWndMain,		; hWnd
+									NULL,			; wMsgFilterMin
+									NULL			; wMsgFilterMax
 
-	INVOKE DispatchMessageA,	ADDR msg		; lpMsg
+		INVOKE DispatchMessageA,	ADDR msg		; lpMsg
+	JMP msgLoop
+	
 	RET
 WinMain ENDP
 
