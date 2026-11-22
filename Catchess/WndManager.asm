@@ -35,6 +35,9 @@ msg MSGSTRUCT <>
 ; Number of different piece types
 numPieceTypes EQU 12
 
+; WNDMSG Structs
+paint WNDMSG <>
+
 ; Handles for pieces' device contexts
 hPieceDC DWORD NUM_IMGS DUP(0)
 
@@ -307,9 +310,11 @@ GetImgDC ENDP
 ; @ Desc:		Produces a rect for a square specified by the bottom left corner of a point
 GetSquareRect PROC
 ; @ Params:		DWORD:	eax			-	a point
+;				DWORD:	[esp + 8]	-	a pointer to a RECT structure
 ; @ Return:		VOID
 	PUSH ebp
 	MOV ebp, esp
+	PUSH esi
 	MOV esi, [ebp + 8]
 
 	PUSH eax							; Save point
@@ -324,16 +329,28 @@ GetSquareRect PROC
 	ADD ax, SQR_LEN						; Set top bound
 	MOV (RECT PTR [esi]).top, eax		;
 
+	POP esi
 	POP ebp
-	RET
+	RET 4
 GetSquareRect ENDP
 
 ; @ Desc:		Paints a square the desired color and puts the piece or nothing in it
 PaintSquare PROC
 ; @ Params:		DWORD:	eax		-	ptr to a WNDMSG struct
 ; @ Return:		VOID
-	
+	PUSH ebp
+	MOV ebp, esp
+	PUSH esi
+	MOV esi, [ebp + 8]
 
+	MOV eax, OFFSET updateRect
+	MOV paint.pt, eax				; Set paint.pt to the RECT to be painted
+	PUSH eax
+	MOV eax, (WNDMSG PTR [esi]).pt
+	CALL GetSquareRect				; Set updateRect to the square to be painted
+
+	POP esi
+	POP ebp
 	RET
 PaintSquare ENDP
 ;
