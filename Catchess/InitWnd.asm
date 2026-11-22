@@ -42,6 +42,16 @@ CreateWnd PROC
 	INVOKE RegisterClassExA, ADDR wc				; lpWndClass
 	checkError ERRTYPE_SYSCALL, ERR_REGCLASS
 
+	INVOKE AdjustWindowRect,	ADDR updateRect,\		; lpRect
+								WS_OVERLAPPEDWINDOW,\	; dwStyle
+								FALSE					; bMenu
+	checkError ERRTYPE_SYSCALL, ERR_ADJRECT
+
+	MOV eax, updateRect.right		; Use dimensions provided by AdjustWindowRect for CreateWindowExA
+	SUB eax, updateRect.left		;
+	MOV ebx, updateRect.bottom		;
+	SUB ebx, updateRect.top			;
+
 	CALL OldInitWnd
 	RET
 CreateWnd ENDP
