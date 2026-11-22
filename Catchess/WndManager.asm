@@ -45,10 +45,7 @@ hPieceDC DWORD NUM_IMGS DUP(0)
 ; Implementation of WinMain for message passing to window
 OldWinMain PROC, hInstance:DWORD, hPrevInstance:DWORD, lpCmdLine:DWORD, nShowCmd:DWORD
 	msgLoop:
-	INVOKE GetMessageA,		ADDR msg,\			; lpMsg
-							hWndMain,\			; hWnd
-							NULL,\				; wMsgFilterMin
-							NULL				; wMsgFilterMax
+
 	
 	; Check for WM_QUIT message
 	CMP eax, 0
@@ -62,7 +59,6 @@ OldWinMain PROC, hInstance:DWORD, hPrevInstance:DWORD, lpCmdLine:DWORD, nShowCmd
 	PUSH eax
 
 	dispatchMsg:
-	INVOKE DispatchMessageA, ADDR msg		; lpMsg
 	JMP msgLoop
 
 	endLoop:

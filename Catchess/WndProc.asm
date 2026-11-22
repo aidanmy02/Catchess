@@ -19,6 +19,7 @@ GetMessageA PROTO,		lpMsg:DWORD,\
 						wMsgFilterMax:DWORD
 
 .data
+msg MSGSTRUCT <>	; MSGSTRUCT for WinMain message loop
 ; WNDMSG structs
 wndPass WNDMSG <>
 
@@ -34,6 +35,13 @@ WinMain PROC, hInstance:DWORD, hPrevInstance:DWORD, lpCmdLine:DWORD, nShowCmd:DW
 	PUSH eax
 	MOV eax, OFFSET WndProc
 	CALL InitWnd
+	INVOKE GetMessageA,			ADDR msg,		; lpMsg
+								hWndMain,		; hWnd
+								NULL,			; wMsgFilterMin
+								NULL			; wMsgFilterMax
+
+	INVOKE DispatchMessageA,	ADDR msg		; lpMsg
+
 	INVOKE OldWinMain, hInstance, NULL, lpCmdLine, nShowCmd
 	RET
 WinMain ENDP
