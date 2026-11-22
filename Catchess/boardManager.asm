@@ -93,7 +93,7 @@ BoardProc PROC
 		
 		; Next player's move
 		XOR isWhiteMove, TRUE
-		MOV eax, MV_CHECK
+		MOV eax, MP_CHECK
 		CALL MoveProc
 		JMP bpDone
 
@@ -146,7 +146,7 @@ BoardProc PROC
 		MOV eax, curHL.coord
 		CALL SetSqrContent
 
-		MOV eax, MV_TESTCHECK
+		MOV eax, MP_TESTCHECK
 		CALL MoveProc
 		TEST al, TRUE			; If not check, then keep current position in board
 		JZ bpDone
@@ -189,7 +189,7 @@ BoardProc PROC
 		MOV eax, (MOVESTRUCT PTR [esi]).coord		;
 		CALL SetSqrContent							;
 
-		MOV eax, MV_TESTMATE
+		MOV eax, MP_TESTMATE
 		CALL MoveProc
 		TEST al, TRUE			; If checkmate, paint checkmate
 		JNZ checkmate
