@@ -6,6 +6,12 @@ INCLUDE Chess.inc
 
 INFINITE EQU 0FFFFFFFFh
 
+; Procedures
+EXTERN GetSqrContent:PROTO
+
+; Structs
+EXTERN boardPass:BOARDMSG
+
 ; Source: https://learn.microsoft.com/en-us/windows/win32/api/synchapi/nf-synchapi-signalobjectandwait
 ;		  https://learn.microsoft.com/en-us/windows/win32/sync/wait-functions
 WaitForSingleObject PROTO,	hHandle:DWORD,
@@ -13,25 +19,33 @@ WaitForSingleObject PROTO,	hHandle:DWORD,
 
 .code
 InitBoard PROC
+	PUSHAD
 	MOV ecx, NUM_COLS	; Outer loop over columns
 	INC ecx				;
+	XOR ebx, ebx
+	MOV boardPass.uMsg, WM_SQR	; Set uMsg to WM_SQR for all calls
+	MOV boardPass.mv, MV_VALID	; Set mv to MV_VALID for all calls
 
 	startCol:
 		LOOP loopCol
 		JMP endCol
 	loopCol:
-		PUSH ecx			; Save outer loop counter
+		MOV bl, cl			; Save outer loop counter
 		MOV ecx, NUM_ROWS	; Inner loop over rows
 		INC ecx				;
 		startRow:
 			LOOP loopRow
 			JMP endRow
 		loopRow:
+			MOV boardPass.coord.x, bl	; Set coord
+			MOV boardPass.coord.y, cl	;
+
 		JMP startRow
 		endRow:
 		POP ecx				; Restore outer loop counter
 	JMP startCol
 	endCol:
+	POPAD
 	RET
 InitBoard ENDP
 
