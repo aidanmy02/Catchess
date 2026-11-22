@@ -3,6 +3,8 @@ INCLUDE Config.inc
 INCLUDE WndStructs.inc
 
 PUBLIC Init
+
+EXTERN InitBoard:PROTO
 EXTERN prevHL:MOVESTRUCT
 
 ; Source: https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-createsemaphorea
@@ -29,11 +31,10 @@ Init PROC
 								1,
 								NULL
 	
-	MOV prevHL.uMsg, BP_INIT
 	INVOKE CreateThread,	NULL,\				; lpThreadAttributes
 							NULL,\				; dwStackSize
-							ADDR BoardProc,\	; lpStartAddress
-							ADDR prevHL,\		; lpParameter
+							ADDR InitBoard,\	; lpStartAddress
+							NULL,\				; lpParameter
 							NULL,\				; dwCreationFlags
 							NULL				; lpThreadId
 

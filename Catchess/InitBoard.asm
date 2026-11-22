@@ -3,7 +3,7 @@ INCLUDE Board.inc
 INCLUDE BoardDef.inc
 INCLUDE BoardStructs.inc
 INCLUDE Chess.inc
-
+PUBLIC InitBoard
 INFINITE EQU 0FFFFFFFFh
 
 ; Procedures
@@ -41,15 +41,15 @@ InitBoard PROC
 			MOV boardPass.coord.x, bl	; Set coord
 			MOV boardPass.coord.y, cl	;
 			
-			MOV ax, boardPass.coord		; Get piece
+			MOVZX eax, boardPass.coord	; Get piece
 			CALL GetSqrContent			;
 			MOV boardPass.pc, al		;
 			
-			CALL BoardAdapter
+			;CALL BoardAdapter
 
 		JMP startRow
 		endRow:
-		POP ecx				; Restore outer loop counter
+		MOV cl, bl				; Restore outer loop counter
 	JMP startCol
 	endCol:
 	POPAD
