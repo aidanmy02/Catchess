@@ -54,11 +54,15 @@ boardToWndPt MACRO sqrLen, x, y
 	PUSHREG < edx, ebx, y, x, sqrLen >
 	POP ebx
 	POP eax
+	DEC eax
 	MUL bx			; Get x coord of point
 
 	POP edx			; Get y coord of board coord
 	PUSH eax		; Save x coord of point
-	MOV eax, edx	;
+	MOV eax, edx	; Get flipped y coord
+	DEC eax			;
+	NEG eax			;
+	ADD eax, NUM_ROWS
 
 	MUL bx			; Get y coord of point
 	ROR eax, 16		; Rotate y into correct position

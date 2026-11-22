@@ -360,7 +360,7 @@ GetSqrContent PROC
 	CALL OldGetSqrContent
 	JMP done
 	getCont:
-	PUSHREG < esi, edx, ebx, eax>
+	PUSHREG < esi, edx, ebx, eax >
 	MOV esi, OFFSET board
 
 	MOV bl, NUM_COLS		; Get offset of column of coord
