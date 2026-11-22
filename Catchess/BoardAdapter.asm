@@ -35,7 +35,7 @@ BoardAdapter PROC
 	JZ adaptMoveMsg
 
 	adaptWndMsg:
-		copyStruct sizeBoardMsg, esi, OFFSET wndBuf
+		copyStruct SIZEOF WNDMSG, esi, OFFSET wndBuf
 		CALL WndToBoard
 		JMP done
 
@@ -55,6 +55,7 @@ WndToBoard PROC
 
 	wndToBoardImg wndBuf.img
 	MOV boardBuf.pc, al
+	RET
 WndToBoard ENDP
 
 END

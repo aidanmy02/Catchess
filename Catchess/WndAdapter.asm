@@ -1,4 +1,5 @@
 INCLUDE Chess.inc
+INCLUDE ChessMacros.inc
 INCLUDE WndStructs.inc
 INCLUDE WndDef.inc
 INCLUDE BoardStructs.inc
@@ -23,8 +24,22 @@ WndAdapter PROC
 	PUSH esi
 	MOV esi, [ebp + 8]
 
+	CMP al, ADAPT_BOARDMSG
+	JZ adaptBoardMsg
+
+	adaptBoardMsg:
+		copyStruct SIZEOF BOARDMSG, esi, OFFSET boardBuf
+		CALL BoardToWnd
+		JMP done
+
 	done:
 	POP ebp
 	RET
 WndAdapter ENDP
+
+BoardToWnd PROC
+	RET
+BoardToWnd ENDP
+
+
 END
