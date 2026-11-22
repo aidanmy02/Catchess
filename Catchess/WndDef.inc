@@ -4,6 +4,7 @@ SQR_LEN EQU 60
 NUM_ROWS EQU 8
 NUM_COLS EQU 8
 NUM_IMGS EQU 12
+NUM_IMGS EQU 12
 
 ; Colors
 COLOR_WHITE EQU 0FFCFCFh
@@ -67,6 +68,9 @@ hBlackBr		DWORD	?
 hHLBr			DWORD	?
 hCheckHLBr		DWORD	?
 hCheckMateHLBr	DWORD	?
+
+; Handles for pieces' device contexts
+hPieceDC DWORD NUM_IMGS DUP(0)
 
 ; Piece BMP Images Paths
 imgPath BYTE "Pieces\white_pawn.bmp", 0

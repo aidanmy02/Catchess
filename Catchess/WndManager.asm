@@ -66,9 +66,6 @@ numPieceTypes EQU 12
 ; Piece BitMap handles
 hBMP DWORD numPieceTypes DUP(0)
 
-; Piece DC handles
-hPieceDC DWORD numPieceTypes DUP(0)
-
 ; Holds regions of pieces from SelectObject
 hReg DWORD numPieceTypes DUP(0)
 

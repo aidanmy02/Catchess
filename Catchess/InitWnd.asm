@@ -86,5 +86,11 @@ CreateWnd PROC
 	RET
 CreateWnd ENDP
 
+; @ Desc:		Loads bitmap images of pieces
+InitBMPs PROC
+; @ Params:		NONE
+; @ Return:		VOID
+	
+InitBMPs ENDP
 
 END
