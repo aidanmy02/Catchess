@@ -17,6 +17,20 @@ copyStruct MACRO structSize, hSrc, hDest
 	POP edi
 ENDM
 
+; @ Desc:		Checks for an error
+checkError MACRO errType, errCode
+; @ Params:		DWORD:	eax			-	Value to be tested
+;				BYTE:	errType		-	Type of error
+;				BYTE:	errCode		-	Error code
+; @ Result:		DWORD:	eax			-	If no error, eax holds its initial value
+; @ Comments:	If there is an error, the program terminates in ErrorProc
+;				errType and errCode values declared with EQU
+	PUSH eax
+	MOV al, errType
+	MOV ah, errCode
+	CALL ErrorProc
+ENDM
+
 ; @ Description: Restores all registers after a PUSHAD instruction except eax, which is kept the same
 POPADRET MACRO
 ; @ Params:		DWORD:	eax		-	Value to be saved
