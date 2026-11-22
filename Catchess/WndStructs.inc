@@ -26,16 +26,16 @@ WNDMSG ENDS
 ; For creating the window
 ; Source: http://learn.microsoft.com/en-us/windows/win32/api/winuser/ns-winuser-wndclassexa
 WNDCLASSEXA STRUCT
-	cbSize DWORD ?
-	style DWORD ?
-	lpfnWndProc DWORD ?
-	cbClsExtra DWORD ?
-	cbWndExtra DWORD ?
-	hInstance DWORD ?
-	hIcon DWORD ?
-	hCursor DWORD ?
-	hbrBackground DWORD ?
-	lpszMenuName DWORD ?
+	cbSize DWORD NULL
+	style DWORD NULL
+	lpfnWndProc DWORD NULL
+	cbClsExtra DWORD NULL
+	cbWndExtra DWORD NULL
+	hInstance DWORD NULL
+	hIcon DWORD NULL
+	hCursor DWORD NULL
+	hbrBackground DWORD NULL
+	lpszMenuName DWORD NULL
 	lpszClassName DWORD ?
 	hIconSm DWORD ?
 WNDCLASSEXA ENDS
