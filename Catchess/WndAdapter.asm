@@ -14,6 +14,13 @@ EXTERN wndBuf:WNDMSG
 EXTERN wndPass:WNDMSG
 EXTERN pcImgAdapt:BYTE
 PUBLIC WndAdapter
+
+; Source: https://learn.microsoft.com/en-us/cpp/c-runtime-library/lock?view=msvc-170
+SendMessageA PROTO,		hWnd:DWORD,\
+						Msg:DWORD,\
+						wParam:DWORD,\
+						lParam:DWORD
+
 .code
 ; @ Desc:		Converts a struct containing data to WNDMSG format
 WndAdapter PROC
@@ -25,7 +32,10 @@ WndAdapter PROC
 	adaptBoardMsg:
 		copyStruct SIZEOF BOARDMSG, OFFSET boardPass, OFFSET boardBuf
 		CALL BoardToWnd
-		JMP done
+		copyStruct SIZEOF BOARDMSG, OFFSET wndBuf, OFFSET wndPass
+		JMP sendMsg
+
+	sendMsg:
 
 	done:
 	RET
