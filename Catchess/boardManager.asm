@@ -1,4 +1,5 @@
 INCLUDE Chess.inc
+INCLUDE ChessMacros.inc
 INCLUDE Board.inc
 INCLUDE BoardStructs.inc
 INCLUDE BoardDef.inc
@@ -350,14 +351,27 @@ GetSqrColor ENDP
 ; TODO: remove initial test for old coord representation once it is no longer necessary
 ; @ Desc:		Gets the piece in the requested square or returns null for an empty square
 GetSqrContent PROC
-; @ Params:		BYTE:	al	-	x coord
-;				BYTE:	ah	-	y coord
-; @ Return:		BYTE:	al	-	piece code or null for empty
+; @ Params:		BYTE:	al			-	x coord
+;				BYTE:	ah			-	y coord
+; @ Return:		BYTE:	al			-	piece code or null for empty
 	TEST eax, 0FFFF0000h
 	JZ getCont
 	CALL OldGetSqrContent
 	JMP done
 	getCont:
+	PUSHREG < esi, edx, ebx >
+	MOV esi, OFFSET board
+	MOV bl, NUM_COLS		; Get offset of column of coord
+	MUL bl					;
+	MOVZX edx, al			;
+	ADD esi, edx			;
+	MOV al, ah				; Get offset of piece
+	MOV bl, NUM_ROWS		;
+	MUL bl					;
+	MOVZX edx, al			;
+	ADD esi, edx			;
+	MOV al, BYTE PTR [esi]
+	POPREG < ebx, edx, esi >
 	done:
 	RET
 GetSqrContent ENDP
