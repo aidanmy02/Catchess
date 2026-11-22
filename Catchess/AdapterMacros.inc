@@ -45,11 +45,21 @@ wndToBoardImg MACRO imgCode
 	POP esi
 ENDM
 
-; @ Description: Converts a board coord to a point
-boardToWndBc MACRO
-; @ Params:		eax:	board coord value
-; @ Result:		ax:		point value
-	
+; @ Description: Converts a board coord to a point specifying the bottom left corner of the square
+boardToWndPt MACRO sqrlen, bc
+; @ Params:		DWORD:	sqrLen	-	size of a square in the window
+;				DWORD:	bc		-	board coordinate
+; @ Result:		DWORD:	eax		-	point value
+	PUSH edx
+	PUSH ebx
+
+	PUSH sqrlen
+	PUSH bc
+	POP eax
+	POP ebx
+
+	POP ebx
+	POP edx
 ENDM
 
 ; @ Description: Converts an image code to a piece code

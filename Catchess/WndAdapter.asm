@@ -13,7 +13,7 @@ EXTERN wndPass:WNDMSG
 EXTERN pcImgAdapt:BYTE
 
 .code
-; @ Description: Converts a struct containing data to WNDMSG format
+; @ Desc:		Converts a struct containing data to WNDMSG format
 WndAdapter PROC
 ; @ Params:		BYTE:	al			-	Contains code for the type of struct to be converted
 ;				DWORD:	[esp + 4]	-	Pointer for struct to be converted
@@ -37,6 +37,7 @@ WndAdapter PROC
 	RET
 WndAdapter ENDP
 
+; @ Desc:		Converts board compatible data to wnd compatible data
 BoardToWnd PROC
 	RET
 BoardToWnd ENDP
