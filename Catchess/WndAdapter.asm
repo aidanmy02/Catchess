@@ -13,25 +13,23 @@ EXTERN boardPass:BOARDMSG
 EXTERN wndBuf:WNDMSG
 EXTERN wndPass:WNDMSG
 EXTERN pcImgAdapt:BYTE
-
+PUBLIC WndAdapter
 .code
 ; @ Desc:		Converts a struct containing data to WNDMSG format
 WndAdapter PROC
 ; @ Params:		BYTE:	al			-	Contains code for the type of struct to be converted
 ; @ Return:		VOID
-	PUSH esi
-	MOV esi, [ebp + 8]
+	
 
 	CMP al, ADAPT_BOARDMSG
 	JZ adaptBoardMsg
 	JMP done
 	adaptBoardMsg:
 		copyStruct SIZEOF BOARDMSG, OFFSET boardPass, OFFSET boardBuf
-		CALL BoardToWnd
+		;CALL BoardToWnd
 		JMP done
 
 	done:
-	POP ebp
 	RET
 WndAdapter ENDP
 

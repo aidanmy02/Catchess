@@ -1,4 +1,5 @@
 INCLUDE Config.inc
+INCLUDE AdapterDef.inc
 INCLUDE Board.inc
 INCLUDE BoardDef.inc
 INCLUDE BoardStructs.inc
@@ -9,6 +10,7 @@ INFINITE EQU 0FFFFFFFFh
 ; Procedures
 EXTERN BoardAdapter:PROTO
 EXTERN GetSqrContent:PROTO
+EXTERN WndAdapter:PROTO
 
 ; Structs
 EXTERN boardPass:BOARDMSG
@@ -45,7 +47,8 @@ InitBoard PROC
 			CALL GetSqrContent			;
 			MOV boardPass.pc, al		;
 			
-			;CALL BoardAdapter
+			MOV al, ADAPT_BOARDMSG
+			CALL WndAdapter
 
 		JMP startRow
 		endRow:

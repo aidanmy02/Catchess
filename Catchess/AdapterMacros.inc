@@ -48,7 +48,8 @@ ENDM
 ; @ Description: Converts a board coord to a point specifying the bottom left corner of the square
 boardToWndPt MACRO sqrlen, bc
 ; @ Params:		DWORD:	sqrLen	-	size of a square in the window
-;				DWORD:	bc		-	board coordinate
+;				DWORD:	x		-	x coord of board coord
+;				DWORD:	y		-	y coord of board coord
 ; @ Result:		DWORD:	eax		-	point value
 	PUSH edx
 	PUSH ebx
@@ -103,7 +104,7 @@ boardToWndBr MACRO mvCode, bc
 	JZ getCheckMateHL
 
 	getSqrColor:
-		MOV ax, bc
+		MOVZX eax, bc
 		CALL GetSquareColor
 		CMP al, WHITE
 		JZ whiteBr
