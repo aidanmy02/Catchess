@@ -7,8 +7,8 @@ INCLUDE WndDef.inc
 INCLUDE AdapterDef.inc
 
 PUBLIC OldInitWnd
-
-WndProc PROTO, wpHWnd:DWORD, wpUMsg:DWORD, wpWParam:DWORD, wpLParam:DWORD
+PUBLIC OldWndProc
+OldWndProc PROTO, wpHWnd:DWORD, wpUMsg:DWORD, wpWParam:DWORD, wpLParam:DWORD
 
 EXTERNDEF curHL:MOVESTRUCT
 EXTERNDEF prevHL:MOVESTRUCT
@@ -36,7 +36,7 @@ className BYTE "Wnd",0
 ; Params for RegisterClassA
 WndClass WNDCLASSEXA <	SIZEOF WNDCLASSEXA,\	; cbSize
 						NULL,\					; style
-						OFFSET WndProc,\		; lpfnWndProc
+						OFFSET OldWndProc,\		; lpfnWndProc
 						NULL,\					; cbClsExtra
 						NULL,\					; cbWndExtra
 						NULL,\					; hInstance
@@ -126,7 +126,7 @@ OldWinMain PROC, hInstance:DWORD, hPrevInstance:DWORD, lpCmdLine:DWORD, nShowCmd
 	JMP msgLoop
 
 	endLoop:
-	INVOKE WndProc,		NULL,\				; hWnd
+	INVOKE OldWndProc,	NULL,\				; hWnd
 						WM_DESTROY,\		; uMsg
 						NULL,\				; wParam
 						NULL				; lParam
@@ -136,7 +136,7 @@ OldWinMain ENDP
 
 ; Implementation of WndProc for message processing
 ; Source: https://learn.microsoft.com/en-us/windows/win32/api/winuser/nc-winuser-wndproc
-WndProc PROC, hWnd:DWORD, wpUMsg:DWORD, wpWParam:DWORD, wpLParam:DWORD
+OldWndProc PROC, hWnd:DWORD, wpUMsg:DWORD, wpWParam:DWORD, wpLParam:DWORD
 	; Get WP code
 	MOV eax, wpUMsg
 
@@ -274,7 +274,7 @@ WndProc PROC, hWnd:DWORD, wpUMsg:DWORD, wpWParam:DWORD, wpLParam:DWORD
 
 	wpDone:
 	RET
-WndProc ENDP
+OldWndProc ENDP
 
 ;
 clickHandler PROC
@@ -471,7 +471,7 @@ OldInitWnd PROC
 	SUB ebx, defaultRect.top		;
 
 	INVOKE CreateWindowExA, NULL,\					; dwExStyle
-							ADDR className,\		; lpClassName
+							ADDR wndName,\		; lpClassName
 							ADDR wndName,\			; lpWindowName
 							WS_OVERLAPPEDWINDOW,\	; dwStyle
 							CW_USEDEFAULT,\			; x

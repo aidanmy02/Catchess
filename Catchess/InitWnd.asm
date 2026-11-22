@@ -20,13 +20,14 @@ wc WNDCLASSEXA <SIZEOF WNDCLASSEXA>		; WNDCLASS struct for RegisterClassA
 InitWnd PROC
 ; @ Params:		DWORD:	eax		-	Pointer to the WndProc procedure
 ; @ Return:		VOID
+	MOV wc.lpfnWndProc, eax		; Set pointer to WndProc
 	CALL CreateWnd
 	RET
 InitWnd ENDP
 
 ; @ Desc:		Registers and creates window
 CreateWnd PROC
-; @ Params:		DWORD:	eax		-	Pointer to the WndProc procedure
+; @ Params:		NONE
 ; @ Return:		VOID
 	INVOKE GetModuleHandleA, NULL					; lpModuleName
 	checkError ERRTYPE_SYSCALL, ERR_GETHANDLE
@@ -36,6 +37,10 @@ CreateWnd PROC
 						IDC_ARROW					; lpCursorName
 	checkError ERRTYPE_SYSCALL, ERR_LOADCURSOR
 	MOV wc.hCursor, eax								; Set cursor from result of LoadCursorA
+
+	MOV wc.lpszClassName, OFFSET className			; Set class name
+	INVOKE RegisterClassExA, ADDR wc				; lpWndClass
+	checkError ERRTYPE_SYSCALL, ERR_REGCLASS
 
 	CALL OldInitWnd
 	RET

@@ -5,6 +5,7 @@ INCLUDE WndDef.inc
 INCLUDE AdapterDef.inc
 
 EXTERN InitWnd:PROTO
+OldWndProc PROTO, wpHWnd:DWORD, wpUMsg:DWORD, wpWParam:DWORD, wpLParam:DWORD
 
 .code
 WinMain PROC, hInstance:DWORD, hPrevInstance:DWORD, lpCmdLine:DWORD, nShowCmd:DWORD
@@ -14,8 +15,8 @@ WinMain PROC, hInstance:DWORD, hPrevInstance:DWORD, lpCmdLine:DWORD, nShowCmd:DW
 	RET
 WinMain ENDP
 
-WndProc PROC, hWnd:DWORD, wpUMsg:DWORD, wpWParam:DWORD, wpLParam:DWORD
-
+WndProc PROC, hWnd:DWORD, uMsg:DWORD, wParam:DWORD, lParam:DWORD
+	INVOKE OldWndProc, hWnd, uMsg, wParam, lParam
 	RET
 WndProc ENDP
 
