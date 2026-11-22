@@ -359,7 +359,7 @@ PaintSquare PROC
 
 	POP esi 
 	POP ebp
-	RET
+	RET 4
 PaintSquare ENDP
 
 ; @ Desc:		Prints a piece or does nothing if piece is NULL
@@ -374,11 +374,23 @@ PaintPiece PROC
 
 	CMP (WNDMSG PTR [esi]).img, NULL
 	JZ done
-
+	
+	MOV eax, [ebp + 8]
+	INVOKE TransparentBlt,	eax,							; hdcDest
+							updateRect.left,				; xoriginDest
+							updateRect.top,	 				; yoriginDest
+							SQR_LEN,\						; wDest
+							SQR_LEN,\						; hDest
+							(WNDMSG PTR [esi]).img,			; hdcSrc
+							NULL,							; xoriginSrc
+							NULL,							; yoriginSrc
+							SQR_LEN,						; wSrc
+							SQR_LEN,						; hSrc
+							COLOR_TRANS
 	done:
 	POP esi
 	POP ebp
-	RET
+	RET 4
 PaintPiece ENDP
 
 ;
