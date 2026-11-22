@@ -306,6 +306,11 @@ PaintSquare PROC
 	MOV eax, (WNDMSG PTR [esi]).img
 	CALL GetImgDC
 	MOV paint.img, eax
+
+	INVOKE FillRect,	hdc,				; hDC
+						ADDR updateRect,	; lprc
+						paint.br			; hbr
+
 	POP esi
 	POP ebp
 	RET
