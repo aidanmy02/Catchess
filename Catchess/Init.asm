@@ -31,12 +31,14 @@ Init PROC
 								1,
 								NULL
 	
+	PUSH eax		; Save sem handle
 	INVOKE CreateThread,	NULL,\				; lpThreadAttributes
 							NULL,\				; dwStackSize
 							ADDR InitBoard,\	; lpStartAddress
-							NULL,\				; lpParameter
+							eax,\				; lpParameter
 							NULL,\				; dwCreationFlags
 							NULL				; lpThreadId
+	POP eax			; Restore sem handle
 
 	INVOKE WinMain,	NULL,
 					NULL,
