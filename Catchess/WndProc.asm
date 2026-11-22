@@ -47,14 +47,20 @@ WndProc PROC, hWnd:DWORD, uMsg:DWORD, wParam:DWORD, lParam:DWORD
 	MOV eax, uMsg
 	CMP eax, WM_PAINTSQR
 	JZ paintSqr
+	CMP eax, WM_DESTROY
+	JZ destroy
 	JMP wpSys
 	INVOKE OldWndProc, hWnd, uMsg, wParam, lParam
 	JMP done
 	
 	paintSqr:
-	PUSH wParam
-	CALL PaintSquare
-	JMP done
+		PUSH wParam
+		CALL PaintSquare
+		JMP done
+
+	destroy:
+		INVOKE ExitProcess, NULL
+		JMP done
 
 	wpSys:
 		INVOKE DefWindowProcA,	hWnd,\		; hWnd

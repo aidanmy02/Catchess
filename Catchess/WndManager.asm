@@ -316,13 +316,13 @@ GetSquareRect PROC
 	PUSH eax							; Save point
 	AND eax, 0FFFFh						; Get x coord
 	MOV (RECT PTR [esi]).left, eax		; Set left bound
-	ADD ax, SQR_LEN						; Set right bound
+	SUB ax, SQR_LEN						; Set right bound
 	MOV (RECT PTR [esi]).right, eax		;
 
 	POP eax								; Restore point
 	SHR eax, 16							; Shift y coord into ax
 	MOV (RECT PTR [esi]).bottom, eax	; Set bottom bound
-	ADD ax, SQR_LEN						; Set top bound
+	SUB ax, SQR_LEN						; Set top bound
 	MOV (RECT PTR [esi]).top, eax		;
 
 	POP esi
