@@ -176,10 +176,6 @@ OldWndProc PROC, hWnd:DWORD, wpUMsg:DWORD, wpWParam:DWORD, wpLParam:DWORD
 		JMP wpDone
 
 	wpSys:
-		INVOKE DefWindowProcA,	hWnd,\			; hWnd
-								wpUMsg,\		; uMsg
-								wpWParam,\		; wParam
-								wpLParam		; lParam
 
 	wpDone:
 	RET

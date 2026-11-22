@@ -53,11 +53,20 @@ WndProc PROC, hWnd:DWORD, uMsg:DWORD, wParam:DWORD, lParam:DWORD
 	MOV eax, uMsg
 	CMP eax, WM_PAINTSQR
 	JZ paintSqr
+	JMP wpSys
 	INVOKE OldWndProc, hWnd, uMsg, wParam, lParam
 	JMP done
+	
 	paintSqr:
 	PUSH wParam
 	CALL PaintSquare
+	JMP done
+
+	wpSys:
+		INVOKE DefWindowProcA,	hWnd,\		; hWnd
+								uMsg,\		; uMsg
+								wParam,\	; wParam
+								lParam		; lParam
 	done:
 	RET
 WndProc ENDP
