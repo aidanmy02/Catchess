@@ -20,10 +20,9 @@ pcImgAdapt BYTE 'P','R','N','B','Q','K','p','r','n','b','q','k',0
 .code
 ; @ Description: Converts a struct containing data to BOARDMSG format
 BoardAdapter PROC
-; @ Params:		al -	Contains code for the type of struct to be converted
-;				stack - Address for struct to be converted
-;
-; @ Return:		void
+; @ Params:		BYTE:	al			-	Contains code for the type of struct to be converted
+;				DWORD:	[esp + 4]	-	Pointer for struct to be converted
+; @ Return:		VOID
 	PUSH ebp
 	MOV ebp, esp
 
