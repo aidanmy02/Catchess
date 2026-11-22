@@ -54,7 +54,9 @@ WndProc PROC, hWnd:DWORD, uMsg:DWORD, wParam:DWORD, lParam:DWORD
 	JMP done
 	
 	paintSqr:
-		PUSH wParam
+		INVOKE GetDC,	hWndMain
+		PUSH eax
+		MOV eax, wParam
 		CALL PaintSquare
 		JMP done
 

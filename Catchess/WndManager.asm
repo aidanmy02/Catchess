@@ -294,8 +294,7 @@ GetImgDC PROC
 	PUSH ebx
 
 	AND eax, 0FFh
-	INC eax
-	ADD eax, hPieceDC[eax * TYPE DWORD]
+	MOV eax, hPieceDC[eax * TYPE DWORD]
 
 	POP ebx
 	POP edx
@@ -331,12 +330,13 @@ GetSquareRect ENDP
 
 ; @ Desc:		Paints a square the desired color
 PaintSquare PROC
-; @ Params:		DWORD:	eax		-	ptr to a WNDMSG struct
+; @ Params:		DWORD:	eax			-	ptr to a WNDMSG struct
+; @ Params:		DWORD:	[esp + 8]	-	hDC
 ; @ Return:		VOID
 	PUSH ebp
 	MOV ebp, esp
 	PUSH esi
-	MOV esi, [ebp + 8]
+	MOV esi, eax
 
 	MOV eax, OFFSET updateRect
 	MOV paint.pt, eax				; Set paint.pt to the RECT to be painted
@@ -352,29 +352,32 @@ PaintSquare PROC
 	CALL GetBrushHandle
 	MOV paint.br, eax
 
-	INVOKE GetDC,		hWndMain			; hWnd
-
+	MOV eax, [ebp + 8]
 	INVOKE FillRect,	eax,				; hDC
 						ADDR updateRect,	; lprc
 						paint.br			; hbr
 
-	POP esi
+	POP esi 
 	POP ebp
 	RET
 PaintSquare ENDP
 
 ; @ Desc:		Prints a piece or does nothing if piece is NULL
 PaintPiece PROC
-; @ Params:		DWORD:	eax		-	ptr to a WNDMSG struct
+; @ Params:		DWORD:	eax			-	ptr to a WNDMSG struct
+; @ Params:		DWORD:	[esp + 8]	-	hDC
 ; @ Return:		VOID
+	PUSH ebp
+	MOV ebp, esp
 	PUSH esi
-	MOV eax, esi
+	MOV esi, eax
 
 	CMP (WNDMSG PTR [esi]).img, NULL
 	JZ done
 
 	done:
 	POP esi
+	POP ebp
 	RET
 PaintPiece ENDP
 
