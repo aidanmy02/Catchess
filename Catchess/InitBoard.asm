@@ -13,7 +13,25 @@ WaitForSingleObject PROTO,	hHandle:DWORD,
 
 .code
 InitBoard PROC
+	MOV ecx, NUM_COLS	; Outer loop over columns
+	INC ecx				;
 
+	startCol:
+		LOOP loopCol
+		JMP endCol
+	loopCol:
+		PUSH ecx			; Save outer loop counter
+		MOV ecx, NUM_ROWS	; Inner loop over rows
+		INC ecx				;
+		startRow:
+			LOOP loopRow
+			JMP endRow
+		loopRow:
+		JMP startRow
+		endRow:
+		POP ecx				; Restore outer loop counter
+	JMP startCol
+	endCol:
 	RET
 InitBoard ENDP
 
