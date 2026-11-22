@@ -92,7 +92,11 @@ ErrorPost PROC
 		MOV eax, OFFSET beginPaintErrMsg
 		JMP postErr
 	errGetMsg:
+		MOV eax, OFFSET getMsgErrMsg
+		JMP postErr
 	errDispMsg:
+		MOV eax, OFFSET dispMsgErrMsg
+		JMP postErr
 	
 	postErr:
 		INVOKE MessageBoxA,		NULL,			; hWnd

@@ -90,12 +90,6 @@ LoadImageA PROTO,		hInstance:DWORD,\
 						cyDesired:DWORD,\
 						uFlags:DWORD
 
-; Source: https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-messageboxa					;
-MessageBoxA PROTO,		hWnd:DWORD,\
-						lpTEXT:DWORD,\
-						lpCaption:DWORD,\
-						uType:DWORD
-
 ; Source: https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-postmessagea
 PostMessageA PROTO,		hWnd:DWORD,\
 						msg:DWORD,\
