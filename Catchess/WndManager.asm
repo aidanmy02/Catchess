@@ -451,17 +451,8 @@ InitWnd PROC
 	INVOKE AdjustWindowRect,ADDR defaultRect,\
 							WS_OVERLAPPEDWINDOW,\
 							FALSE
-	
-	; Check if window dimensions were received
-	CMP eax, NULL
-	JNZ windowAdjusted
+	checkError ERRTYPE_SYSCALL, ERR_ADJRECT
 
-	; AdjustWindowRect failed
-	MOV eax, ERR_ADJRECT
-	PUSH eax
-	CALL errWnd
-
-	windowAdjusted:
 	MOV eax, defaultRect.right
 	SUB eax, defaultRect.left
 
@@ -642,9 +633,6 @@ errWnd PROC
 	; Get error code
 	MOV eax, [ebp + 8]
 
-	; Identifying error type
-	CMP eax, ERR_ADJRECT
-	JZ adjRectErr
 	CMP eax, ERR_BEGINPAINT
 	JZ beginPaintErr
 	JMP errDefault
@@ -661,9 +649,6 @@ errWnd PROC
 	PUSH OFFSET loadCursorErrMsg
 	JMP postMsg
 
-	regClassErr:
-	PUSH OFFSET regClassErrMsg
-	JMP postMsg
 
 	adjRectErr:
 	PUSH OFFSET adjRectErrMsg
