@@ -347,8 +347,23 @@ GetSqrColor PROC
 	RET
 GetSqrColor ENDP
 
-;
+; TODO: remove initial test for old coord representation once it is no longer necessary
+; @ Desc:		Gets the piece in the requested square or returns null for an empty square
 GetSqrContent PROC
+; @ Params:		BYTE:	al	-	x coord
+;				BYTE:	ah	-	y coord
+; @ Return:		BYTE:	al	-	piece code or null for empty
+	TEST eax, 0FFFF0000h
+	JZ getCont
+	CALL OldGetSqrContent
+	JMP done
+	getCont:
+	done:
+	RET
+GetSqrContent ENDP
+
+;
+OldGetSqrContent PROC
 ;	@ Params:	ax - x coord
 ;				eax upper half - y coord
 ;
@@ -382,7 +397,7 @@ GetSqrContent PROC
 	POP ecx
 	POP ebx
 	RET
-GetSqrContent ENDP
+OldGetSqrContent ENDP
 
 ;
 isWhitePiece PROC
