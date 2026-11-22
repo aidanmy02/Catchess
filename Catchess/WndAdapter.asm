@@ -49,6 +49,19 @@ GetSquareColor PROC
 	PUSH edx
 	PUSH ebx
 
+	ADD al, ah
+	MOV ebx, 2
+	DIV bl
+	CMP al, 0
+	JNZ whiteSqr
+
+	MOV al, BLACK
+	JMP done
+
+	whiteSqr:
+		MOV al, WHITE
+
+	done:
 	POP ebx
 	POP edx
 	RET

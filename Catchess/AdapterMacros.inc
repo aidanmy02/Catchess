@@ -103,6 +103,7 @@ boardToWndBr MACRO mvCode
 	JZ getCheckMateHL
 
 	getSqrColor:
+		CALL GetSquareColor
 	getHL:
 	getCheckHL:
 	getCheckMateHL:
