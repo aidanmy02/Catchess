@@ -353,7 +353,9 @@ PaintSquare PROC
 	CALL GetBrushHandle
 	MOV paint.br, eax
 
-	INVOKE FillRect,	hdc,				; hDC
+	INVOKE GetDC,		hWndMain			; hWnd
+
+	INVOKE FillRect,	eax,				; hDC
 						ADDR updateRect,	; lprc
 						paint.br			; hbr
 
