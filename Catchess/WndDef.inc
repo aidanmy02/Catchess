@@ -69,12 +69,5 @@ updateRect	RECT <	0,\						; left
 					SQR_LEN * NUM_ROWS,\	; right
 					SQR_LEN * NUM_COLS	>	; bottom
 
-; Brush handles
-hWhiteBr		DWORD	?
-hBlackBr		DWORD	?
-hHLBr			DWORD	?
-hCheckHLBr		DWORD	?
-hCheckMateHLBr	DWORD	?
-
 
 		

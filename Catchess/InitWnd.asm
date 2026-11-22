@@ -73,6 +73,7 @@ InitWnd PROC
 	MOV wc.lpfnWndProc, eax		; Set pointer to WndProc
 	CALL CreateWnd
 	CALL InitBMPs
+	CALL InitBrushes
 	RET
 InitWnd ENDP
 

@@ -382,9 +382,7 @@ transCoordsToBoard PROC
 	RET
 transCoordsToBoard ENDP
 
-; @ Desc:	Creates brushes for painting in window
-InitBrushes PROC
-; @ Params:	NONE
+
 comment @
 	INVOKE CreateSolidBrush,	COLOR_WHITE				; color
 	MOV hWhiteBr, eax
@@ -401,12 +399,10 @@ comment @
 	INVOKE CreateSolidBrush,	COLOR_CHECKMATEHL
 	MOV hCheckMateHLBr, eax
 	@
-	RET
-InitBrushes ENDP
+
 
 ; Registers window class and creates window
 OldInitWnd PROC
-	CALL InitBrushes
 
 	INVOKE ShowWindow,			hWndMain,				; hWnd
 								SW_SHOWDEFAULT			; nCmdShow
