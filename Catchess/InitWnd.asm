@@ -6,6 +6,9 @@ INCLUDE Wnd.inc
 INCLUDE WndStructs.inc
 INCLUDE WndDef.inc
 
+PUBLIC InitWnd
+EXTERN OldInitWnd:PROTO
+
 .data
 className BYTE "Catchess", 0			; class name for RegisterClassA
 wndName EQU className					; window name for CreateWindowExA
@@ -16,11 +19,15 @@ wc WNDCLASSEXA <SIZEOF WNDCLASSEXA>		; WNDCLASS struct for RegisterClassA
 InitWnd PROC
 ; @ Params:		DWORD:	eax		-	Pointer to the WndProc procedure
 ; @ Return:		VOID
-	
+	CALL CreateWnd
 	RET
 InitWnd ENDP
 
+; @ Desc:		Registers and creates window
 CreateWnd PROC
+; @ Params:		DWORD:	eax		-	Pointer to the WndProc procedure
+; @ Return:		VOID
+	CALL OldInitWnd
 	RET
 CreateWnd ENDP
 END

@@ -6,7 +6,7 @@ INCLUDE WndStructs.inc
 INCLUDE WndDef.inc
 INCLUDE AdapterDef.inc
 
-PUBLIC InitWnd
+PUBLIC OldInitWnd
 
 WndProc PROTO, wpHWnd:DWORD, wpUMsg:DWORD, wpWParam:DWORD, wpLParam:DWORD
 
@@ -457,7 +457,7 @@ InitBrushes PROC
 InitBrushes ENDP
 
 ; Registers window class and creates window
-InitWnd PROC
+OldInitWnd PROC
 	INVOKE GetModuleHandleA, NULL					; lpModuleName
 	checkError ERRTYPE_SYSCALL, ERR_GETHANDLE
 	MOV WndClass.hInstance, eax						; Set hInstance from result of GetModuleHandleA
@@ -502,7 +502,7 @@ InitWnd PROC
 								SW_SHOWDEFAULT			; nCmdShow
 
 	RET 
-InitWnd ENDP
+OldInitWnd ENDP
 
 ;
 GetImgOffset PROC
