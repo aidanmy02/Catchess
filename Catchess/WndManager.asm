@@ -455,11 +455,6 @@ InitBrushes ENDP
 
 ; Registers window class and creates window
 OldInitWnd PROC
-
-
-	INVOKE RegisterClassExA, ADDR WndClass			; lpWndClass
-	checkError ERRTYPE_SYSCALL, ERR_REGCLASS
-
 	INVOKE CreateWindowExA, NULL,\					; dwExStyle
 							ADDR wndName,\		; lpClassName
 							ADDR wndName,\			; lpWindowName

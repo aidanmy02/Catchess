@@ -52,6 +52,19 @@ CreateWnd PROC
 	MOV ebx, updateRect.bottom		;
 	SUB ebx, updateRect.top			;
 
+	INVOKE CreateWindowExA, NULL,\					; dwExStyle
+							ADDR wndName,\		; lpClassName
+							ADDR wndName,\			; lpWindowName
+							WS_OVERLAPPEDWINDOW,\	; dwStyle
+							CW_USEDEFAULT,\			; x
+							CW_USEDEFAULT,\			; y
+							eax,\					; nWidth
+							ebx,\					; nHeight
+							NULL,\					; hWndParent
+							NULL,\					; hMenu
+							wc.hInstance,\			; hInstance
+							NULL					; lpParam
+
 	CALL OldInitWnd
 	RET
 CreateWnd ENDP
