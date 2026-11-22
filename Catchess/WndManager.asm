@@ -306,9 +306,25 @@ GetImgDC ENDP
 
 ; @ Desc:		Produces a rect for a square specified by the bottom left corner of a point
 GetSquareRect PROC
-; @ Params:		DWORD:	eax		-	a point
-; @ Return:		DWORD:	eax		-	a pointer to a RECT structure
+; @ Params:		DWORD:	eax			-	a point
+; @ Return:		VOID
+	PUSH ebp
+	MOV ebp, esp
+	MOV esi, [ebp + 8]
 
+	PUSH eax							; Save point
+	AND eax, 0FFFFh						; Get x coord
+	MOV (RECT PTR [esi]).left, eax		; Set left bound
+	ADD ax, SQR_LEN						; Set right bound
+	MOV (RECT PTR [esi]).right, eax		;
+
+	POP eax								; Restore point
+	SHR eax, 16							; Shift y coord into ax
+	MOV (RECT PTR [esi]).bottom, eax	; Set bottom bound
+	ADD ax, SQR_LEN						; Set top bound
+	MOV (RECT PTR [esi]).top, eax		;
+
+	POP ebp
 	RET
 GetSquareRect ENDP
 
