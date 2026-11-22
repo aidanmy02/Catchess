@@ -11,6 +11,10 @@ EXTERN OldInitWnd:PROTO
 EXTERN OldInitBmps:PROTO
 
 ; Syscalls
+; Source: https://learn.microsoft.com/en-us/windows/win32/api/wingdi/nf-wingdi-createcompatibledc
+;		  https://learn.microsoft.com/en-us/previous-versions/windows/embedded/ee504566(v=winembedded.60)?redirectedfrom=MSDN
+CreateCompatibleDC PROTO,	hDC:DWORD
+
 ; Source: https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-loadimagea
 LoadImageA PROTO,		hInstance:DWORD,\
 						lpName:DWORD,\
@@ -100,6 +104,7 @@ CreateWnd ENDP
 InitBMPs PROC
 ; @ Params:		NONE
 ; @ Return:		VOID
+	LOCAL	hBMP:DWORD
 	PUSHAD
 
 	MOV ecx, NULL
@@ -107,7 +112,13 @@ InitBMPs PROC
 	initBMPLoop:
 		PUSH ecx
 		MOV esi, edi
+		
 		PUSHREG < edi, esi, ecx>
+		INVOKE CreateCompatibleDC,	NULL				; hDC
+		POP ecx
+		MOV hPieceDC[ecx * TYPE DWORD], eax				; Save device context for piece
+
+		PUSH ecx
 		INVOKE LoadImageA,		NULL,\							; hInst
 								esi,\							; lpszName
 								IMAGE_BITMAP,\					; uType
