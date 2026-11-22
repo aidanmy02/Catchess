@@ -44,18 +44,6 @@ hPieceDC DWORD NUM_IMGS DUP(0)
 .code
 ; Implementation of WinMain for message passing to window
 OldWinMain PROC, hInstance:DWORD, hPrevInstance:DWORD, lpCmdLine:DWORD, nShowCmd:DWORD
-	MOV eax, hPrevInstance
-	CMP eax, NULL
-	JNZ msgLoop
-
-	MOV prevHL.uMsg, BP_INIT
-	INVOKE CreateThread,	NULL,\				; lpThreadAttributes
-							NULL,\				; dwStackSize
-							ADDR BoardProc,\	; lpStartAddress
-							ADDR prevHL,\		; lpParameter
-							NULL,\				; dwCreationFlags
-							ADDR pid			; lpThreadId
-
 	msgLoop:
 	INVOKE GetMessageA,		ADDR msg,\			; lpMsg
 							hWndMain,\			; hWnd

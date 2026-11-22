@@ -57,7 +57,7 @@ OldBoardProc PROC
 	JMP bpDone
 
 	bpInit:
-		CALL InitBoard
+		;CALL InitBoard
 		INVOKE ExitThread,	NULL
 
 	bpCont:
@@ -220,7 +220,7 @@ OldBoardProc PROC
 	RET 4
 OldBoardProc ENDP
 
-InitBoard PROC
+OldInitBoard PROC
 	; Loop over all columns
 	MOV ecx, numCols
 	INC ecx
@@ -281,7 +281,7 @@ InitBoard PROC
 
 	endLoop:
 	RET
-InitBoard ENDP
+OldInitBoard ENDP
 
 ;
 isValidMove PROC

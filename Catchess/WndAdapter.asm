@@ -36,6 +36,7 @@ WndAdapter PROC
 		JMP sendMsg
 
 	sendMsg:
+		
 
 	done:
 	RET
