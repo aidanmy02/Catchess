@@ -9,6 +9,7 @@ INCLUDE WndDef.inc
 PUBLIC InitWnd
 EXTERN OldInitWnd:PROTO
 
+
 .data
 className BYTE "Catchess", 0			; class name for RegisterClassA
 wndName EQU className					; window name for CreateWindowExA
@@ -35,6 +36,7 @@ CreateWnd PROC
 						IDC_ARROW					; lpCursorName
 	checkError ERRTYPE_SYSCALL, ERR_LOADCURSOR
 	MOV wc.hCursor, eax								; Set cursor from result of LoadCursorA
+
 	CALL OldInitWnd
 	RET
 CreateWnd ENDP

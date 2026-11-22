@@ -47,7 +47,7 @@ BoardAdapter PROC
 BoardAdapter ENDP
 
 WndToBoard PROC 
-	wndToBoardPt SQRLEN, wndBuf.pt
+	wndToBoardPt SQR_LEN, wndBuf.pt
 	MOV boardBuf.coord, ax
 
 	wndToBoardImg wndBuf.img
