@@ -1,6 +1,7 @@
 INCLUDE Config.inc
 INCLUDE Chess.inc
 INCLUDE Error.inc
+INCLUDE ErrorMsgs.inc
 
 SIZE_HEAP_ERR EQU 128
 

@@ -26,5 +26,3 @@ POPADRET MACRO
 	MOV [esp + 28], eax
 	POPAD
 ENDM
-	
-ENDM
