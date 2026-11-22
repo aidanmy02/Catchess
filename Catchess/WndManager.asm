@@ -24,20 +24,6 @@ pid DWORD ?
 ; Params for WNDCLASSEXA Struct
 className BYTE "Wnd",0
 
-; Params for RegisterClassA
-WndClass WNDCLASSEXA <	SIZEOF WNDCLASSEXA,\	; cbSize
-						NULL,\					; style
-						OFFSET OldWndProc,\		; lpfnWndProc
-						NULL,\					; cbClsExtra
-						NULL,\					; cbWndExtra
-						NULL,\					; hInstance
-						NULL,\					; hIcon
-						NULL,\					; hCursor
-						COLOR_WINDOW + 1,\		; hbrBackground
-						NULL,\					; lpszMenuName
-						OFFSET className,\		; lpszClassName
-						NULL	>				; hIconSm
-
 sqrLen EQU 60
 
 ; Initialize PAINTSTRUCT
