@@ -364,7 +364,7 @@ GetSqrContent PROC
 	MOV esi, OFFSET board
 
 	MOV bl, NUM_COLS		; Get offset of column of coord
-	DEC bl					;
+	DEC al					;
 	MUL bl					;
 	MOVZX edx, al			;
 	ADD esi, edx			;
