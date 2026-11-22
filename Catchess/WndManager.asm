@@ -244,6 +244,25 @@ clickHandler PROC
 	RET
 clickHandler ENDP
 
+; @	Desc:		Gets the brush handle for the specified color
+GetBrushHandle PROC
+; @ Params:		BYTE:	al	-	color code
+; @ Return:		DWORD:	eax	-	handle to the brush
+	CMP al, WHITE
+	JZ whiteBr
+	CMP al, BLACK
+	JZ blackBr
+	CMP al, CLICKHL
+	JZ clickHLBr
+	whiteBr:
+	blackBr:
+	clickHLBr:
+	checkHLBr:
+	checkMateHLBr:
+	done:
+	RET
+GetBrushHandle ENDP
+
 ; @ Desc:		Gets the device context of the bitmap at the provided offset
 GetImgDC PROC
 ; @ Params:		BYTE:	al	-	image code
