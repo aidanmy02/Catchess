@@ -123,7 +123,9 @@ InitBMPs PROC
 		INVOKE CreateCompatibleDC,	NULL				; hDC
 		POP ecx
 		MOV hPieceDC[ecx * TYPE DWORD], eax				; Save device context for piece
-
+		
+		POP esi
+		PUSH esi
 		PUSH ecx
 		INVOKE LoadImageA,		NULL,\							; hInst
 								esi,\							; lpszName
@@ -138,6 +140,7 @@ InitBMPs PROC
 								eax								; hObject
 
 		POPREG < ecx, esi, edi >
+		strScan esi, NULL
 		POP ecx
 		PUSH ecx
 		CALL OldInitBmps

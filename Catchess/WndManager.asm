@@ -532,22 +532,7 @@ GetImgOffset PROC
 GetImgOffset ENDP
 
 OldInitBmps PROC
-	PUSH ecx	; Save ecx, syscalls change val
-	MOV esi, ecx
-
-	PUSH eax
-	PUSH ecx
-	XOR eax, eax
-	MOV ecx, -1
-	REPNZ SCASB
-	POP ecx
-	POP eax
-	PUSH edi
-
-	POP edi
-	POP ecx
-	INC ecx
-	CMP ecx, NUM_IMGS
+	
 
 	RET
 OldInitBmps ENDP
