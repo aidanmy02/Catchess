@@ -60,3 +60,20 @@ POPREG MACRO	regs:REQ
 		POP reg
 	ENDM
 ENDM
+
+; @ Desc:		Scans a string for a specific character
+strScan MACRO	src, c
+; @ Params:		DWORD:	src		-	offset of the string; must be a register or memory location
+;				DWORD:	c		-	character to be found
+; @ Result:		DWORD:	src		-	offset of char + 1
+; @ Comments:	Assumes that string contains the character. Will not stop until character is found
+	PUSHREG < edi, ecx, eax >
+	PUSH src
+	POP edi
+	PUSH c
+	POP eax
+	MOV ecx, -1
+	REPNE SCASB
+	MOV src, edi
+	POPREG < eax, ecx, edi >
+ENDM
