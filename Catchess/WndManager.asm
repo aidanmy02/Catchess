@@ -446,17 +446,8 @@ InitWnd PROC
 	MOV WndClass.hCursor, eax
 
 	INVOKE RegisterClassExA, ADDR WndClass
+	checkError ERRTYPE_SYSCALL, ERR_REGCLASS
 
-	; Check if class was registered
-	CMP eax, NULL
-	JNZ classRegistered
-
-	; RegisterClassExA failed
-	MOV eax, ERR_REGCLASS
-	PUSH eax
-	CALL errWnd
-
-	classRegistered:
 	INVOKE AdjustWindowRect,ADDR defaultRect,\
 							WS_OVERLAPPEDWINDOW,\
 							FALSE
@@ -652,12 +643,6 @@ errWnd PROC
 	MOV eax, [ebp + 8]
 
 	; Identifying error type
-	CMP eax, ERR_CREATE
-	JZ createErr
-	CMP eax, ERR_GETHANDLE
-	JZ getHandleErr
-	CMP eax, ERR_REGCLASS
-	JZ regClassErr
 	CMP eax, ERR_ADJRECT
 	JZ adjRectErr
 	CMP eax, ERR_BEGINPAINT

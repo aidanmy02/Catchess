@@ -106,6 +106,7 @@ ErrorPost PROC
 								ADDR errTitle,	; lpCaption
 								NULL			; uType
 
+	RET
 ErrorPost ENDP
 
 END
