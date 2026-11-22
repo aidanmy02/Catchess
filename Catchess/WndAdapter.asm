@@ -36,10 +36,12 @@ WndAdapter PROC
 		JMP sendMsg
 
 	sendMsg:
+		PUSHAD
 		INVOKE SendMessageA,	hWndMain,		; hWnd
 								WM_PAINTSQR,	; uMsg
 								ADDR wndPass,	; wParam
 								NULL
+		POPAD
 
 	done:
 	RET
@@ -47,10 +49,12 @@ WndAdapter ENDP
 
 ; @ Desc:		Converts board compatible data to wnd compatible data
 BoardToWnd PROC
+	PUSH ebx
 	MOVZX eax, boardBuf.coord.x
 	MOVZX ebx, boardBuf.coord.y
 	boardToWndPt SQR_LEN, eax, ebx
 	MOV wndBuf.pt, eax
+	POP ebx
 
 	boardToWndImg boardBuf.pc
 	MOV wndBuf.img, eax

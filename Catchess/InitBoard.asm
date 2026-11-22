@@ -65,7 +65,7 @@ InitBoard PROC
 	endCol:
 	POPAD
 	POP ebp
-	RET
+	RET 4
 InitBoard ENDP
 
 END
