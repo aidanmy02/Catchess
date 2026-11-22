@@ -46,6 +46,7 @@ InitWnd PROC
 ; @ Return:		VOID
 	MOV wc.lpfnWndProc, eax		; Set pointer to WndProc
 	CALL CreateWnd
+	CALL InitBMPs
 	RET
 InitWnd ENDP
 
@@ -101,22 +102,25 @@ InitBMPs PROC
 ; @ Return:		VOID
 	PUSHAD
 
-	COMMENT @
 	MOV ecx, NULL
 	MOV edi, OFFSET imgPath
 	initBMPLoop:
 		PUSH ecx
+		MOV esi, edi
 		INVOKE LoadImageA,		NULL,\							; hInst
-								ecx,\							; lpszName
+								esi,\							; lpszName
 								IMAGE_BITMAP,\					; uType
 								SQR_LEN,\						; cxDesired
 								SQR_LEN,\						; cyDesired
 								LR_LOADFROMFILE					; fuLoad
 		POP ecx
+		PUSH ecx
+		CALL OldInitBmps
+		POP ecx
+		INC ecx
 	CMP ecx, NUM_IMGS
-	JZ done
+	JNZ initBMPLoop
 
-	@
 	done:
 	POPAD
 	RET

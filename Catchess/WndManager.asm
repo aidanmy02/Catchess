@@ -550,14 +550,14 @@ OldInitBmps PROC
 	REPNZ SCASB
 	POP ecx
 	POP eax
-
+	PUSH edi
 	INVOKE CreateCompatibleDC,	NULL							; hDC
 	MOV hPieceDC[esi * TYPE DWORD], eax
 
 	INVOKE SelectObject,		hPieceDC[esi * TYPE DWORD],\	; hDC
 								hBMP[esi * TYPE DWORD]			; hObject
 	MOV hReg[esi * TYPE DWORD], eax
-
+	POP edi
 	POP ecx
 	INC ecx
 	CMP ecx, NUM_IMGS
