@@ -12,4 +12,5 @@ WinMain PROC, hInstance:DWORD, hPrevInstance:DWORD, lpCmdLine:DWORD, nShowCmd:DW
 	INVOKE OldWinMain, hInstance, NULL, lpCmdLine, nShowCmd
 	RET
 WinMain ENDP
-END WinMain
+
+END

@@ -42,6 +42,9 @@
     <MASM Include="HeapHandler.asm">
       <Filter>Source Files</Filter>
     </MASM>
+    <MASM Include="Init.asm">
+      <Filter>Source Files</Filter>
+    </MASM>
   </ItemGroup>
   <ItemGroup>
     <None Include="Chess.inc">
