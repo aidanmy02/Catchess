@@ -330,7 +330,7 @@ GetSquareRect PROC
 	RET 4
 GetSquareRect ENDP
 
-; @ Desc:		Paints a square the desired color and puts the piece or nothing in it
+; @ Desc:		Paints a square the desired color
 PaintSquare PROC
 ; @ Params:		DWORD:	eax		-	ptr to a WNDMSG struct
 ; @ Return:		VOID
@@ -363,6 +363,22 @@ PaintSquare PROC
 	POP ebp
 	RET
 PaintSquare ENDP
+
+; @ Desc:		Prints a piece or does nothing if piece is NULL
+PaintPiece PROC
+; @ Params:		DWORD:	eax		-	ptr to a WNDMSG struct
+; @ Return:		VOID
+	PUSH esi
+	MOV eax, esi
+
+	CMP (WNDMSG PTR [esi]).img, NULL
+	JZ done
+
+	done:
+	POP esi
+	RET
+PaintPiece ENDP
+
 ;
 toggleHL PROC
 ;	@ Params:	eax - offset to MOVESTRUCT with coords to be highlighted
