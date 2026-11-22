@@ -1,3 +1,5 @@
+INCLUDE Config.inc
+INCLUDE AdapterMacros.inc
 INCLUDE Chess.inc
 INCLUDE ChessMacros.inc
 INCLUDE WndStructs.inc
@@ -39,6 +41,14 @@ WndAdapter ENDP
 
 ; @ Desc:		Converts board compatible data to wnd compatible data
 BoardToWnd PROC
+	boardToWndPt SQR_LEN, boardBuf.coord
+	MOV wndBuf.pt, eax
+
+	boardToWndImg boardBuf.pc
+	MOV wndBuf.img, eax
+
+	boardToWndBr boardBuf.mv, boardBuf.coord
+	MOV wndBuf.br, eax
 	RET
 BoardToWnd ENDP
 

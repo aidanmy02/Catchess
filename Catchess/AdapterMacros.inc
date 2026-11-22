@@ -74,7 +74,7 @@ boardToWndImg MACRO pcCode
 	PUSH edi
 	PUSH ecx
 
-	MOV ecx, NUM_PIECE_TYPES	; Scan for piece in array to get offset of imgs
+	MOV ecx, NUM_IMGS			; Scan for piece in array to get offset of imgs
 	MOV edi, OFFSET pcImgAdapt	;
 	MOV al, pcCode				;
 	REPNE SCASB					;
@@ -87,12 +87,11 @@ boardToWndImg MACRO pcCode
 ENDM
 
 ; @ Desc:		Gets brush handle for move type
-boardToWndBr MACRO mvCode
+boardToWndBr MACRO mvCode, bc
 ; @ Params:		BYTE:	mvCode	-	code for move type
 ; @ Result:		DWORD:	eax		-	handle to brush object
 	LOCAL done
-	PUSH mvCode
-	POP eax
+	MOVZX eax, mvCode
 
 	CMP al, MV_INVALID
 	JZ getSqrColor
@@ -104,6 +103,7 @@ boardToWndBr MACRO mvCode
 	JZ getCheckMateHL
 
 	getSqrColor:
+		MOV ax, bc
 		CALL GetSquareColor
 		CMP al, WHITE
 		JZ whiteBr
@@ -119,7 +119,7 @@ boardToWndBr MACRO mvCode
 		MOV eax, hCheckHLBr
 		JMP done
 	getCheckMateHL:
-		MOV eax, hCheckMateBr
+		MOV eax, hCheckMateHLBr
 		JMP done
 
 done:
