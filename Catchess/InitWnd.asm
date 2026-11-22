@@ -90,7 +90,26 @@ CreateWnd ENDP
 InitBMPs PROC
 ; @ Params:		NONE
 ; @ Return:		VOID
-	
+	PUSHAD
+
+	COMMENT @
+	MOV ecx, NULL
+	initBMPLoop:
+		PUSH ecx
+		INVOKE LoadImageA,		NULL,\							; hInst
+								ecx,\							; lpszName
+								IMAGE_BITMAP,\					; uType
+								sqrLen,\						; cxDesired
+								sqrLen,\						; cyDesired
+								LR_LOADFROMFILE					; fuLoad
+		POP ecx
+	CMP ecx, NUM_IMGS
+	JZ done
+
+	@
+	done:
+	POPAD
+	RET
 InitBMPs ENDP
 
 END
