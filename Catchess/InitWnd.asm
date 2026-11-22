@@ -8,7 +8,6 @@ INCLUDE WndDef.inc
 
 PUBLIC InitWnd
 EXTERN OldInitWnd:PROTO
-EXTERN OldInitBmps:PROTO
 
 EXTERN hPieceDC:DWORD
 ; Syscalls
@@ -114,11 +113,8 @@ InitBMPs PROC
 	PUSHAD
 
 	MOV ecx, NULL
-	MOV edi, OFFSET imgPath
+	MOV esi, OFFSET imgPath
 	initBMPLoop:
-		PUSH ecx
-		MOV esi, edi
-		
 		PUSHREG < edi, esi, ecx>
 		INVOKE CreateCompatibleDC,	NULL				; hDC
 		POP ecx
@@ -141,11 +137,7 @@ InitBMPs PROC
 
 		POPREG < ecx, esi, edi >
 		strScan esi, NULL
-		POP ecx
-		PUSH ecx
-		CALL OldInitBmps
-		POP ecx
-		INC ecx
+	INC ecx
 	CMP ecx, NUM_IMGS
 	JNZ initBMPLoop
 

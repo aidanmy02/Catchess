@@ -8,7 +8,6 @@ INCLUDE AdapterDef.inc
 PUBLIC hPieceDC
 PUBLIC OldInitWnd
 PUBLIC OldWndProc
-PUBLIC OldInitBmps
 OldWndProc PROTO, wpHWnd:DWORD, wpUMsg:DWORD, wpWParam:DWORD, wpLParam:DWORD
 
 EXTERNDEF curHL:MOVESTRUCT
@@ -530,14 +529,6 @@ GetImgOffset PROC
 	gotOffset:
 	RET
 GetImgOffset ENDP
-
-OldInitBmps PROC
-	
-
-	RET
-OldInitBmps ENDP
-
-
 
 ; Creates error popup window
 errWnd PROC
