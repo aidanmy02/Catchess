@@ -43,6 +43,9 @@ LoadImageA PROTO,		hInstance:DWORD,\
 SelectObject PROTO,		hDC:DWORD,\
 						hObject:DWORD
 
+; Source: https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-registerclassa
+RegisterClassExA PROTO,	lpWndClass:DWORD
+
 .data
 className BYTE "Catchess", 0			; class name for RegisterClassA
 wndName EQU className					; window name for CreateWindowExA

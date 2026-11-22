@@ -3,8 +3,6 @@ INCLUDELIB Gdi32.lib	; Source:	https://learn.microsoft.com/en-us/windows/win32/g
 INCLUDELIB Msimg32.lib	; Source:	https://learn.microsoft.com/en-us/windows/win32/api/wingdi/nf-wingdi-transparentblt
 
 ; System Call Prototypes and Sources for Information
-
-
 ; Source: https://learn.microsoft.com/en-us/previous-versions/ms961291(v=msdn.10)
 BeginPaint PROTO,		hWnd:DWORD,\
 						lpPaint:DWORD
@@ -73,9 +71,6 @@ PostMessageA PROTO,		hWnd:DWORD,\
 
 ; Source: https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-postquitmessage
 PostQuitMessage PROTO,	nExitCode:DWORD
-
-; Source: https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-registerclassa
-RegisterClassExA PROTO,	lpWndClass:DWORD
 
 ; Source: https://learn.microsoft.com/en-us/cpp/c-runtime-library/lock?view=msvc-170
 SendMessageA PROTO,		hWnd:DWORD,\
