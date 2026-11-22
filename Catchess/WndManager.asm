@@ -496,24 +496,10 @@ InitWnd PROC
 	MOV hWndMain, eax								; set hWndMain from result of CreateWindowExA
 
 	CALL InitBMPs
+	CALL InitBrushes
 
 	INVOKE ShowWindow,			hWndMain,				; hWnd
 								SW_SHOWDEFAULT			; nCmdShow
-
-	INVOKE CreateSolidBrush,	COLOR_WHITE				; color
-	MOV hWhiteBr, eax
-
-	INVOKE CreateSolidBrush,	COLOR_BLACK				; color
-	MOV hBlackBr, eax
-
-	INVOKE CreateSolidBrush,	COLOR_HL
-	MOV hHLBr, eax
-
-	INVOKE CreateSolidBrush,	COLOR_CHECKHL
-	MOV hCheckHLBr, eax
-
-	INVOKE CreateSolidBrush,	COLOR_CHECKMATEHL
-	MOV hCheckMateHLBr, eax
 
 	RET 
 InitWnd ENDP
