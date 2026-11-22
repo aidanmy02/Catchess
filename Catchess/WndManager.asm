@@ -434,16 +434,24 @@ transCoordsToBoard PROC
 	RET
 transCoordsToBoard ENDP
 
+; @ Desc:	Creates brushes for painting in window
+InitBrushes PROC
+; @ Params:	NONE
+; @ Return:	VOID
+
+	RET
+InitBrushes ENDP
+
 ; Registers window class and creates window
 InitWnd PROC
 	INVOKE GetModuleHandleA, NULL					; lpModuleName
 	checkError ERRTYPE_SYSCALL, ERR_GETHANDLE
-	MOV WndClass.hInstance, eax
+	MOV WndClass.hInstance, eax						; Set hInstance from result of GetModuleHandleA
 
 	INVOKE LoadCursorA, NULL,\						; hInstance
 						IDC_ARROW					; lpCursorName
 	checkError ERRTYPE_SYSCALL, ERR_LOADCURSOR
-	MOV WndClass.hCursor, eax
+	MOV WndClass.hCursor, eax						; Set cursor from result of LoadCursorA
 
 	INVOKE RegisterClassExA, ADDR WndClass			; lpWndClass
 	checkError ERRTYPE_SYSCALL, ERR_REGCLASS
@@ -471,9 +479,7 @@ InitWnd PROC
 							WndClass.hInstance,\	; hInstance
 							NULL					; lpParam
 	checkError ERRTYPE_SYSCALL, ERR_CREATE
-
-	windowCreated:
-	MOV hWndMain, eax
+	MOV hWndMain, eax								; set hWndMain from result of CreateWindowExA
 
 	CALL InitBMPs
 
