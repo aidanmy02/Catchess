@@ -6,7 +6,7 @@ INCLUDELIB Msimg32.lib	; Source:	https://learn.microsoft.com/en-us/windows/win32
 ; Source: https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-adjustwindowrect
 AdjustWindowRect PROTO,	lpRect:DWORD,\
 						dwStyle:DWORD,\
-						bMenu:BYTE				; BOOL
+						bMenu:DWORD				; BOOL
 
 ; Source: https://learn.microsoft.com/en-us/previous-versions/ms961291(v=msdn.10)
 BeginPaint PROTO,		hWnd:DWORD,\
@@ -100,7 +100,7 @@ PostMessageA PROTO,		hWnd:DWORD,\
 PostQuitMessage PROTO,	nExitCode:DWORD
 
 ; Source: https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-registerclassa
-RegisterClassExA PROTO,	wndClassPTR:DWORD
+RegisterClassExA PROTO,	lpWndClass:DWORD
 
 ; Source: https://learn.microsoft.com/en-us/windows/win32/api/wingdi/nf-wingdi-selectobject
 ;		  https://learn.microsoft.com/en-us/previous-versions/windows/embedded/ee504566(v=winembedded.60)?redirectedfrom=MSDN

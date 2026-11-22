@@ -436,21 +436,21 @@ transCoordsToBoard ENDP
 
 ; Registers window class and creates window
 InitWnd PROC
-	INVOKE GetModuleHandleA, NULL
+	INVOKE GetModuleHandleA, NULL					; lpModuleName
 	checkError ERRTYPE_SYSCALL, ERR_GETHANDLE
 	MOV WndClass.hInstance, eax
 
-	INVOKE LoadCursorA, NULL,\					; hInstance
-						IDC_ARROW				; lpCursorName
+	INVOKE LoadCursorA, NULL,\						; hInstance
+						IDC_ARROW					; lpCursorName
 	checkError ERRTYPE_SYSCALL, ERR_LOADCURSOR
 	MOV WndClass.hCursor, eax
 
-	INVOKE RegisterClassExA, ADDR WndClass
+	INVOKE RegisterClassExA, ADDR WndClass			; lpWndClass
 	checkError ERRTYPE_SYSCALL, ERR_REGCLASS
 
-	INVOKE AdjustWindowRect,ADDR defaultRect,\
-							WS_OVERLAPPEDWINDOW,\
-							FALSE
+	INVOKE AdjustWindowRect,ADDR defaultRect,\		; lpRect
+							WS_OVERLAPPEDWINDOW,\	; dwStyle
+							FALSE					; bMenu
 	checkError ERRTYPE_SYSCALL, ERR_ADJRECT
 
 	MOV eax, defaultRect.right
