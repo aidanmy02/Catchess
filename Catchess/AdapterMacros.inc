@@ -46,7 +46,7 @@ wndToBoardPc MACRO imgCode
 ENDM
 
 ; @ Description: Converts a board coord to a point specifying the bottom left corner of the square
-boardToWndPt MACRO sqrlen, bc
+boardToWndPt MACRO sqrLen, x, y
 ; @ Params:		DWORD:	sqrLen	-	size of a square in the window
 ;				DWORD:	x		-	x coord of board coord
 ;				DWORD:	y		-	y coord of board coord
@@ -54,16 +54,17 @@ boardToWndPt MACRO sqrlen, bc
 	PUSH edx
 	PUSH ebx
 
+	PUSH y
+	PUSH x
 	PUSH sqrlen
-	PUSH bc
-	POP eax
 	POP ebx
+	POP eax
 
 	MUL bx			; Get x coord of point
 	ROR eax, 16		; Rotate y coord into ax
 	MUL bx			; Get y coord of point
 	ROR eax, 16		; Rotate x, y back into correct positions
-
+	POP eax
 	POP ebx
 	POP edx
 ENDM

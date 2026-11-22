@@ -35,7 +35,9 @@ WndAdapter ENDP
 
 ; @ Desc:		Converts board compatible data to wnd compatible data
 BoardToWnd PROC
-	boardToWndPt SQR_LEN, boardBuf.coord
+	MOVZX eax, boardBuf.coord.x
+	MOVZX ebx, boardBuf.coord.y
+	boardToWndPt SQR_LEN, eax, ebx
 	MOV wndBuf.pt, eax
 
 	boardToWndImg boardBuf.pc
