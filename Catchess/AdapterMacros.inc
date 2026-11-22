@@ -51,20 +51,21 @@ boardToWndPt MACRO sqrLen, x, y
 ;				DWORD:	x		-	x coord of board coord
 ;				DWORD:	y		-	y coord of board coord
 ; @ Result:		DWORD:	eax		-	point value
-	PUSH edx
-	PUSH ebx
-
-	PUSH y
-	PUSH x
-	PUSH sqrlen
+	PUSHREG < edx, ebx, y, sqrLen, x, sqrLen >
 	POP ebx
 	POP eax
 
 	MUL bx			; Get x coord of point
-	ROR eax, 16		; Rotate y coord into ax
+	POP ebx			; Get sqrLen
+	POP edx			; Get y coord of board coord
+	PUSH eax		; Save x coord of point
+	
+	MOV eax, edx
 	MUL bx			; Get y coord of point
-	ROR eax, 16		; Rotate x, y back into correct positions
-	POP eax
+	ROR eax, 16		; Rotate y into correct position
+	POP ebx			; Move x into correct position
+	MOV ax, bx		;
+
 	POP ebx
 	POP edx
 ENDM
