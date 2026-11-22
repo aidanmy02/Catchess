@@ -55,6 +55,13 @@ LR_LOADFROMFILE EQU 10h	; fuLoad			; Source: https://learn.microsoft.com/en-us/w
 ;			https://learn.microsoft.com/en-us/windows/win32/learnwin32/mouse-clicks
 WM_LBUTTONDOWN EQU 0201h
 
+; Brush handles
+EXTERNDEF hWhiteBr:DWORD
+EXTERNDEF hBlackBr:DWORD
+EXTERNDEF hHLBr:DWORD
+EXTERNDEF hCheckHLBr:DWORD
+EXTERNDEF hCheckMateHLBr:DWORD
+
 .data
 ; RECT struct used for painting; initialized to default size
 updateRect	RECT <	0,\						; left

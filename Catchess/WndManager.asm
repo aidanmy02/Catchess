@@ -385,7 +385,7 @@ transCoordsToBoard ENDP
 ; @ Desc:	Creates brushes for painting in window
 InitBrushes PROC
 ; @ Params:	NONE
-; @ Return:	VOID
+comment @
 	INVOKE CreateSolidBrush,	COLOR_WHITE				; color
 	MOV hWhiteBr, eax
 
@@ -400,7 +400,7 @@ InitBrushes PROC
 
 	INVOKE CreateSolidBrush,	COLOR_CHECKMATEHL
 	MOV hCheckMateHLBr, eax
-
+	@
 	RET
 InitBrushes ENDP
 

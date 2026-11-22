@@ -162,6 +162,7 @@ InitBMPs PROC
 	POPAD
 	RET
 InitBMPs ENDP
+
 ; @ Desc:	Creates brushes for painting in window
 InitBrushes PROC
 ; @ Params:	NONE

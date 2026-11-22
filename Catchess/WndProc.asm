@@ -7,6 +7,14 @@ INCLUDE AdapterDef.inc
 EXTERN InitWnd:PROTO
 OldWndProc PROTO, wpHWnd:DWORD, wpUMsg:DWORD, wpWParam:DWORD, wpLParam:DWORD
 
+.data
+; Brush handles
+hWhiteBr		DWORD	?
+hBlackBr		DWORD	?
+hHLBr			DWORD	?
+hCheckHLBr		DWORD	?
+hCheckMateHLBr	DWORD	?
+
 .code
 WinMain PROC, hInstance:DWORD, hPrevInstance:DWORD, lpCmdLine:DWORD, nShowCmd:DWORD
 	MOV eax, OFFSET WndProc
