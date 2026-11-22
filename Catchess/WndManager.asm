@@ -20,11 +20,6 @@ hdc DWORD ?				; From GetDC
 wndWidth DWORD ?
 wndHeight DWORD ?
 pid DWORD ?
-hWhiteBr DWORD ?
-hBlackBr DWORD ?
-hHLBr DWORD ?
-hCheckHLBr DWORD ?
-hCheckMateHLBr DWORD ?
 
 ; Params for MessageBoxA
 errMsg DWORD ?			; Input Param
