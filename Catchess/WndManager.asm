@@ -455,21 +455,6 @@ InitBrushes ENDP
 
 ; Registers window class and creates window
 OldInitWnd PROC
-	INVOKE CreateWindowExA, NULL,\					; dwExStyle
-							ADDR wndName,\		; lpClassName
-							ADDR wndName,\			; lpWindowName
-							WS_OVERLAPPEDWINDOW,\	; dwStyle
-							CW_USEDEFAULT,\			; x
-							CW_USEDEFAULT,\			; y
-							eax,\					; nWidth
-							ebx,\					; nHeight
-							NULL,\					; hWndParent
-							NULL,\					; hMenu
-							WndClass.hInstance,\	; hInstance
-							NULL					; lpParam
-	checkError ERRTYPE_SYSCALL, ERR_CREATE
-	MOV hWndMain, eax								; set hWndMain from result of CreateWindowExA
-
 	CALL InitBMPs
 	CALL InitBrushes
 

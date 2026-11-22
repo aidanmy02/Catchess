@@ -64,6 +64,8 @@ CreateWnd PROC
 							NULL,\					; hMenu
 							wc.hInstance,\			; hInstance
 							NULL					; lpParam
+	checkError ERRTYPE_SYSCALL, ERR_CREATE
+	MOV hWndMain, eax								; set hWndMain from result of CreateWindowExA
 
 	CALL OldInitWnd
 	RET
