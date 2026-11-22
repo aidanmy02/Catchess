@@ -19,14 +19,12 @@ PUBLIC WndAdapter
 WndAdapter PROC
 ; @ Params:		BYTE:	al			-	Contains code for the type of struct to be converted
 ; @ Return:		VOID
-	
-
 	CMP al, ADAPT_BOARDMSG
 	JZ adaptBoardMsg
 	JMP done
 	adaptBoardMsg:
 		copyStruct SIZEOF BOARDMSG, OFFSET boardPass, OFFSET boardBuf
-		;CALL BoardToWnd
+		CALL BoardToWnd
 		JMP done
 
 	done:
