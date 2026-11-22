@@ -153,7 +153,7 @@ InitBMPs PROC
 	LOCAL	hBMP:DWORD
 	PUSHAD
 
-	MOV ecx, NULL
+	MOV ecx, 1
 	MOV esi, OFFSET imgPath
 	initBMPLoop:
 		PUSHREG < edi, esi, ecx>

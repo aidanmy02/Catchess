@@ -66,6 +66,10 @@ PostMessageA PROTO,		hWnd:DWORD,\
 ; Source: https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-postquitmessage
 PostQuitMessage PROTO,	nExitCode:DWORD
 
+; Source: https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-releasedc
+ReleaseDC PROTO,		hWnd:DWORD,
+						hDC:DWORD
+
 ; Source: https://learn.microsoft.com/en-us/cpp/c-runtime-library/lock?view=msvc-170
 SendMessageA PROTO,		hWnd:DWORD,\
 						Msg:DWORD,\

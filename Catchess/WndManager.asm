@@ -294,9 +294,8 @@ GetImgDC PROC
 	PUSH ebx
 
 	AND eax, 0FFh
-	MOV ebx, TYPE DWORD
-	MUL ebx
-	ADD eax, OFFSET hPieceDC
+	INC eax
+	ADD eax, hPieceDC[eax * TYPE DWORD]
 
 	POP ebx
 	POP edx
@@ -316,7 +315,7 @@ GetSquareRect PROC
 	PUSH eax							; Save point
 	AND eax, 0FFFFh						; Get x coord
 	MOV (RECT PTR [esi]).left, eax		; Set left bound
-	SUB ax, SQR_LEN						; Set right bound
+	ADD ax, SQR_LEN						; Set right bound
 	MOV (RECT PTR [esi]).right, eax		;
 
 	POP eax								; Restore point
