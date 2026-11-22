@@ -50,3 +50,13 @@ PUSHREG MACRO	regs:REQ
 		PUSH reg
 	ENDM
 ENDM
+
+; @ Desc:		Pops all registers that are provided in a delimiter
+POPREG MACRO	regs:REQ
+; @ Params:		DWORD:	regs	-	delimiter containing registers to be popped
+; @ Result:		Values on stack popped into registers
+; @ Comments:	Registers must be in the reverse order of PUSHREG
+	FOR reg, <regs>
+		POP reg
+	ENDM
+ENDM
