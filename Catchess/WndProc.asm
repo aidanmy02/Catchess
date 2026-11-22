@@ -4,10 +4,15 @@ INCLUDE WndStructs.inc
 INCLUDE WndDef.inc
 INCLUDE AdapterDef.inc
 
+PUBLIC wndPass
+
 EXTERN InitWnd:PROTO
 OldWndProc PROTO, wpHWnd:DWORD, wpUMsg:DWORD, wpWParam:DWORD, wpLParam:DWORD
 
 .data
+; WNDMSG structs
+wndPass WNDMSG <>
+
 ; Brush handles
 hWhiteBr		DWORD	?
 hBlackBr		DWORD	?

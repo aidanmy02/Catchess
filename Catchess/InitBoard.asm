@@ -13,7 +13,7 @@ WaitForSingleObject PROTO,	hHandle:DWORD,
 
 .code
 InitBoard PROC
-	
+
 	RET
 InitBoard ENDP
 
