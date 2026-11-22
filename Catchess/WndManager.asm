@@ -8,6 +8,7 @@ INCLUDE AdapterDef.inc
 
 PUBLIC OldInitWnd
 PUBLIC OldWndProc
+PUBLIC OldInitBmps
 OldWndProc PROTO, wpHWnd:DWORD, wpUMsg:DWORD, wpWParam:DWORD, wpLParam:DWORD
 
 EXTERNDEF curHL:MOVESTRUCT
@@ -447,7 +448,6 @@ InitBrushes ENDP
 
 ; Registers window class and creates window
 OldInitWnd PROC
-	CALL InitBMPs
 	CALL InitBrushes
 
 	INVOKE ShowWindow,			hWndMain,				; hWnd
@@ -530,22 +530,17 @@ GetImgOffset PROC
 	RET
 GetImgOffset ENDP
 
-InitBmps PROC
-	MOV ecx, numPieceTypes
-	DEC ecx
-
-	MOV ecx, 0
-	MOV edi, OFFSET imgPath
-	initBMPLoop:
+OldInitBmps PROC
 	PUSH ecx	; Save ecx, syscalls change val
 	MOV esi, ecx
+	COMMENT @
 	INVOKE LoadImageA,			NULL,\							; hInst
 								edi,\							; lpszName
 								IMAGE_BITMAP,\					; uType
 								sqrLen,\						; cxDesired
 								sqrLen,\						; cyDesired
 								LR_LOADFROMFILE					; fuLoad
-	
+	@
 	MOV hBMP[esi * TYPE DWORD], eax
 
 	PUSH eax
@@ -566,10 +561,9 @@ InitBmps PROC
 	POP ecx
 	INC ecx
 	CMP ecx, NUM_IMGS
-	JNZ initBMPLoop
 
 	RET
-InitBmps ENDP
+OldInitBmps ENDP
 
 
 

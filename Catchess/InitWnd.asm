@@ -8,6 +8,7 @@ INCLUDE WndDef.inc
 
 PUBLIC InitWnd
 EXTERN OldInitWnd:PROTO
+EXTERN OldInitBmps:PROTO
 
 ; Syscalls
 ; Source: https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-loadimagea
@@ -102,6 +103,7 @@ InitBMPs PROC
 
 	COMMENT @
 	MOV ecx, NULL
+	MOV edi, OFFSET imgPath
 	initBMPLoop:
 		PUSH ecx
 		INVOKE LoadImageA,		NULL,\							; hInst
