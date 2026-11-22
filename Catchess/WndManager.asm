@@ -382,25 +382,6 @@ transCoordsToBoard PROC
 	RET
 transCoordsToBoard ENDP
 
-
-comment @
-	INVOKE CreateSolidBrush,	COLOR_WHITE				; color
-	MOV hWhiteBr, eax
-
-	INVOKE CreateSolidBrush,	COLOR_BLACK				; color
-	MOV hBlackBr, eax
-
-	INVOKE CreateSolidBrush,	COLOR_HL
-	MOV hHLBr, eax
-
-	INVOKE CreateSolidBrush,	COLOR_CHECKHL
-	MOV hCheckHLBr, eax
-
-	INVOKE CreateSolidBrush,	COLOR_CHECKMATEHL
-	MOV hCheckMateHLBr, eax
-	@
-
-
 ; Registers window class and creates window
 OldInitWnd PROC
 
