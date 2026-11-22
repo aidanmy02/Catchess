@@ -23,6 +23,13 @@ CreateCompatibleDC PROTO,	hDC:DWORD
 ; Source: https://learn.microsoft.com/en-us/windows/win32/api/wingdi/nf-wingdi-createsolidbrush
 CreateSolidBrush PROTO,	color:DWORD
 
+; Source: https://learn.microsoft.com/en-us/windows/win32/api/libloaderapi/nf-libloaderapi-getmodulehandlea
+GetModuleHandleA PROTO,	lpModuleName:DWORD
+
+; Source: https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-loadcursora
+LoadCursorA PROTO,		hInstance:DWORD,\
+						lpCursorName:DWORD
+
 ; Source: https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-loadimagea
 LoadImageA PROTO,		hInstance:DWORD,\
 						lpName:DWORD,\
