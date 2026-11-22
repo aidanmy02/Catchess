@@ -9,6 +9,14 @@ INCLUDE WndDef.inc
 PUBLIC InitWnd
 EXTERN OldInitWnd:PROTO
 
+; Syscalls
+; Source: https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-loadimagea
+LoadImageA PROTO,		hInstance:DWORD,\
+						lpName:DWORD,\
+						uType:DWORD,\
+						cxDesired:DWORD,\
+						cyDesired:DWORD,\
+						uFlags:DWORD
 
 .data
 className BYTE "Catchess", 0			; class name for RegisterClassA
@@ -99,8 +107,8 @@ InitBMPs PROC
 		INVOKE LoadImageA,		NULL,\							; hInst
 								ecx,\							; lpszName
 								IMAGE_BITMAP,\					; uType
-								sqrLen,\						; cxDesired
-								sqrLen,\						; cyDesired
+								SQR_LEN,\						; cxDesired
+								SQR_LEN,\						; cyDesired
 								LR_LOADFROMFILE					; fuLoad
 		POP ecx
 	CMP ecx, NUM_IMGS
