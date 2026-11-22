@@ -3,7 +3,11 @@ INCLUDE Chess.inc
 INCLUDE Error.inc
 INCLUDE ErrorMsgs.inc
 
-SIZE_HEAP_ERR EQU 128
+; Source: https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-messageboxa					;
+MessageBoxA PROTO,		hWnd:DWORD,\
+						lpTEXT:DWORD,\
+						lpCaption:DWORD,\
+						uType:DWORD
 
 .data
 buf BYTE 128 DUP(0)
@@ -66,30 +70,35 @@ ErrorPost PROC
 	CMP ah, ERR_DISPMSG
 	JZ errDispMsg
 
-	MOV eax, OFFSET defaultErrMsg
-	JMP postErr
+	MOV eax, OFFSET defaultErrMsg	; Unknown error
+	JMP postErr						;
+
 	errCreate:
-	MOV eax, OFFSET createErrMsg
-	JMP postErr
+		MOV eax, OFFSET createErrMsg
+		JMP postErr
 	errGetHandle:
-	MOV eax, OFFSET getHandleErrMsg
-	JMP postErr
+		MOV eax, OFFSET getHandleErrMsg
+		JMP postErr
 	errLoadCursor:
-	MOV eax, OFFSET loadCursorErrMsg
-	JMP postErr
+		MOV eax, OFFSET loadCursorErrMsg
+		JMP postErr
 	errRegClass:
-	MOV eax, OFFSET regClassErrMsg
-	JMP postErr
+		MOV eax, OFFSET regClassErrMsg
+		JMP postErr
 	errAdjRect:
-	MOV eax, OFFSET adjRectErrMsg
-	JMP postErr
+		MOV eax, OFFSET adjRectErrMsg
+		JMP postErr
 	errBeginPaint:
-	MOV eax, OFFSET beginPaintErrMsg
-	JMP postErr
+		MOV eax, OFFSET beginPaintErrMsg
+		JMP postErr
 	errGetMsg:
 	errDispMsg:
-
+	
 	postErr:
+		INVOKE MessageBoxA,		NULL,			; hWnd
+								eax,			; lpText
+								ADDR errTitle,	; lpCaption
+								NULL			; uType
 
 ErrorPost ENDP
 
