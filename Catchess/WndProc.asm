@@ -41,8 +41,6 @@ WinMain PROC, hInstance:DWORD, hPrevInstance:DWORD, lpCmdLine:DWORD, nShowCmd:DW
 								NULL			; wMsgFilterMax
 
 	INVOKE DispatchMessageA,	ADDR msg		; lpMsg
-
-	INVOKE OldWinMain, hInstance, NULL, lpCmdLine, nShowCmd
 	RET
 WinMain ENDP
 

@@ -42,14 +42,6 @@ paint WNDMSG <>
 hPieceDC DWORD NUM_IMGS DUP(0)
 
 .code
-; Implementation of WinMain for message passing to window
-OldWinMain PROC, hInstance:DWORD, hPrevInstance:DWORD, lpCmdLine:DWORD, nShowCmd:DWORD
-	
-
-
-	RET
-OldWinMain ENDP
-
 ; Implementation of WndProc for message processing
 ; Source: https://learn.microsoft.com/en-us/windows/win32/api/winuser/nc-winuser-wndproc
 OldWndProc PROC, hWnd:DWORD, wpUMsg:DWORD, wpWParam:DWORD, wpLParam:DWORD
