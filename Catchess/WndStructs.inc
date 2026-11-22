@@ -21,6 +21,7 @@ WNDMSG STRUCT
 	uMsg DWORD ?
 	pt POINT <>
 	img DWORD ?
+	br DWORD ?
 WNDMSG ENDS
 
 ; For creating the window

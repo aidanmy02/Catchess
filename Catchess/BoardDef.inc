@@ -1,3 +1,9 @@
 ; Global Constants
 NUM_ROWS EQU 8
 NUM_COLS EQU 8
+
+; Move result types
+MV_INVALID EQU 0
+MV_MOVE EQU 1
+MV_CHECK EQU 2
+MV_CHECKMATE EQU 3

@@ -71,7 +71,6 @@ ENDM
 boardToWndImg MACRO pcCode
 ; @ Params:		eax:	piece code
 ; @ Result:		al:		image code
-LOCAL done
 	PUSH edi
 	PUSH ecx
 
@@ -85,7 +84,13 @@ LOCAL done
 
 	POP ecx
 	POP edi
-done:
+ENDM
+
+; @ Desc:		Gets brush handle for move type
+boardToWndBr MACRO mvCode
+; @ Params:		BYTE:	mvCode	-	code for move type
+; @ Result:		DWORD:	eax		-	handle to brush object
+	
 ENDM
 
 boardToMove MACRO hSrc, hDest

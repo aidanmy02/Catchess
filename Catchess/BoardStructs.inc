@@ -22,6 +22,7 @@ BOARDMSG STRUCT
 	uMsg DWORD ?	
 	coord BOARDCOORD <>		; coord of piece on board
 	pc BYTE ?				; piece
+	mv BYTE ?				; kind of move
 BOARDMSG ENDS
 
 ; Size of structs
