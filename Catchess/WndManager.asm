@@ -45,11 +45,11 @@ OldWinMain PROC, hInstance:DWORD, hPrevInstance:DWORD, lpCmdLine:DWORD, nShowCmd
 	CMP eax, NULL
 	JNZ msgLoop
 
-	MOV move.uMsg, BP_INIT
+	MOV prevHL.uMsg, BP_INIT
 	INVOKE CreateThread,	NULL,\				; lpThreadAttributes
 							NULL,\				; dwStackSize
 							ADDR BoardProc,\	; lpStartAddress
-							ADDR move,\			; lpParameter
+							ADDR prevHL,\		; lpParameter
 							NULL,\				; dwCreationFlags
 							ADDR pid			; lpThreadId
 
