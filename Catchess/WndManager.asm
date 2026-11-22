@@ -17,12 +17,8 @@ EXTERNDEF prevHL:MOVESTRUCT
 ; Window Attributes
 hWndMain DWORD ?		; From CreateWindowExA
 hdc DWORD ?				; From GetDC
-wndWidth DWORD ?
-wndHeight DWORD ?
 pid DWORD ?
 
-; Params for MessageBoxA
-errMsg DWORD ?			; Input Param
 
 .data
 ; Params for WNDCLASSEXA Struct
@@ -42,19 +38,11 @@ WndClass WNDCLASSEXA <	SIZEOF WNDCLASSEXA,\	; cbSize
 						OFFSET className,\		; lpszClassName
 						NULL	>				; hIconSm
 
-; Params for AdjustWindowRect
-clientLen EQU 480
 sqrLen EQU 60
-defaultRect RECT	<	0,\						; left
-						0,\						; top
-						clientlen,\				; right
-						clientLen		>		; bottom
 
 ; Initialize PAINTSTRUCT
 paintParam PAINTSTRUCT <>
 
-; Params for CreateWindowExA
-wndName BYTE "CatChess", 0
 
 ; Params for GetMessage
 PUBLIC msg
@@ -63,12 +51,8 @@ msg MSGSTRUCT <>
 ; Number of different piece types
 numPieceTypes EQU 12
 
-; Piece BitMap handles
-hBMP DWORD numPieceTypes DUP(0)
 ; Handles for pieces' device contexts
 hPieceDC DWORD NUM_IMGS DUP(0)
-; Holds regions of pieces from SelectObject
-hReg DWORD numPieceTypes DUP(0)
 
 ; Piece 
 ; Error Messages for errWnd
