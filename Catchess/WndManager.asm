@@ -5,7 +5,7 @@ INCLUDE Wnd.inc
 INCLUDE WndStructs.inc
 INCLUDE WndDef.inc
 INCLUDE AdapterDef.inc
-
+PUBLIC hPieceDC
 PUBLIC OldInitWnd
 PUBLIC OldWndProc
 PUBLIC OldInitBmps
@@ -66,7 +66,8 @@ numPieceTypes EQU 12
 
 ; Piece BitMap handles
 hBMP DWORD numPieceTypes DUP(0)
-
+; Handles for pieces' device contexts
+hPieceDC DWORD NUM_IMGS DUP(0)
 ; Holds regions of pieces from SelectObject
 hReg DWORD numPieceTypes DUP(0)
 
@@ -551,12 +552,7 @@ OldInitBmps PROC
 	POP ecx
 	POP eax
 	PUSH edi
-	INVOKE CreateCompatibleDC,	NULL							; hDC
-	MOV hPieceDC[esi * TYPE DWORD], eax
 
-	INVOKE SelectObject,		hPieceDC[esi * TYPE DWORD],\	; hDC
-								hBMP[esi * TYPE DWORD]			; hObject
-	MOV hReg[esi * TYPE DWORD], eax
 	POP edi
 	POP ecx
 	INC ecx

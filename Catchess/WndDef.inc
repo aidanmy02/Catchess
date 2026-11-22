@@ -69,8 +69,6 @@ hHLBr			DWORD	?
 hCheckHLBr		DWORD	?
 hCheckMateHLBr	DWORD	?
 
-; Handles for pieces' device contexts
-hPieceDC DWORD NUM_IMGS DUP(0)
 
 ; Piece BMP Images Paths
 imgPath BYTE "Pieces\white_pawn.bmp", 0

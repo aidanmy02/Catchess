@@ -10,6 +10,7 @@ PUBLIC InitWnd
 EXTERN OldInitWnd:PROTO
 EXTERN OldInitBmps:PROTO
 
+EXTERN hPieceDC:DWORD
 ; Syscalls
 ; Source: https://learn.microsoft.com/en-us/windows/win32/api/wingdi/nf-wingdi-createcompatibledc
 ;		  https://learn.microsoft.com/en-us/previous-versions/windows/embedded/ee504566(v=winembedded.60)?redirectedfrom=MSDN
@@ -125,6 +126,10 @@ InitBMPs PROC
 								SQR_LEN,\						; cxDesired
 								SQR_LEN,\						; cyDesired
 								LR_LOADFROMFILE					; fuLoad
+		POP ecx
+
+		PUSH ecx
+
 		POPREG < ecx, esi, edi >
 		POP ecx
 		PUSH ecx
