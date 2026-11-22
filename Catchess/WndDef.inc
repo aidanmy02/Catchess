@@ -70,17 +70,4 @@ hCheckHLBr		DWORD	?
 hCheckMateHLBr	DWORD	?
 
 
-; Piece BMP Images Paths
-imgPath BYTE "Pieces\white_pawn.bmp", 0
-		BYTE "Pieces\white_rook.bmp", 0
-		BYTE "Pieces\white_knight.bmp", 0
-		BYTE "Pieces\white_bishop.bmp", 0
-		BYTE "Pieces\white_queen.bmp", 0
-		BYTE "Pieces\white_king.bmp", 0
-		BYTE "Pieces\black_pawn.bmp", 0
-		BYTE "Pieces\black_rook.bmp", 0
-		BYTE "Pieces\black_knight.bmp", 0
-		BYTE "Pieces\black_bishop.bmp", 0
-		BYTE "Pieces\black_queen.bmp", 0
-		BYTE "Pieces\black_king.bmp", 0
 		

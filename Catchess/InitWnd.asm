@@ -48,7 +48,6 @@ className BYTE "Catchess", 0			; class name for RegisterClassA
 wndName EQU className					; window name for CreateWindowExA
 wc WNDCLASSEXA <SIZEOF WNDCLASSEXA>		; WNDCLASS struct for RegisterClassA
 
-COMMENT @
 ; Piece BMP Images Paths
 imgPath BYTE "Pieces\white_pawn.bmp", 0
 		BYTE "Pieces\white_rook.bmp", 0
@@ -62,7 +61,7 @@ imgPath BYTE "Pieces\white_pawn.bmp", 0
 		BYTE "Pieces\black_bishop.bmp", 0
 		BYTE "Pieces\black_queen.bmp", 0
 		BYTE "Pieces\black_king.bmp", 0
-@
+
 .code
 ; @ Desc:		Initializes all necessary componenets for the window
 InitWnd PROC
