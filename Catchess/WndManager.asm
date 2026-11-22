@@ -453,11 +453,10 @@ InitWnd PROC
 							FALSE					; bMenu
 	checkError ERRTYPE_SYSCALL, ERR_ADJRECT
 
-	MOV eax, defaultRect.right
-	SUB eax, defaultRect.left
-
-	MOV ebx, defaultRect.bottom
-	SUB ebx, defaultRect.top
+	MOV eax, defaultRect.right		; Use dimensions provided by AdjustWindowRect for CreateWindowExA
+	SUB eax, defaultRect.left		;
+	MOV ebx, defaultRect.bottom		;
+	SUB ebx, defaultRect.top		;
 
 	INVOKE CreateWindowExA, NULL,\					; dwExStyle
 							ADDR className,\		; lpClassName
@@ -471,15 +470,8 @@ InitWnd PROC
 							NULL,\					; hMenu
 							WndClass.hInstance,\	; hInstance
 							NULL					; lpParam
-	
-	; Check if window was successfully created
-	CMP eax, 0
-	JNZ windowCreated
 
-	; CreateWindowExA failed
-	MOV eax, ERR_CREATE
-	PUSH eax
-	CALL errWnd
+	checkError ERRTYPE_SYSCALL, ERR_CREATE
 
 	windowCreated:
 	MOV hWndMain, eax

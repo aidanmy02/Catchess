@@ -41,6 +41,7 @@ ErrorProc PROC
 
 
 	done:
+	MOV eax, ebx	; Return value
 	POP ebx
 	POP ebp
 	RET 4
