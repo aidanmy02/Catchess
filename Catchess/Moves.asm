@@ -63,11 +63,11 @@ MoveProc PROC
 	PUSH ecx		;
 	PUSH ebx		; 
 
-	CMP eax, MV_CHECK
+	CMP eax, MP_CHECK
 	JZ checkCheckMv
-	CMP eax, MV_TESTCHECK
+	CMP eax, MP_TESTCHECK
 	JZ testCheck
-	CMP eax, MV_TESTMATE
+	CMP eax, MP_TESTMATE
 	JZ testMate
 
 	MOVZX ebx, prevHL.coord.y		; store prevHL.coord as a word in bx
@@ -177,7 +177,7 @@ MoveProc PROC
 	MOV eax, ecx		; return piece
 
 	SUB esi, SIZEOF MOVESTRUCT
-	MOV (MOVESTRUCT PTR [esi]).uMsg, MV_CHECKED
+	MOV (MOVESTRUCT PTR [esi]).uMsg, MP_CHECKED
 
 	MOV checkMove.uMsg, BP_CHECK
 	MOV checkMove.sqrColor, CHECKHL
@@ -188,9 +188,9 @@ MoveProc PROC
 
 	mvDone:
 	MOV esi, OFFSET wKingPos
-	CMP wKingPos.uMsg, MV_CHECKED
+	CMP wKingPos.uMsg, MP_CHECKED
 	JZ whiteChecked
-	CMP bKingPos.uMsg, MV_CHECKED
+	CMP bKingPos.uMsg, MP_CHECKED
 	JNZ doneMvProc
 	MOV esi, OFFSET bKingPos
 	
