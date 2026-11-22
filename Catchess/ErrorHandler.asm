@@ -66,17 +66,30 @@ ErrorPost PROC
 	CMP ah, ERR_DISPMSG
 	JZ errDispMsg
 
+	MOV eax, OFFSET defaultErrMsg
+	JMP postErr
 	errCreate:
+	MOV eax, OFFSET createErrMsg
+	JMP postErr
 	errGetHandle:
+	MOV eax, OFFSET getHandleErrMsg
+	JMP postErr
 	errLoadCursor:
+	MOV eax, OFFSET loadCursorErrMsg
+	JMP postErr
 	errRegClass:
+	MOV eax, OFFSET regClassErrMsg
+	JMP postErr
 	errAdjRect:
+	MOV eax, OFFSET adjRectErrMsg
+	JMP postErr
 	errBeginPaint:
+	MOV eax, OFFSET beginPaintErrMsg
+	JMP postErr
 	errGetMsg:
 	errDispMsg:
-	errHeapAlloc:
-	errHeapFree:
-	errHeapCreate:
+
+	postErr:
 
 ErrorPost ENDP
 
