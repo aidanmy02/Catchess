@@ -1,3 +1,4 @@
+INCLUDE ChessMacros.inc
 INCLUDE Chess.inc
 INCLUDE Error.inc
 INCLUDE Wnd.inc
@@ -437,16 +438,8 @@ transCoordsToBoard ENDP
 InitWnd PROC
 	INVOKE GetModuleHandleA, NULL
 
-	; Check if handle was successfully obtained
-	CMP eax, NULL
-	JNZ gotHandle
+	checkError ERRTYPE_SYSCALL, ERR_GETHANDLE
 
-	; GetModuleHandleA failed
-	MOV eax, ERR_GETHANDLE
-	PUSH eax
-	CALL errWnd
-
-	gotHandle:
 	MOV WndClass.hInstance, eax
 
 	INVOKE LoadCursorA, NULL,\					; hInstance
@@ -715,10 +708,6 @@ errWnd PROC
 
 	postMsg:
 	POP errMsg
-	INVOKE MessageBoxA,		NULL,\				; hWnd
-							errMsg,\			; lpText
-							ADDR errTitle,\		; lpCaption
-							NULL				; uType
 
 	POP ebp
 	INVOKE ExitProcess, 0

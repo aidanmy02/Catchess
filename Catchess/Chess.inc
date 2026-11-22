@@ -106,6 +106,7 @@ EXTERNDEF prevMove:MOVESTRUCT
 
 ; Subroutine Prototypes
 BoardProc PROTO
+ErrorProc PROTO
 
 InitHeap PROTO
 ; Source: https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-winmain

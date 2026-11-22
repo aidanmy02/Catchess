@@ -3,6 +3,8 @@ INCLUDE Chess.inc
 INCLUDE Error.inc
 INCLUDE ErrorMsgs.inc
 
+PUBLIC ErrorProc
+
 ; Source: https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-messageboxa					;
 MessageBoxA PROTO,		hWnd:DWORD,\
 						lpTEXT:DWORD,\
@@ -21,7 +23,7 @@ ErrorProc PROC
 ;				DWORD:	[esp + 8]	-	Value to be tested for error
 ; @ Return:		DWORD:	eax			-	Value at [esp + 8] if no error, else terminate app
 	PUSH ebp
-	MOV esp, ebp
+	MOV ebp, esp
 
 	PUSH ebx
 	MOV ebx, [ebp + 8]
