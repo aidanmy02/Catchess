@@ -625,25 +625,6 @@ errWnd PROC
 	MOV eax, [ebp + 8]
 
 	CMP eax, ERR_BEGINPAINT
-	JZ beginPaintErr
-	JMP errDefault
-	adjRectErr:
-	PUSH OFFSET adjRectErrMsg
-	JMP postMsg
-
-	beginPaintErr:
-	PUSH OFFSET beginPaintErrMsg
-	JMP postMsg
-
-	errDefault:
-	PUSH OFFSET defaultErrMsg
-	POP errMsg
-
-	postMsg:
-	POP errMsg
-
-	POP ebp
-	INVOKE ExitProcess, 0
 errWnd ENDP
 
 END
