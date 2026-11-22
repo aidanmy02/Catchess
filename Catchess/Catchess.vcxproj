@@ -154,6 +154,7 @@
     <MASM Include="ErrorHandler.asm" />
     <MASM Include="HeapHandler.asm" />
     <MASM Include="Init.asm" />
+    <MASM Include="InitBoard.asm" />
     <MASM Include="InitWnd.asm" />
     <MASM Include="WndProc.asm" />
     <None Include="ChessMacros.inc">
