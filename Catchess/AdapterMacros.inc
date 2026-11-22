@@ -107,21 +107,16 @@ boardToWndBr MACRO mvCode, bc
 	getSqrColor:
 		MOVZX eax, bc
 		CALL GetSquareColor
-		CMP al, WHITE
-		JZ whiteBr
-			MOV eax, hBlackBr
-			JMP done
-		whiteBr:
-			MOV eax, hWhiteBr
-			JMP done
+		AND eax, 0FFh
+		JMP done
 	getHL:
-		MOV eax, hHLBr
+		MOV eax, CLICKHL
 		JMP done
 	getCheckHL:
-		MOV eax, hCheckHLBr
+		MOV eax, CHECKHL
 		JMP done
 	getCheckMateHL:
-		MOV eax, hCheckMateHLBr
+		MOV eax, CHECKMATEHL
 		JMP done
 
 done:
