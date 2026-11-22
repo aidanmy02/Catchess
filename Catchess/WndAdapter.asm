@@ -6,6 +6,7 @@ INCLUDE BoardDef.inc
 INCLUDE AdapterDef.inc
 
 EXTERN boardBuf:BOARDMSG
+EXTERN boardPass:BOARDMSG
 EXTERN wndBuf:WNDMSG
 EXTERN wndPass:WNDMSG
 EXTERN pcImgAdapt:BYTE

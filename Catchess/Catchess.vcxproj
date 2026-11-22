@@ -151,6 +151,7 @@
   <ItemGroup>
     <MASM Include="BoardAdapter.asm" />
     <MASM Include="BoardManager.asm" />
+    <MASM Include="BoardProc.asm" />
     <MASM Include="ErrorHandler.asm" />
     <MASM Include="HeapHandler.asm" />
     <MASM Include="Init.asm" />
