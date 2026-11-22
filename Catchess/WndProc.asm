@@ -9,6 +9,15 @@ PUBLIC wndPass
 EXTERN InitWnd:PROTO
 OldWndProc PROTO, wpHWnd:DWORD, wpUMsg:DWORD, wpWParam:DWORD, wpLParam:DWORD
 
+; Source: https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-dispatchmessage
+DispatchMessageA PROTO,	lpMsg:DWORD
+
+; Source: https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getmessage
+GetMessageA PROTO,		lpMsg:DWORD,\
+						hWnd:DWORD,\
+						wMsgFilterMin:DWORD,\
+						wMsgFilterMax:DWORD
+
 .data
 ; WNDMSG structs
 wndPass WNDMSG <>

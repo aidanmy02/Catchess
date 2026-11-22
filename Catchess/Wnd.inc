@@ -39,9 +39,6 @@ DefWindowProcA PROTO,	hWnd:DWORD,\
 						wParam:DWORD,\
 						lParam:DWORD
 
-; Source: https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-dispatchmessage
-DispatchMessageA PROTO,	lpMsg:DWORD
-
 ; Source: https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-exitprocess
 ExitProcess PROTO,		dwExitCode:DWORD
 
@@ -59,12 +56,6 @@ FillRect PROTO,			hDC:DWORD,\
 
 ; Source: https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getdc
 GetDC PROTO,			hWnd:DWORD
-
-; Source: https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getmessage
-GetMessageA PROTO,		lpMsg:DWORD,\
-						hWnd:DWORD,\
-						wMsgFilterMin:DWORD,\
-						wMsgFilterMax:DWORD
 
 ; Source: https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-postmessagea
 PostMessageA PROTO,		hWnd:DWORD,\
