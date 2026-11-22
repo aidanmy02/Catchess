@@ -40,3 +40,13 @@ POPADRET MACRO
 	MOV [esp + 28], eax
 	POPAD
 ENDM
+
+; @ Desc:		Pushes all registers that are provided in a delimiter
+PUSHREG MACRO	regs:REQ
+; @ Params:		DWORD:	regs	-	delimiter containing registers to be pushed
+; @ Result:		Registers pushed on stack
+; @ Comments:	Use POPREG macro to pop registers from stack
+	FOR reg, <regs>
+		PUSH reg
+	ENDM
+ENDM

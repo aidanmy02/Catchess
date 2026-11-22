@@ -107,12 +107,16 @@ InitBMPs PROC
 	initBMPLoop:
 		PUSH ecx
 		MOV esi, edi
+		PUSHREG <ecx, esi, edi>
 		INVOKE LoadImageA,		NULL,\							; hInst
 								esi,\							; lpszName
 								IMAGE_BITMAP,\					; uType
 								SQR_LEN,\						; cxDesired
 								SQR_LEN,\						; cyDesired
 								LR_LOADFROMFILE					; fuLoad
+		POP edi
+		Pop esi
+		pop ecx
 		POP ecx
 		PUSH ecx
 		CALL OldInitBmps
