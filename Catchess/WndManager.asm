@@ -304,6 +304,14 @@ GetImgDC PROC
 	RET
 GetImgDC ENDP
 
+; @ Desc:		Paints a square the desired color and puts the piece or nothing in it
+PaintSquare PROC
+; @ Params:		DWORD:	eax		-	ptr to a WNDMSG struct
+; @ Return:		VOID
+
+
+	RET
+PaintSquare ENDP
 ;
 toggleHL PROC
 ;	@ Params:	eax - offset to MOVESTRUCT with coords to be highlighted
