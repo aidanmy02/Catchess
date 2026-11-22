@@ -6,7 +6,6 @@ INCLUDE WndStructs.inc
 INCLUDE WndDef.inc
 INCLUDE AdapterDef.inc
 PUBLIC hPieceDC
-PUBLIC OldInitWnd
 PUBLIC OldWndProc
 OldWndProc PROTO, wpHWnd:DWORD, wpUMsg:DWORD, wpWParam:DWORD, wpLParam:DWORD
 
@@ -381,15 +380,6 @@ transCoordsToBoard PROC
 	ADD eax, ecx
 	RET
 transCoordsToBoard ENDP
-
-; Registers window class and creates window
-OldInitWnd PROC
-
-	INVOKE ShowWindow,			hWndMain,				; hWnd
-								SW_SHOWDEFAULT			; nCmdShow
-
-	RET 
-OldInitWnd ENDP
 
 ;
 GetImgOffset PROC

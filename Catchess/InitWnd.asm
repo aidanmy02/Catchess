@@ -7,7 +7,6 @@ INCLUDE WndStructs.inc
 INCLUDE WndDef.inc
 
 PUBLIC InitWnd
-EXTERN OldInitWnd:PROTO
 
 EXTERN hPieceDC:DWORD
 ; Syscalls
@@ -119,7 +118,8 @@ CreateWnd PROC
 	checkError ERRTYPE_SYSCALL, ERR_CREATE
 	MOV hWndMain, eax								; set hWndMain from result of CreateWindowExA
 
-	CALL OldInitWnd
+	INVOKE ShowWindow,			hWndMain,				; hWnd
+								SW_SHOWDEFAULT			; nCmdShow
 	RET
 CreateWnd ENDP
 
