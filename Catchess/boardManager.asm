@@ -365,12 +365,15 @@ GetSqrContent PROC
 	MUL bl					;
 	MOVZX edx, al			;
 	ADD esi, edx			;
+
 	MOV al, ah				; Get offset of piece
 	MOV bl, NUM_ROWS		;
 	MUL bl					;
 	MOVZX edx, al			;
 	ADD esi, edx			;
+
 	MOV al, BYTE PTR [esi]
+
 	POPREG < ebx, edx, esi >
 	done:
 	RET

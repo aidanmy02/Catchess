@@ -7,6 +7,7 @@ INCLUDE Chess.inc
 INFINITE EQU 0FFFFFFFFh
 
 ; Procedures
+EXTERN BoardAdapter:PROTO
 EXTERN GetSqrContent:PROTO
 
 ; Structs
@@ -39,6 +40,12 @@ InitBoard PROC
 		loopRow:
 			MOV boardPass.coord.x, bl	; Set coord
 			MOV boardPass.coord.y, cl	;
+			
+			MOV ax, boardPass.coord		; Get piece
+			CALL GetSqrContent			;
+			MOV boardPass.pc, al		;
+			
+			CALL BoardAdapter
 
 		JMP startRow
 		endRow:

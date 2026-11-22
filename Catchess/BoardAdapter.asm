@@ -6,6 +6,8 @@ INCLUDE WndDef.inc
 INCLUDE AdapterDef.inc
 INCLUDE AdapterMacros.inc
 
+PUBLIC BoardAdapter
+
 PUBLIC boardBuf
 PUBLIC wndBuf
 PUBLIC pcImgAdapt
