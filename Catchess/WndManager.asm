@@ -55,9 +55,6 @@ defaultRect RECT	<	0,\						; left
 						clientlen,\				; right
 						clientLen		>		; bottom
 
-; For painting
-updateRect RECT <>
-
 ; Initialize PAINTSTRUCT
 paintParam PAINTSTRUCT <>
 

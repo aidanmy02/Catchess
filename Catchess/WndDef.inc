@@ -1,5 +1,8 @@
 ; Constants
 SQRLEN EQU 60
+SQR_LEN EQU 60
+NUM_ROWS EQU 8
+NUM_COLS EQU 8
 NUM_IMGS EQU 12
 
 ; Colors
@@ -52,6 +55,12 @@ LR_LOADFROMFILE EQU 10h	; fuLoad			; Source: https://learn.microsoft.com/en-us/w
 WM_LBUTTONDOWN EQU 0201h
 
 .data
+; RECT struct used for painting; initialized to default size
+updateRect RECT <	0,\						; left
+					0,\						; top
+					SQR_LEN * NUM_ROWS,\	; right
+					SQR_LEN * NUM_COLS	>	; bottom
+
 ; Piece BMP Images Paths
 imgPath BYTE "Pieces\white_pawn.bmp", 0
 		BYTE "Pieces\white_rook.bmp", 0
