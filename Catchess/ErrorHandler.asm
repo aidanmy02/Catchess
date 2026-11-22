@@ -5,7 +5,7 @@ INCLUDE Error.inc
 SIZE_HEAP_ERR EQU 128
 
 .data
-hHeapErr DWORD ?
+buf BYTE 128 DUP(0)
 
 .code
 ; @ Description:	Processses errors. If there is an error, calls ErrWnd to display a message box
@@ -23,8 +23,7 @@ ErrorProc PROC
 
 	CMP al, ERRTYPE_SYSCALL
 	JZ syscallErr
-	CMP al, ERRTYPE_INIT
-	JZ initErr
+
 
 	syscallErr:
 		CMP ebx, NULL			; All system calls that are used return null if there is an error
@@ -32,11 +31,7 @@ ErrorProc PROC
 		CALL ErrorPost
 		JMP done
 
-	initErr:
-		MOV eax, SIZE_HEAP_ERR	; Create a heap for error messages
-		CALL InitHeap			;
-		MOV hHeapErr, eax		;
-		JMP done
+
 
 	done:
 	POP ebx
@@ -69,12 +64,7 @@ ErrorPost PROC
 	JZ errGetMsg
 	CMP ah, ERR_DISPMSG
 	JZ errDispMsg
-	CMP ah, ERR_HEAPALLOC
-	JZ errHeapAlloc
-	CMP ah, ERR_HEAPFREE
-	JZ errHeapFree
-	CMP ah, ERR_HEAPCREATE
-	JZ errHeapCreate
+
 	errCreate:
 	errGetHandle:
 	errLoadCursor:
