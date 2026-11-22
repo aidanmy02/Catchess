@@ -69,7 +69,6 @@ OldWinMain PROC, hInstance:DWORD, hPrevInstance:DWORD, lpCmdLine:DWORD, nShowCmd
 	; GetMessage failed
 	MOV eax, ERR_GETMSG
 	PUSH eax
-	CALL errWnd
 
 	dispatchMsg:
 	INVOKE DispatchMessageA, ADDR msg		; lpMsg
@@ -120,7 +119,6 @@ OldWndProc PROC, hWnd:DWORD, wpUMsg:DWORD, wpWParam:DWORD, wpLParam:DWORD
 		; BeginPaint failed
 		MOV eax, ERR_BEGINPAINT
 		PUSH eax
-		CALL errWnd
 
 		beganPaint:
 		INVOKE EndPaint,		hWnd,\				; hWnd
@@ -454,17 +452,5 @@ GetImgOffset PROC
 	gotOffset:
 	RET
 GetImgOffset ENDP
-
-; Creates error popup window
-errWnd PROC
-	default:
-	PUSH ebp
-	MOV ebp, esp
-	
-	; Get error code
-	MOV eax, [ebp + 8]
-
-	CMP eax, ERR_BEGINPAINT
-errWnd ENDP
 
 END
