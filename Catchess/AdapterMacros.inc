@@ -90,6 +90,7 @@ ENDM
 boardToWndBr MACRO mvCode
 ; @ Params:		BYTE:	mvCode	-	code for move type
 ; @ Result:		DWORD:	eax		-	handle to brush object
+	LOCAL done
 	PUSH mvCode
 	POP eax
 
@@ -104,9 +105,24 @@ boardToWndBr MACRO mvCode
 
 	getSqrColor:
 		CALL GetSquareColor
+		CMP al, WHITE
+		JZ whiteBr
+			MOV eax, hBlackBr
+			JMP done
+		whiteBr:
+			MOV eax, hWhiteBr
+			JMP done
 	getHL:
+		MOV eax, hHLBr
+		JMP done
 	getCheckHL:
+		MOV eax, hCheckHLBr
+		JMP done
 	getCheckMateHL:
+		MOV eax, hCheckMateBr
+		JMP done
+
+done:
 ENDM
 
 boardToMove MACRO hSrc, hDest
