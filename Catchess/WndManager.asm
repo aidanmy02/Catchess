@@ -286,7 +286,7 @@ GetImgDC PROC
 	PUSH edx
 	PUSH ebx
 
-	XOR eax, 0FFh
+	AND eax, 0FFh
 	MOV ebx, TYPE DWORD
 	MUL ebx
 	ADD eax, OFFSET hPieceDC
@@ -341,6 +341,10 @@ PaintSquare PROC
 	MOV eax, (WNDMSG PTR [esi]).img
 	CALL GetImgDC
 	MOV paint.img, eax
+
+	MOV eax, (WNDMSG PTR [esi]).br
+	CALL GetBrushHandle
+	MOV paint.br, eax
 
 	INVOKE FillRect,	hdc,				; hDC
 						ADDR updateRect,	; lprc
