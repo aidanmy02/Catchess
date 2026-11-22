@@ -24,6 +24,11 @@ LoadImageA PROTO,		hInstance:DWORD,\
 						cyDesired:DWORD,\
 						uFlags:DWORD
 
+; Source: https://learn.microsoft.com/en-us/windows/win32/api/wingdi/nf-wingdi-selectobject
+;		  https://learn.microsoft.com/en-us/previous-versions/windows/embedded/ee504566(v=winembedded.60)?redirectedfrom=MSDN
+SelectObject PROTO,		hDC:DWORD,\
+						hObject:DWORD
+
 .data
 className BYTE "Catchess", 0			; class name for RegisterClassA
 wndName EQU className					; window name for CreateWindowExA
@@ -129,6 +134,8 @@ InitBMPs PROC
 		POP ecx
 
 		PUSH ecx
+		INVOKE SelectObject,	hPieceDC[ecx * TYPE DWORD],		; hDC
+								eax								; hObject
 
 		POPREG < ecx, esi, edi >
 		POP ecx

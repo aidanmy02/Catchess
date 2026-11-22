@@ -534,15 +534,6 @@ GetImgOffset ENDP
 OldInitBmps PROC
 	PUSH ecx	; Save ecx, syscalls change val
 	MOV esi, ecx
-	COMMENT @
-	INVOKE LoadImageA,			NULL,\							; hInst
-								edi,\							; lpszName
-								IMAGE_BITMAP,\					; uType
-								sqrLen,\						; cxDesired
-								sqrLen,\						; cyDesired
-								LR_LOADFROMFILE					; fuLoad
-	@
-	MOV hBMP[esi * TYPE DWORD], eax
 
 	PUSH eax
 	PUSH ecx
