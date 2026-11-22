@@ -44,29 +44,9 @@ hPieceDC DWORD NUM_IMGS DUP(0)
 .code
 ; Implementation of WinMain for message passing to window
 OldWinMain PROC, hInstance:DWORD, hPrevInstance:DWORD, lpCmdLine:DWORD, nShowCmd:DWORD
-	msgLoop:
-
 	
-	; Check for WM_QUIT message
-	CMP eax, 0
-	JZ endLoop
-	; Check for error
-	CMP eax, -1
-	JNZ dispatchMsg
 
-	; GetMessage failed
-	MOV eax, ERR_GETMSG
-	PUSH eax
 
-	dispatchMsg:
-	JMP msgLoop
-
-	endLoop:
-	INVOKE OldWndProc,	NULL,\				; hWnd
-						WM_DESTROY,\		; uMsg
-						NULL,\				; wParam
-						NULL				; lParam
-	
 	RET
 OldWinMain ENDP
 
