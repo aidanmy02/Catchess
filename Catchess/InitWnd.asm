@@ -79,20 +79,22 @@ InitWnd PROC
 	PUSH ebp
 	MOV ebp, esp
 	MOV wc.lpfnWndProc, eax		; Set pointer to WndProc
-	MOV eax, [ebp + 8]
 	CALL CreateWnd
 	CALL InitBMPs
 	CALL InitBrushes
+	MOV eax, [ebp + 8]
+	INVOKE ReleaseSemaphore,	eax,		; hSemaphore
+								1,			; lReleaseCount
+								NULL		; lpPreviousCount
 	POP ebp
-	RET
+	RET 4
 InitWnd ENDP
 
 ; @ Desc:		Registers and creates window
 CreateWnd PROC
-; @ Params:		DWORD:	eax		-	handle to semaphore
+; @ Params:		NONE
 ; @ Return:		VOID
 	PUSHAD
-	PUSH eax
 	INVOKE GetModuleHandleA, NULL					; lpModuleName
 	checkError ERRTYPE_SYSCALL, ERR_GETHANDLE
 	MOV wc.hInstance, eax							; Set hInstance from result of GetModuleHandleA
@@ -134,10 +136,6 @@ CreateWnd PROC
 	INVOKE ShowWindow,			hWndMain,				; hWnd
 								SW_SHOWDEFAULT			; nCmdShow
 
-	POP eax
-	INVOKE ReleaseSemaphore,	eax,		; hSemaphore
-								1,			; lReleaseCount
-								NULL		; lpPreviousCount
 	POPAD
 	RET
 CreateWnd ENDP
