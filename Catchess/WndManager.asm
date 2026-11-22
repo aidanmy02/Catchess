@@ -8,6 +8,7 @@ INCLUDE AdapterDef.inc
 PUBLIC hPieceDC
 PUBLIC OldWndProc
 PUBLIC PaintSquare
+PUBLIC PaintPiece
 OldWndProc PROTO, wpHWnd:DWORD, wpUMsg:DWORD, wpWParam:DWORD, wpLParam:DWORD
 
 EXTERNDEF curHL:MOVESTRUCT
@@ -332,7 +333,7 @@ GetSquareRect ENDP
 PaintSquare PROC
 ; @ Params:		DWORD:	eax			-	ptr to a WNDMSG struct
 ; @ Params:		DWORD:	[esp + 8]	-	hDC
-; @ Return:		VOID
+; @ Return:		DWORD:	eax			-	ptr to a WNDMSG struct
 	PUSH ebp
 	MOV ebp, esp
 	PUSH esi
@@ -357,6 +358,7 @@ PaintSquare PROC
 						ADDR updateRect,	; lprc
 						paint.br			; hbr
 
+	MOV eax, OFFSET paint
 	POP esi 
 	POP ebp
 	RET 4

@@ -8,6 +8,7 @@ PUBLIC wndPass
 
 EXTERN InitWnd:PROTO
 EXTERN PaintSquare:PROTO
+EXTERN PaintPiece:PROTO
 OldWndProc PROTO, wpHWnd:DWORD, wpUMsg:DWORD, wpWParam:DWORD, wpLParam:DWORD
 
 ; Source: https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-dispatchmessage
@@ -55,9 +56,11 @@ WndProc PROC, hWnd:DWORD, uMsg:DWORD, wParam:DWORD, lParam:DWORD
 	
 	paintSqr:
 		INVOKE GetDC,	hWndMain
-		PUSH eax
+		PUSH eax		; For call to PaintSquare
+		PUSH eax		; For call to PaintPiece
 		MOV eax, wParam
 		CALL PaintSquare
+		CALL PaintPiece
 		JMP done
 
 	destroy:
