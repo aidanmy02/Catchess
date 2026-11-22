@@ -7,6 +7,9 @@ INCLUDELIB Msimg32.lib	; Source:	https://learn.microsoft.com/en-us/windows/win32
 BeginPaint PROTO,		hWnd:DWORD,\
 						lpPaint:DWORD
 
+; Source: ; Source: https://learn.microsoft.com/en-us/windows/win32/api/handleapi/nf-handleapi-closehandle
+CloseHandle PROTO,		hHandle:DWORD
+
 ; Sources: https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-createthread
 ;		   https://learn.microsoft.com/en-us/windows/win32/procthread/creating-threads
 CreateThread PROTO,		lpThreadAttributes:DWORD,\
