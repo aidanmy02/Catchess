@@ -287,6 +287,23 @@ clickHandler PROC
 	RET
 clickHandler ENDP
 
+; @ Desc:		Gets the device context of the bitmap at the provided offset
+GetImgDC PROC
+; @ Params:		BYTE:	al	-	image code
+; @ Return:		DWORD:	eax	-	device context of a bitmap image
+	PUSH edx
+	PUSH ebx
+
+	XOR eax, 0FFh
+	MOV ebx, TYPE DWORD
+	MUL ebx
+	ADD eax, OFFSET hPieceDC
+
+	POP ebx
+	POP edx
+	RET
+GetImgDC ENDP
+
 ;
 toggleHL PROC
 ;	@ Params:	eax - offset to MOVESTRUCT with coords to be highlighted
