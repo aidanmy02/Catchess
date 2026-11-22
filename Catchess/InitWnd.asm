@@ -73,19 +73,26 @@ imgPath BYTE "Pieces\white_pawn.bmp", 0
 .code
 ; @ Desc:		Initializes all necessary componenets for the window
 InitWnd PROC
-; @ Params:		DWORD:	eax		-	Pointer to the WndProc procedure
+; @ Params:		DWORD:	eax			-	Pointer to the WndProc procedure
+;				DWORD:	[esp + 8]	-	handle to semaphore
 ; @ Return:		VOID
+	PUSH ebp
+	MOV ebp, esp
 	MOV wc.lpfnWndProc, eax		; Set pointer to WndProc
+	MOV eax, [ebp + 8]
 	CALL CreateWnd
 	CALL InitBMPs
 	CALL InitBrushes
+	POP ebp
 	RET
 InitWnd ENDP
 
 ; @ Desc:		Registers and creates window
 CreateWnd PROC
-; @ Params:		NONE
+; @ Params:		DWORD:	eax		-	handle to semaphore
 ; @ Return:		VOID
+	PUSHAD
+	PUSH eax
 	INVOKE GetModuleHandleA, NULL					; lpModuleName
 	checkError ERRTYPE_SYSCALL, ERR_GETHANDLE
 	MOV wc.hInstance, eax							; Set hInstance from result of GetModuleHandleA
@@ -126,6 +133,12 @@ CreateWnd PROC
 
 	INVOKE ShowWindow,			hWndMain,				; hWnd
 								SW_SHOWDEFAULT			; nCmdShow
+
+	POP eax
+	INVOKE ReleaseSemaphore,	eax,		; hSemaphore
+								1,			; lReleaseCount
+								NULL		; lpPreviousCount
+	POPAD
 	RET
 CreateWnd ENDP
 

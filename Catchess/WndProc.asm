@@ -22,6 +22,7 @@ hCheckMateHLBr	DWORD	?
 
 .code
 WinMain PROC, hInstance:DWORD, hPrevInstance:DWORD, lpCmdLine:DWORD, nShowCmd:DWORD
+	PUSH eax
 	MOV eax, OFFSET WndProc
 	CALL InitWnd
 	INVOKE OldWinMain, hInstance, NULL, lpCmdLine, nShowCmd

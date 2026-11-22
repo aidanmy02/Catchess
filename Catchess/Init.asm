@@ -13,7 +13,7 @@ CreateSemaphoreA PROTO,		lpSemaphoreAttributes:DWORD,
 							lMaximumCount:DWORD,
 							lpName:DWORD
 
-							; Sources: https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-createthread
+; Sources: https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-createthread
 ;		   https://learn.microsoft.com/en-us/windows/win32/procthread/creating-threads
 CreateThread PROTO,		lpThreadAttributes:DWORD,\
 						dwStackSize:DWORD,\
