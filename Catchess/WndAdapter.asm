@@ -42,5 +42,16 @@ BoardToWnd PROC
 	RET
 BoardToWnd ENDP
 
+; @ Desc:		Gets the color of a square
+GetSquareColor PROC
+; @ Params:		WORD:	ax	-	board coord
+; @ Return:		BYTE:	al	-	color code
+	PUSH edx
+	PUSH ebx
+
+	POP ebx
+	POP edx
+	RET
+GetSquareColor ENDP
 
 END
