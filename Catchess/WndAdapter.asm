@@ -36,7 +36,10 @@ WndAdapter PROC
 		JMP sendMsg
 
 	sendMsg:
-		
+		INVOKE SendMessageA,	hWndMain,		; hWnd
+								WM_PAINTSQR,	; uMsg
+								ADDR wndPass,	; wParam
+								NULL
 
 	done:
 	RET

@@ -54,8 +54,11 @@ WndProc PROC, hWnd:DWORD, uMsg:DWORD, wParam:DWORD, lParam:DWORD
 	CMP eax, WM_PAINTSQR
 	JZ paintSqr
 	INVOKE OldWndProc, hWnd, uMsg, wParam, lParam
+	JMP done
 	paintSqr:
+	PUSH wParam
 	CALL PaintSquare
+	done:
 	RET
 WndProc ENDP
 

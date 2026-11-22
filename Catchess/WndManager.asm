@@ -12,6 +12,7 @@ OldWndProc PROTO, wpHWnd:DWORD, wpUMsg:DWORD, wpWParam:DWORD, wpLParam:DWORD
 
 EXTERNDEF curHL:MOVESTRUCT
 EXTERNDEF prevHL:MOVESTRUCT
+EXTERN wndPass:WNDMSG
 
 .data?
 ; Window Attributes
