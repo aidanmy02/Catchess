@@ -1,10 +1,26 @@
+INCLUDE Chess.inc
+INCLUDE ChessMacros.inc
 INCLUDE Config.inc
+INCLUDE Error.inc
 INCLUDE Wnd.inc
 INCLUDE WndStructs.inc
 INCLUDE WndDef.inc
 
-.code
-InitWnd PROC
+.data
+className BYTE "Catchess", 0			; class name for RegisterClassA
+wndName EQU className					; window name for CreateWindowExA
+wc WNDCLASSEXA <SIZEOF WNDCLASSEXA>		; WNDCLASS struct for RegisterClassA
 
+.code
+; @ Desc:		Initializes all necessary componenets for the window
+InitWnd PROC
+; @ Params:		DWORD:	eax		-	Pointer to the WndProc procedure
+; @ Return:		VOID
+	
+	RET
 InitWnd ENDP
+
+CreateWnd PROC
+	RET
+CreateWnd ENDP
 END

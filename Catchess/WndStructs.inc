@@ -36,8 +36,8 @@ WNDCLASSEXA STRUCT
 	hCursor DWORD NULL
 	hbrBackground DWORD NULL
 	lpszMenuName DWORD NULL
-	lpszClassName DWORD ?
-	hIconSm DWORD ?
+	lpszClassName DWORD NULL
+	hIconSm DWORD NULL
 WNDCLASSEXA ENDS
 
 ; Source: https://learn.microsoft.com/en-us/windows/win32/api/windef/ns-windef-rect
