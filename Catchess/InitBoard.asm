@@ -22,7 +22,14 @@ WaitForSingleObject PROTO,	hHandle:DWORD,
 
 .code
 InitBoard PROC
+	PUSH ebp
+	MOV ebp, esp
 	PUSHAD
+	
+	MOV eax, [ebp + 8]					; Get semaphore handle
+	INVOKE WaitForSingleObject,	eax,		; hHandle
+								INFINITE	; dwMilliseconds
+
 	MOV ecx, NUM_COLS	; Outer loop over columns
 	INC ecx				;
 	XOR ebx, ebx
@@ -57,6 +64,7 @@ InitBoard PROC
 	JMP startCol
 	endCol:
 	POPAD
+	POP ebp
 	RET
 InitBoard ENDP
 
