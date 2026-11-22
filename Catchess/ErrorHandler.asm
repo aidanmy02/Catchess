@@ -59,7 +59,7 @@ ErrorPost PROC
 	JZ errCreate
 	CMP ah, ERR_GETHANDLE
 	JZ errGetHandle
-	CMP ah, ERR_CURSOR
+	CMP ah, ERR_LOADCURSOR
 	JZ errLoadCursor
 	CMP ah, ERR_REGCLASS
 	JZ errRegClass

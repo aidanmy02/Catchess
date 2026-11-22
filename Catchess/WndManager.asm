@@ -437,24 +437,12 @@ transCoordsToBoard ENDP
 ; Registers window class and creates window
 InitWnd PROC
 	INVOKE GetModuleHandleA, NULL
-
 	checkError ERRTYPE_SYSCALL, ERR_GETHANDLE
-
 	MOV WndClass.hInstance, eax
 
 	INVOKE LoadCursorA, NULL,\					; hInstance
 						IDC_ARROW				; lpCursorName
-
-	; Check if cursor was successfully loaded
-	CMP eax, NULL
-	JNZ cursorLoaded
-
-	; LoadCursorA failed
-	MOV eax, ERR_CURSOR
-	PUSH eax
-	CALL errWnd
-
-	cursorLoaded:
+	checkError ERRTYPE_SYSCALL, ERR_LOADCURSOR
 	MOV WndClass.hCursor, eax
 
 	INVOKE RegisterClassExA, ADDR WndClass
@@ -668,8 +656,6 @@ errWnd PROC
 	JZ createErr
 	CMP eax, ERR_GETHANDLE
 	JZ getHandleErr
-	CMP eax, ERR_CURSOR
-	JZ cursorErr
 	CMP eax, ERR_REGCLASS
 	JZ regClassErr
 	CMP eax, ERR_ADJRECT
