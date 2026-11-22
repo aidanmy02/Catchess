@@ -304,11 +304,19 @@ GetImgDC PROC
 	RET
 GetImgDC ENDP
 
+; @ Desc:		Produces a rect for a square specified by the bottom left corner of a point
+GetSquareRect PROC
+; @ Params:		DWORD:	eax		-	a point
+; @ Return:		DWORD:	eax		-	a pointer to a RECT structure
+
+	RET
+GetSquareRect ENDP
+
 ; @ Desc:		Paints a square the desired color and puts the piece or nothing in it
 PaintSquare PROC
 ; @ Params:		DWORD:	eax		-	ptr to a WNDMSG struct
 ; @ Return:		VOID
-
+	
 
 	RET
 PaintSquare ENDP
