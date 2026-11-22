@@ -27,6 +27,14 @@ InitWnd ENDP
 CreateWnd PROC
 ; @ Params:		DWORD:	eax		-	Pointer to the WndProc procedure
 ; @ Return:		VOID
+	INVOKE GetModuleHandleA, NULL					; lpModuleName
+	checkError ERRTYPE_SYSCALL, ERR_GETHANDLE
+	MOV wc.hInstance, eax						; Set hInstance from result of GetModuleHandleA
+
+	INVOKE LoadCursorA, NULL,\						; hInstance
+						IDC_ARROW					; lpCursorName
+	checkError ERRTYPE_SYSCALL, ERR_LOADCURSOR
+	MOV wc.hCursor, eax						; Set cursor from result of LoadCursorA
 	CALL OldInitWnd
 	RET
 CreateWnd ENDP
