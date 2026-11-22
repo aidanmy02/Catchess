@@ -24,12 +24,6 @@ msg MSGSTRUCT <>	; MSGSTRUCT for WinMain message loop
 ; WNDMSG structs
 wndPass WNDMSG <>
 
-; Brush handles
-hWhiteBr		DWORD	?
-hBlackBr		DWORD	?
-hHLBr			DWORD	?
-hCheckHLBr		DWORD	?
-hCheckMateHLBr	DWORD	?
 
 .code
 WinMain PROC, hInstance:DWORD, hPrevInstance:DWORD, lpCmdLine:DWORD, nShowCmd:DWORD

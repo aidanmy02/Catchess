@@ -43,6 +43,13 @@ paint WNDMSG <>
 ; Handles for pieces' device contexts
 hPieceDC DWORD NUM_IMGS DUP(0)
 
+; Brush handles
+hWhiteBr		DWORD	?
+hBlackBr		DWORD	?
+hHLBr			DWORD	?
+hCheckHLBr		DWORD	?
+hCheckMateHLBr	DWORD	?
+
 .code
 ; Implementation of WndProc for message processing
 ; Source: https://learn.microsoft.com/en-us/windows/win32/api/winuser/nc-winuser-wndproc

@@ -9,6 +9,12 @@ INCLUDE WndDef.inc
 PUBLIC InitWnd
 
 EXTERN hPieceDC:DWORD
+; Brush handles
+EXTERN hWhiteBr:DWORD
+EXTERN hBlackBr:DWORD
+EXTERN hHLBr:DWORD
+EXTERN hCheckHLBr:DWORD
+EXTERN hCheckMateHLBr:DWORD
 ; Syscalls
 ; Source: https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-adjustwindowrect
 AdjustWindowRect PROTO,	lpRect:DWORD,\
