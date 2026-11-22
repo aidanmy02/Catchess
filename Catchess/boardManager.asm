@@ -11,6 +11,7 @@ PUBLIC prevHL
 PUBLIC isWhiteMove
 PUBLIC GetSqrContent
 PUBLIC isWhitePiece
+PUBLIC OldBoardProc
 
 EXTERN MoveProc:PROTO
 EXTERN checkMove:MOVESTRUCT
@@ -30,7 +31,7 @@ prevHL MOVESTRUCT <,<NULL,NULL>,,>
 isWhiteMove BYTE TRUE		; BOOL: Game starts with white move
 
 .code
-BoardProc PROC
+OldBoardProc PROC
 	PUSH ebp
 	MOV ebp, esp
 	MOV esi, [ebp + 8]		; MOVESTRUCT
@@ -217,7 +218,7 @@ BoardProc PROC
 	bpDone:
 	POP ebp
 	RET 4
-BoardProc ENDP
+OldBoardProc ENDP
 
 InitBoard PROC
 	; Loop over all columns
