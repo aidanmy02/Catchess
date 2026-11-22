@@ -29,7 +29,6 @@ sqrLen EQU 60
 ; Initialize PAINTSTRUCT
 paintParam PAINTSTRUCT <>
 
-
 ; Params for GetMessage
 PUBLIC msg
 msg MSGSTRUCT <>
@@ -39,17 +38,6 @@ numPieceTypes EQU 12
 
 ; Handles for pieces' device contexts
 hPieceDC DWORD NUM_IMGS DUP(0)
-
-; Piece 
-; Error Messages for errWnd
-errTitle BYTE "Error", 0
-defaultErrMsg BYTE "Unknown Error", 0
-createErrMsg BYTE "CreateWindowExA failed", 0
-modHandleErrMsg BYTE "GetModuleHandleA failed", 0
-loadCursorErrMsg BYTE "LoadCursorA failed", 0
-regClassErrMsg BYTE "RegisterClassExA failed", 0
-adjRectErrMsg BYTE "AdjustWindowRect failed", 0
-beginPaintErrMsg BYTE "BeginPaint failed", 0
 
 .code
 ; Implementation of WinMain for message passing to window
