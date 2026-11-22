@@ -470,7 +470,6 @@ InitWnd PROC
 							NULL,\					; hMenu
 							WndClass.hInstance,\	; hInstance
 							NULL					; lpParam
-
 	checkError ERRTYPE_SYSCALL, ERR_CREATE
 
 	windowCreated:
@@ -628,20 +627,6 @@ errWnd PROC
 	CMP eax, ERR_BEGINPAINT
 	JZ beginPaintErr
 	JMP errDefault
-
-	createErr:
-	PUSH OFFSET createErrMsg
-	JMP postMsg
-
-	getHandleErr:
-	PUSH OFFSET modHandleErrMsg
-	JMP postMsg
-
-	cursorErr:
-	PUSH OFFSET loadCursorErrMsg
-	JMP postMsg
-
-
 	adjRectErr:
 	PUSH OFFSET adjRectErrMsg
 	JMP postMsg
