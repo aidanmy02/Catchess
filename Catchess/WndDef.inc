@@ -61,6 +61,7 @@ updateRect RECT <	0,\						; left
 					SQR_LEN * NUM_ROWS,\	; right
 					SQR_LEN * NUM_COLS	>	; bottom
 
+COMMENT @
 ; Piece BMP Images Paths
 imgPath BYTE "Pieces\white_pawn.bmp", 0
 		BYTE "Pieces\white_rook.bmp", 0
@@ -74,3 +75,4 @@ imgPath BYTE "Pieces\white_pawn.bmp", 0
 		BYTE "Pieces\black_bishop.bmp", 0
 		BYTE "Pieces\black_queen.bmp", 0
 		BYTE "Pieces\black_king.bmp", 0
+		@
