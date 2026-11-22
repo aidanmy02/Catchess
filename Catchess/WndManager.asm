@@ -7,6 +7,7 @@ INCLUDE WndDef.inc
 INCLUDE AdapterDef.inc
 PUBLIC hPieceDC
 PUBLIC OldWndProc
+PUBLIC PaintSquare
 OldWndProc PROTO, wpHWnd:DWORD, wpUMsg:DWORD, wpWParam:DWORD, wpLParam:DWORD
 
 EXTERNDEF curHL:MOVESTRUCT
@@ -305,6 +306,9 @@ PaintSquare PROC
 	MOV eax, (WNDMSG PTR [esi]).pt
 	CALL GetSquareRect				; Set updateRect to the square to be painted
 
+	MOV eax, (WNDMSG PTR [esi]).img
+	CALL GetImgDC
+	MOV paint.img, eax
 	POP esi
 	POP ebp
 	RET
