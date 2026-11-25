@@ -7,7 +7,7 @@ INCLUDE AdapterDef.inc
 
 PUBLIC wndPass
 
-EXTERN ClickHandler:PROTO
+EXTERN LClickHandler:PROTO
 EXTERN InitWnd:PROTO
 EXTERN PaintSquare:PROTO
 EXTERN PaintPiece:PROTO
@@ -61,7 +61,8 @@ WndProc PROC, hWnd:DWORD, uMsg:DWORD, wParam:DWORD, lParam:DWORD
 	JMP done
 	
 	lClick:
-		CALL ClickHandler
+		MOV eax, wParam
+		CALL LClickHandler
 		JMP done
 
 	paintSqr:

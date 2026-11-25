@@ -9,9 +9,9 @@ PUBLIC hPieceDC
 PUBLIC OldWndProc
 PUBLIC PaintSquare
 PUBLIC PaintPiece
-PUBLIC ClickHandler
+PUBLIC LClickHandler
 OldWndProc PROTO, wpHWnd:DWORD, wpUMsg:DWORD, wpWParam:DWORD, wpLParam:DWORD
-
+EXTERN BoardAdapter:PROTO
 EXTERNDEF curHL:MOVESTRUCT
 EXTERNDEF prevHL:MOVESTRUCT
 EXTERN wndPass:WNDMSG
@@ -41,7 +41,7 @@ numPieceTypes EQU 12
 
 ; WNDMSG Structs
 paint WNDMSG <>
-
+curClick WNDMSG <>
 ; Handles for pieces' device contexts
 hPieceDC DWORD NUM_IMGS DUP(0)
 
@@ -75,7 +75,7 @@ OldWndProc PROC, hWnd:DWORD, wpUMsg:DWORD, wpWParam:DWORD, wpLParam:DWORD
 		MOV eax, wpLParam
 		CALL transCoordsToBoard
  		MOV curHL.coord, eax
-		CALL clickHandler
+		CALL LclickHandler
 		JMP wpDone
 
 	wpPaint:
@@ -190,14 +190,14 @@ OldWndProc PROC, hWnd:DWORD, wpUMsg:DWORD, wpWParam:DWORD, wpLParam:DWORD
 	RET
 OldWndProc ENDP
 
-;
-ClickHandler PROC
+; @ Desc:		Handles left click event
+LClickHandler PROC
+; @ Params:		DWORD:	eax		-	a point
+; @ Retunr:		VOID
 ;	@Desc:	Determines the click case based on curHL and prevHL
 	; Get contents of square
-	MOV curHL.uMsg, BP_CONT
-	MOV eax, OFFSET curHL
-	PUSH eax				; Push param
-	INVOKE BoardProc		; Gets piece for move
+	copyStruct SIZEOF WNDMSG, OFFSET curClick, OFFSET wndPass
+	CALL BoardAdapter		; Gets piece for move
 
 	; Get color of square
 	MOV curHL.uMsg, BP_COLOR
@@ -251,7 +251,7 @@ ClickHandler PROC
 	MOV ecx, SIZEOF MOVESTRUCT
 	REP MOVSB
 	RET
-ClickHandler ENDP
+LClickHandler ENDP
 
 ; @	Desc:		Gets the brush handle for the specified color
 GetBrushHandle PROC
