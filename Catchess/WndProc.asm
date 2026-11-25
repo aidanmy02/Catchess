@@ -7,6 +7,7 @@ INCLUDE AdapterDef.inc
 
 PUBLIC wndPass
 
+EXTERN ClickHandler:PROTO
 EXTERN InitWnd:PROTO
 EXTERN PaintSquare:PROTO
 EXTERN PaintPiece:PROTO
@@ -29,6 +30,8 @@ wndPass WNDMSG <>
 
 .code
 WinMain PROC, hInstance:DWORD, hPrevInstance:DWORD, lpCmdLine:DWORD, nShowCmd:DWORD
+	CMP hPrevInstance, NULL
+	JNZ msgLoop
 	PUSH eax
 	MOV eax, OFFSET WndProc
 	CALL InitWnd
@@ -38,7 +41,7 @@ WinMain PROC, hInstance:DWORD, hPrevInstance:DWORD, lpCmdLine:DWORD, nShowCmd:DW
 									hWndMain,		; hWnd
 									NULL,			; wMsgFilterMin
 									NULL			; wMsgFilterMax
-
+		
 		INVOKE DispatchMessageA,	ADDR msg		; lpMsg
 	JMP msgLoop
 	
@@ -47,6 +50,8 @@ WinMain ENDP
 
 WndProc PROC, hWnd:DWORD, uMsg:DWORD, wParam:DWORD, lParam:DWORD
 	MOV eax, uMsg
+	CMP eax, WM_LBUTTONDOWN
+	JZ lClick
 	CMP eax, WM_PAINTSQR
 	JZ paintSqr
 	CMP eax, WM_DESTROY
@@ -55,6 +60,10 @@ WndProc PROC, hWnd:DWORD, uMsg:DWORD, wParam:DWORD, lParam:DWORD
 	INVOKE OldWndProc, hWnd, uMsg, wParam, lParam
 	JMP done
 	
+	lClick:
+		CALL ClickHandler
+		JMP done
+
 	paintSqr:
 		INVOKE GetDC,		hWndMain
 		PUSHREG < eax, eax, eax >		; For PaintSquare, PaintPiece, and ReleaseDC

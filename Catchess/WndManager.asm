@@ -9,6 +9,7 @@ PUBLIC hPieceDC
 PUBLIC OldWndProc
 PUBLIC PaintSquare
 PUBLIC PaintPiece
+PUBLIC ClickHandler
 OldWndProc PROTO, wpHWnd:DWORD, wpUMsg:DWORD, wpWParam:DWORD, wpLParam:DWORD
 
 EXTERNDEF curHL:MOVESTRUCT
@@ -190,7 +191,7 @@ OldWndProc PROC, hWnd:DWORD, wpUMsg:DWORD, wpWParam:DWORD, wpLParam:DWORD
 OldWndProc ENDP
 
 ;
-clickHandler PROC
+ClickHandler PROC
 ;	@Desc:	Determines the click case based on curHL and prevHL
 	; Get contents of square
 	MOV curHL.uMsg, BP_CONT
@@ -250,7 +251,7 @@ clickHandler PROC
 	MOV ecx, SIZEOF MOVESTRUCT
 	REP MOVSB
 	RET
-clickHandler ENDP
+ClickHandler ENDP
 
 ; @	Desc:		Gets the brush handle for the specified color
 GetBrushHandle PROC
