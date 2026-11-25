@@ -36,6 +36,10 @@ BoardAdapter PROC
 	adaptWndMsg:
 		copyStruct SIZEOF WNDMSG, OFFSET wndPass, OFFSET wndBuf
 		CALL WndToBoard
+		copyStruct SIZEOF BOARDMSG, OFFSET boardPass, OFFSET boardBuf
+		PUSH OFFSET boardPass
+		MOV eax, BP_MOVE
+		CALL BoardProc
 		JMP done
 
 	adaptMoveMsg:
@@ -51,9 +55,6 @@ BoardAdapter ENDP
 WndToBoard PROC 
 	wndToBoardBc SQR_LEN, wndBuf.pt
 	MOV boardBuf.coord, ax
-
-	wndToBoardPc wndBuf.img
-	MOV boardBuf.pc, al
 	RET
 WndToBoard ENDP
 
