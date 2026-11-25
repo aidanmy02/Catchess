@@ -41,7 +41,11 @@ numPieceTypes EQU 12
 
 ; WNDMSG Structs
 paint WNDMSG <>
-curClick WNDMSG <>
+
+; POINT structs
+prevClick	POINT <-1, -1>		; Initialize to impossible point
+curClick	POINT <>
+
 ; Handles for pieces' device contexts
 hPieceDC DWORD NUM_IMGS DUP(0)
 
@@ -194,10 +198,14 @@ OldWndProc ENDP
 LClickHandler PROC
 ; @ Params:		DWORD:	eax		-	a point
 ; @ Retunr:		VOID
-;	@Desc:	Determines the click case based on curHL and prevHL
-	; Get contents of square
-	copyStruct SIZEOF WNDMSG, OFFSET curClick, OFFSET wndPass
-	CALL BoardAdapter		; Gets piece for move
+	MOV curClick, eax
+	CMP prevClick, eax
+	JNZ checkMove
+		CALL ToggleHL
+		JMP clickDone
+	checkMove:
+		MOV wndPass.pt, eax
+		CALL BoardAdapter		; Gets piece for move
 
 	; Get color of square
 	MOV curHL.uMsg, BP_COLOR
@@ -245,11 +253,8 @@ LClickHandler PROC
 		MOV curHL.sqrColor, al
 
 	clickDone:
-	; Move curHL into prevHL
-	MOV esi, OFFSET curHL
-	MOV edi, OFFSET prevHL
-	MOV ecx, SIZEOF MOVESTRUCT
-	REP MOVSB
+	MOV eax, curClick
+	MOV prevClick, eax
 	RET
 LClickHandler ENDP
 
