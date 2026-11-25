@@ -1,4 +1,5 @@
 INCLUDE Chess.inc
+INCLUDE ChessMacros.inc
 INCLUDE Wnd.inc
 INCLUDE WndStructs.inc
 INCLUDE WndDef.inc
@@ -55,12 +56,14 @@ WndProc PROC, hWnd:DWORD, uMsg:DWORD, wParam:DWORD, lParam:DWORD
 	JMP done
 	
 	paintSqr:
-		INVOKE GetDC,	hWndMain
-		PUSH eax		; For call to PaintSquare
-		PUSH eax		; For call to PaintPiece
+		INVOKE GetDC,		hWndMain
+		PUSHREG < eax, eax, eax >		; For PaintSquare, PaintPiece, and ReleaseDC
 		MOV eax, wParam
 		CALL PaintSquare
 		CALL PaintPiece
+		POP eax							; DC
+		INVOKE ReleaseDC,	hWndMain,	; hWnd
+							eax			; hDC
 		JMP done
 
 	destroy:
