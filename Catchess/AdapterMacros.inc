@@ -8,24 +8,29 @@ wndToBoardBc MACRO sqrLen, pt
 ; @ Result:		ax:		board coord value
 	PUSH ebx
 	PUSH edx
-	
+
 	PUSH sqrLen	; Move with push/pop in case eax, ebx are params
 	PUSH pt		;
 	POP eax		;
 	POP ebx		;
 	
+	PUSH eax
 	XOR edx, edx; Get x coord of board coord
 	DIV bx		;
-	INC ax		;
+	INC al		;
+	POP edx		; Get original point
+	PUSH eax	; Save x coord of board coord
 
-	ROR eax, 16	; Move high word into ax
+	MOV eax, edx
+	SHR eax, 16	; Move high word into ax
 	XOR edx, edx; Get y coord of board coord
 	DIV bx		;
-	INC ax		;
+	NEG al		;
+	ADD al, NUM_COLS
 
-	MOVZX ebx, ax	; Put coords in correct position
-	ROR eax, 16		;
-	MOV ah, bl		;
+	MOV ah, al	; Move y board coord into ah
+	POP edx		;
+	MOV al, dl	; Move x board coord into al
 
 	POP edx
 	POP ebx
