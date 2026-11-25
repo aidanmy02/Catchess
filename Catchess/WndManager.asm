@@ -205,6 +205,7 @@ LClickHandler PROC
 		JMP clickDone
 	checkMove:
 		MOV wndPass.pt, eax
+		PUSH OFFSET wndPass
 		CALL BoardAdapter		; Gets piece for move
 
 	; Get color of square

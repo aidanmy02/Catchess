@@ -61,7 +61,7 @@ WndProc PROC, hWnd:DWORD, uMsg:DWORD, wParam:DWORD, lParam:DWORD
 	JMP done
 	
 	lClick:
-		MOV eax, wParam
+		MOV eax, lParam
 		CALL LClickHandler
 		JMP done
 

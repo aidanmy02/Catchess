@@ -29,6 +29,7 @@ WndAdapter PROC
 	CMP al, ADAPT_BOARDMSG
 	JZ adaptBoardMsg
 	JMP done
+
 	adaptBoardMsg:
 		copyStruct SIZEOF BOARDMSG, OFFSET boardPass, OFFSET boardBuf
 		CALL BoardToWnd

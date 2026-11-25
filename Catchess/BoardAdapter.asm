@@ -12,6 +12,9 @@ PUBLIC boardBuf
 PUBLIC wndBuf
 PUBLIC pcImgAdapt
 
+EXTERN wndPass:WNDMSG
+EXTERN boardPass:BOARDMSG
+
 .data
 boardBuf BOARDMSG <>		; Buffers for info that needs to be transfered. All mutations happen to these.
 wndBuf WNDMSG <>			;	Copying to external adapt structs don at the end
@@ -23,21 +26,15 @@ pcImgAdapt BYTE NULL,'P','R','N','B','Q','K','p','r','n','b','q','k',0
 ; @ Description: Converts a struct containing data to BOARDMSG format
 BoardAdapter PROC
 ; @ Params:		BYTE:	al			-	Contains code for the type of struct to be converted
-;				DWORD:	[esp + 4]	-	Pointer for struct to be converted
+;				WNDMSG:	wndBuf		-	Contains data
 ; @ Return:		VOID
-	PUSH ebp
-	MOV ebp, esp
-
-	PUSH esi
-	MOV esi, [ebp + 8]
-
 	CMP al, ADAPT_WNDMSG
 	JZ adaptWndMsg
 	CMP al, ADAPT_MOVEMSG
 	JZ adaptMoveMsg
 
 	adaptWndMsg:
-		copyStruct SIZEOF WNDMSG, esi, OFFSET wndBuf
+		copyStruct SIZEOF WNDMSG, OFFSET wndPass, OFFSET wndBuf
 		CALL WndToBoard
 		JMP done
 
