@@ -7,6 +7,8 @@ INCLUDE MoveStructs.inc
 EXTERN OldMoveProc:PROTO
 
 PUBLIC MoveProc
+
+EXTERN MoveCheck:PROTO
 .data
 
 .code
@@ -14,16 +16,19 @@ PUBLIC MoveProc
 MoveProc PROC
 ; @ Params:		DWORD:	eax		-	ptr to a MOVEMSG struct
 ; @ Return:		BYTE:	al		-	TRUE if move is valid, else FALSE
-	LOCAL mvMsg:MOVESTRUCT
+	LOCAL mvMsg:MOVESTRUCT, ptrMvMsg:DWORD
 	PUSH edi
 	PUSH esi
 	MOV esi, eax
 	LEA edi, mvMsg
 	copyStruct SIZEOF MOVEMSG, esi, edi
+	MOV ptrMvMsg, edi
 	CMP mvMsg.uMsg, MP_MOVE
 	JZ mv
 
 	mv:
+		MOV eax, ptrMvMsg
+		CALL MoveCheck
 		MOV al, FALSE
 		JMP done
 
