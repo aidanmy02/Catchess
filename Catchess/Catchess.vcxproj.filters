@@ -57,6 +57,9 @@
     <MASM Include="MoveAdapter.asm">
       <Filter>Source Files</Filter>
     </MASM>
+    <MASM Include="MoveUtil.asm">
+      <Filter>Source Files</Filter>
+    </MASM>
   </ItemGroup>
   <ItemGroup>
     <None Include="Chess.inc">
