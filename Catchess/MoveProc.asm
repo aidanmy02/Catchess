@@ -44,6 +44,7 @@ MoveCheck PROC
 	LEA edi, mvCheck
 	copyStruct SIZEOF MOVEMSG, esi, edi
 	
+
 	POP esi
 	POP edi
 	RET

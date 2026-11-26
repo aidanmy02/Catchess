@@ -17,6 +17,25 @@ copyStruct MACRO structSize, hSrc, hDest
 	POP edi
 ENDM
 
+; @ Dest:		Converts a character to lower case
+charToLower MACRO c:REQ
+; @ Params:		BYTE:	c	-	a character
+; @ Result:		BYTE:	c	-	lower case character
+; @ Comments:	If already lower case, remains lower case
+	MOV al, c
+	OR al, 20h
+	MOV c, al
+ENDM
+
+; @ Desc:		If lower case, converts to upper case and vice versa
+charToggle MACRO c:REQ
+; @ Params:		BYTE:	c	-	a character
+; @ Result:		BYTE:	c	-	toggled character
+	MOV al, c
+	XOR al, 20h
+	MOV c, al
+ENDM
+
 ; @ Desc:		Checks for an error
 checkError MACRO errType, errCode
 ; @ Params:		DWORD:	eax			-	Value to be tested
