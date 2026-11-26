@@ -208,14 +208,15 @@ LClickHandler PROC
 	MOV curSqrTL, eax
 	CMP prevClick, eax
 	JNZ checkMove
-		CMP isPrevHL, TRUE
-		JNZ highlight
-			MOV clickMsg.br, MV_OFF
-			JMP updateSqr
-		highlight:
+		TEST isPrevHL, TRUE
+		JNZ toggleHighlight
 			MOV clickMsg.br, MV_ON
 			JMP updateSqr
+		toggleHighlight:
+			MOV clickMsg.br, MV_OFF
+			JMP updateSqr
 		updateSqr:
+			XOR isPrevHL, TRUE
 			MOV clickMsg.uMsg, BP_UPDATESQR
 			LEA eax, clickMsg
 			copyStruct SIZEOF WNDMSG, eax, OFFSET wndPass
