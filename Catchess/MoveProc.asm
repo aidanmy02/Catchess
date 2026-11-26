@@ -28,6 +28,8 @@ MoveProc PROC
 		JMP done
 
 	done:
+	POP esi
+	POP edi
 	RET
 MoveProc ENDP
 

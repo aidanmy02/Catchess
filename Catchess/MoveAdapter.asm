@@ -7,6 +7,7 @@ INCLUDE ChessMacros.inc
 INCLUDE MoveStructs.inc
 
 PUBLIC movePass
+PUBLIC MoveAdapter
 
 EXTERN MoveProc:PROTO
 EXTERN boardPass:BOARDMSG
@@ -29,6 +30,13 @@ MoveAdapter PROC
 		copyStruct SIZEOF BOARDMSG, OFFSET boardPass, OFFSET boardBuf
 		CALL BoardToMove
 		copyStruct SIZEOF MOVEMSG, OFFSET moveBuf, OFFSET movePass
+		JMP sendMoveMsg
+
+	sendMoveMsg:
+		MOV eax, OFFSET movePass
+		CALL MoveProc
+		JMP done
+
 	done:
 	RET
 MoveAdapter ENDP

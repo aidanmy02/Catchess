@@ -14,6 +14,7 @@ PUBLIC boardPass
 
 EXTERN OldBoardProc:PROTO
 EXTERN GetSqrContent:PROTO
+EXTERN MoveAdapter:PROTO
 EXTERN WndAdapter:PROTO
 .data
 ; BOARDMSG structs
@@ -25,6 +26,7 @@ BoardProc PROC
 ; @ Params:		DWORD:	eax		-	ptr to a BOARDMSG struct
 ; @ Return:		VOID
 	LOCAL bpMsg:BOARDMSG
+	PUSH edi
 	PUSH esi
 	MOV esi, eax
 	LEA edi, bpMsg
@@ -37,11 +39,18 @@ BoardProc PROC
 	JMP done
 
 	checkMove:
+		MOV bpMsg.uMsg, MP_MOVE
 		MOVZX eax, bpMsg.coord
 		CALL GetSqrContent
 		MOV bpMsg.pc, al
 		copyStruct SIZEOF BOARDMSG, edi, OFFSET boardPass
 		MOV al, ADAPT_BOARDMSG
+		CALL MoveAdapter
+		CMP al, FALSE
+		JZ notMove
+		notMove:
+			MOV bpMsg.mv, MV_ON		; Highlight square
+			JMP updateSqr
 		JMP done
 
 	updateSqr:
@@ -58,6 +67,7 @@ BoardProc PROC
 
 	done:
 	POP esi
+	POP edi
 	RET
 BoardProc ENDP
 
