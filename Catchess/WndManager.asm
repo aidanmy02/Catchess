@@ -219,6 +219,7 @@ LClickHandler PROC
 			copyStruct SIZEOF WNDMSG, eax, OFFSET wndPass
 			MOV al, ADAPT_WNDMSG
 			CALL BoardAdapter
+		JMP clickDone
 	checkMove:
 		MOV wndPass.uMsg, BP_MOVE
 		MOV wndPass.pt, eax
@@ -226,11 +227,6 @@ LClickHandler PROC
 		CALL BoardAdapter		; Gets piece for move
 
 	paintSqr:
-	
-	
-	
-		POP eax
-		MOV curHL.sqrColor, al
 
 	clickDone:
 	MOV eax, curClick
