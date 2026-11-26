@@ -217,17 +217,27 @@ LClickHandler PROC
 			JMP updateSqr
 		updateSqr:
 			XOR isPrevHL, TRUE
-			MOV clickMsg.uMsg, BP_UPDATESQR
 			LEA eax, clickMsg
-			copyStruct SIZEOF WNDMSG, eax, OFFSET wndPass
-			MOV al, ADAPT_WNDMSG
+			CALL UpdateSquare
 			CALL BoardAdapter
 		JMP clickDone
+
 	checkMove:
 		MOV wndPass.uMsg, BP_MOVE
 		MOV wndPass.pt, eax
 		PUSH OFFSET wndPass
 		CALL BoardAdapter		; Gets piece for move
+		LEA eax, clickMsg
+		PUSH eax
+		MOV clickMsg.br, MV_ON
+		CALL UpdateSquare
+		MOV eax, prevClick
+		MOV clickMsg.pt, eax
+		MOV clickMsg.br, MV_OFF
+		POP eax
+		CALL UpdateSquare
+		OR isPrevHL, TRUE
+		JMP clickDone
 
 	paintSqr:
 
