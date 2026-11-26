@@ -1,7 +1,9 @@
 INCLUDE Config.inc
 INCLUDE AdapterDef.inc
 INCLUDE ChessMacros.inc
+EXTERN OldMoveProc:PROTO
 
+PUBLIC MoveProc
 .data
 
 .code
@@ -9,7 +11,7 @@ INCLUDE ChessMacros.inc
 MoveProc PROC
 ; @ Params:		DWORD: eax		-	ptr to a MOVEMSG struct
 ; @ Return:		VOID
-
+	CALL OldMoveProc
 	RET
 MoveProc ENDP
 

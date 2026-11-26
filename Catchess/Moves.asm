@@ -2,7 +2,7 @@ INCLUDE Chess.inc
 
 GetSqrContent PROTO
 
-PUBLIC MoveProc
+PUBLIC OldMoveProc
 PUBLIC prevMove
 PUBLIC checkMove
 
@@ -57,7 +57,7 @@ check4Checkmate MACRO
 ENDM
 
 .code
-MoveProc PROC
+OldMoveProc PROC
 	PUSH esi		; Save ebx, ecx, edx, esi since they will be used in processing moves
 	PUSH edx		;
 	PUSH ecx		;
@@ -218,7 +218,7 @@ MoveProc PROC
 	POP edx			;
 	POP esi			;
 	RET
-MoveProc ENDP
+OldMoveProc ENDP
 
 ; Pawn move
 pMove PROC
