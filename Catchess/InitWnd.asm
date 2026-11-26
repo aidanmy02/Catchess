@@ -176,7 +176,7 @@ InitBMPs PROC
 		INVOKE SelectObject,	hPieceDC[ecx * TYPE DWORD],		; hDC
 								eax								; hObject
 
-		POPREG < ecx, esi, edi >
+		POPM < ecx, esi, edi >
 		strScan esi, NULL
 	INC ecx
 	CMP ecx, NUM_IMGS

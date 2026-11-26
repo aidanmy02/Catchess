@@ -349,7 +349,7 @@ GetTopLeft PROC
 	POP eax
 	SUB ax, dx
 
-	POPREG < ebx, edx >
+	POPM < ebx, edx >
 	RET
 GetTopLeft ENDP
 

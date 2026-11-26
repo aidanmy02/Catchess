@@ -377,7 +377,7 @@ GetSqrContent PROC
 
 	MOV al, BYTE PTR [esi]
 
-	POPREG < ebx, edx, esi >
+	POPM < ebx, edx, esi >
 	done:
 	RET
 GetSqrContent ENDP

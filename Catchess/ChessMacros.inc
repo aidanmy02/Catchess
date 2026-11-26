@@ -74,14 +74,14 @@ ENDM
 PUSHM MACRO	regs:REQ
 ; @ Params:		DWORD:	regs	-	delimiter containing registers to be pushed
 ; @ Result:		Registers pushed on stack
-; @ Comments:	Use POPREG macro to pop registers from stack
+; @ Comments:	Use POPM macro to pop registers from stack
 	FOR reg, <regs>
 		PUSH reg
 	ENDM
 ENDM
 
 ; @ Desc:		Pops all registers that are provided in a delimiter
-POPREG MACRO	regs:REQ
+POPM MACRO	regs:REQ
 ; @ Params:		DWORD:	regs	-	delimiter containing registers to be popped
 ; @ Result:		Values on stack popped into registers
 ; @ Comments:	Registers must be in the reverse order of PUSHM
@@ -104,5 +104,5 @@ strScan MACRO	src, c
 	MOV ecx, -1
 	REPNE SCASB
 	MOV src, edi
-	POPREG < eax, ecx, edi >
+	POPM < eax, ecx, edi >
 ENDM
