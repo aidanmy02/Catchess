@@ -54,6 +54,9 @@
     <MASM Include="MoveProc.asm">
       <Filter>Source Files</Filter>
     </MASM>
+    <MASM Include="MoveAdapter.asm">
+      <Filter>Source Files</Filter>
+    </MASM>
   </ItemGroup>
   <ItemGroup>
     <None Include="Chess.inc">
@@ -99,6 +102,9 @@
       <Filter>Header Files</Filter>
     </None>
     <None Include="ErrorMsgs.inc">
+      <Filter>Header Files</Filter>
+    </None>
+    <None Include="MoveStructs.inc">
       <Filter>Header Files</Filter>
     </None>
   </ItemGroup>

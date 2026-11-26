@@ -157,6 +157,7 @@
     <MASM Include="Init.asm" />
     <MASM Include="InitBoard.asm" />
     <MASM Include="InitWnd.asm" />
+    <MASM Include="MoveAdapter.asm" />
     <MASM Include="MoveProc.asm" />
     <MASM Include="WndProc.asm" />
     <None Include="ChessMacros.inc">
@@ -178,6 +179,7 @@
     <None Include="Error.inc" />
     <None Include="ErrorMsgs.inc" />
     <None Include="HeapHandler.inc" />
+    <None Include="MoveStructs.inc" />
     <None Include="Wnd.inc" />
     <None Include="WndDef.inc" />
     <None Include="WndStructs.inc" />
