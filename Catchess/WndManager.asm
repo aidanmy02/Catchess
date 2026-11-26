@@ -202,8 +202,10 @@ OldWndProc ENDP
 LClickHandler PROC
 ; @ Params:		DWORD:	eax		-	a point
 ; @ Retunr:		VOID
-	LOCAL clickMsg:WNDMSG
+	LOCAL clickMsg:WNDMSG, curSqrTL:DWORD
 	MOV clickMsg.pt, eax
+	CALL GetTopLeft
+	MOV curSqrTL, eax
 	CMP prevClick, eax
 	JNZ checkMove
 		CMP isPrevHL, TRUE
@@ -229,7 +231,7 @@ LClickHandler PROC
 	paintSqr:
 
 	clickDone:
-	MOV eax, clickMsg.pt
+	MOV eax, curSqrTL
 	MOV prevClick, eax
 	RET
 LClickHandler ENDP
@@ -316,6 +318,8 @@ GetTopLeft PROC
 ; @ Params:		DWORD:	eax			-	a point
 ; @ Return:		DOWRD:	eax			-	top left corner of a square as a point
 	PUSHREG < edx, ebx, eax >
+
+	; Get y coord
 	SHR eax, 16
 	PUSH eax
 	MOV ebx, SQRLEN
@@ -325,6 +329,15 @@ GetTopLeft PROC
 	SUB ax, dx
 	POP edx
 	SHL eax, 16
+
+	; Get x coord
+	MOV ax, dx
+	PUSH eax
+	XOR edx, edx
+	DIV bx
+	POP eax
+	SUB ax, dx
+
 	POPREG < ebx, edx >
 	RET
 GetTopLeft ENDP
