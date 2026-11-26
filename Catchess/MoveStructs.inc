@@ -4,6 +4,7 @@ BOARDCOORD STRUCT
 BOARDCOORD ENDS
 
 MOVEMSG STRUCT
+	uMsg		DWORD		?
 	coord		BOARDCOORD	<>
 	isWhiteMv	BYTE		?		; Boolean
 	isChecked	BYTE		?		; Boolean

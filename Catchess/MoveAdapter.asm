@@ -8,6 +8,7 @@ INCLUDE MoveStructs.inc
 
 PUBLIC movePass
 
+EXTERN MoveProc:PROTO
 EXTERN boardPass:BOARDMSG
 
 .data

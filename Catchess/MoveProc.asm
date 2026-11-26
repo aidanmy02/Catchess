@@ -1,7 +1,9 @@
 INCLUDE Config.inc
 INCLUDE AdapterDef.inc
+INCLUDE Chess.inc
 INCLUDE ChessDef.inc
 INCLUDE ChessMacros.inc
+INCLUDE MoveStructs.inc
 EXTERN OldMoveProc:PROTO
 
 PUBLIC MoveProc
@@ -12,7 +14,20 @@ PUBLIC MoveProc
 MoveProc PROC
 ; @ Params:		DWORD: eax		-	ptr to a MOVEMSG struct
 ; @ Return:		VOID
-	CALL OldMoveProc
+	LOCAL mvMsg:MOVESTRUCT
+	PUSH edi
+	PUSH esi
+	MOV esi, eax
+	LEA edi, mvMsg
+	copyStruct SIZEOF MOVEMSG, esi, edi
+	CMP mvMsg.uMsg, MP_MOVE
+	JZ mv
+
+	mv:
+		MOV al, FALSE
+		JMP done
+
+	done:
 	RET
 MoveProc ENDP
 
