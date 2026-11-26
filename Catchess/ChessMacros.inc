@@ -1,11 +1,18 @@
 ; @ Desc:		Copies a value into a local variable
-copyLocal MACRO size, hSrc, localDest
+copyLocal MACRO size:REQ, hSrc:REQ, localDest:REQ
 ; @ Params:		DWORD:	size		-	size in bytes of the data to be copied
 ;				DWORD:	hSrc		-	ptr to the source data
 ;				STRUCT:	localDest	-	data of the same type or struct type as hSrc specified
 ;											by the local label
 ; @ Result:		DWORD:	eax			-	ptr to local variable
+	PUSHM < edi, esi, ecx, size, hSrc >	; Save registers
 
+	POPM < esi, ecx >					; Move params into registers
+	LEA edi, localDest
+	copyStruct SIZEOF MOVEMSG, esi, edi
+	MOV eax, edi
+
+	POPM < ecx, esi, edi >
 ENDM
 
 ; @ Description: Copies data from one struct to another of the same type
@@ -13,18 +20,14 @@ copyStruct MACRO structSize, hSrc, hDest
 ; @ Params:		structSize	-		Size of the struct
 ;				hSrc		-		Address of source struct
 ;				hDest		-		Address of destination struct
-	PUSH edi
-	PUSH esi
-	PUSH ecx
+	PUSHM < edi, esi, ecx >
 
 	MOV ecx, structSize
 	MOV esi, hSrc
 	MOV edi, hDest
 	REP MOVSB
 
-	POP ecx
-	POP esi
-	POP edi
+	POPM < ecx, esi, edi >
 ENDM
 
 ; @ Dest:		Converts a character to lower case
