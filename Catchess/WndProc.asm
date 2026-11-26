@@ -58,7 +58,6 @@ WndProc PROC, hWnd:DWORD, uMsg:DWORD, wParam:DWORD, lParam:DWORD
 	CMP eax, WM_DESTROY
 	JZ destroy
 	JMP wpSys
-	INVOKE OldWndProc, hWnd, uMsg, wParam, lParam
 	JMP done
 	
 	lClick:

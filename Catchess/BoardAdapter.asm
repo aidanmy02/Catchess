@@ -47,10 +47,9 @@ BoardAdapter PROC
 	passBoardMsg:
 		MOV eax, OFFSET boardPass
 		CALL BoardProc
+	
 	done:
-	POP esi
-	POP ebp
-	RET 4
+	RET
 BoardAdapter ENDP
 
 WndToBoard PROC
