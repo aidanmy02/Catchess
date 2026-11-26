@@ -51,6 +51,9 @@
     <MASM Include="BoardProc.asm">
       <Filter>Source Files</Filter>
     </MASM>
+    <MASM Include="MoveProc.asm">
+      <Filter>Source Files</Filter>
+    </MASM>
   </ItemGroup>
   <ItemGroup>
     <None Include="Chess.inc">

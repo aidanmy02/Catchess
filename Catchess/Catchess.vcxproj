@@ -157,6 +157,7 @@
     <MASM Include="Init.asm" />
     <MASM Include="InitBoard.asm" />
     <MASM Include="InitWnd.asm" />
+    <MASM Include="MoveProc.asm" />
     <MASM Include="WndProc.asm" />
     <None Include="ChessMacros.inc">
       <FileType>Document</FileType>
