@@ -229,7 +229,7 @@ LClickHandler PROC
 	paintSqr:
 
 	clickDone:
-	MOV eax, curClick
+	MOV eax, clickMsg.pt
 	MOV prevClick, eax
 	RET
 LClickHandler ENDP
@@ -310,6 +310,24 @@ GetSquareRect PROC
 	POP ebp
 	RET 4
 GetSquareRect ENDP
+
+; @ Desc:		Gets the top left corner of the square containing a point
+GetTopLeft PROC
+; @ Params:		DWORD:	eax			-	a point
+; @ Return:		DOWRD:	eax			-	top left corner of a square as a point
+	PUSHREG < edx, ebx, eax >
+	SHR eax, 16
+	PUSH eax
+	MOV ebx, SQRLEN
+	XOR edx, edx
+	DIV bx
+	POP eax
+	SUB ax, dx
+	POP edx
+	SHL eax, 16
+	POPREG < ebx, edx >
+	RET
+GetTopLeft ENDP
 
 ; @ Desc:		Paints a square the desired color
 PaintSquare PROC
