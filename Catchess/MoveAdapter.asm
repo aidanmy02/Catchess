@@ -3,14 +3,32 @@ INCLUDE AdapterDef.inc
 INCLUDE AdapterMacros.inc
 INCLUDE BoardDef.inc
 INCLUDE BoardStructs.inc
+INCLUDE ChessMacros.inc
 INCLUDE MoveStructs.inc
 
+EXTERN boardPass:BOARDMSG
+.data
+movePass	MOVEMSG		<>
+boardBuf	BOARDMSG	<>
+moveBuf		MOVEMSG		<>
 .code
 ; @ Desc:		Access point for other modules to move related operations and calls
 MoveAdapter PROC
 ; @ Params:		BYTE:	al		-	Code for the type of struct to be converted
 ; @ Return:		VOID
+	CMP al, ADAPT_BOARDMSG
+	JZ adaptBoardMsg
+	JMP done
 
+	adaptBoardMsg:
+		copyStruct SIZEOF BOARDMSG, OFFSET boardPass, OFFSET boardBuf
+		CALL BoardToMove
+		copyStruct SIZEOF MOVEMSG, OFFSET moveBuf, OFFSET movePass
+	done:
 	RET
 MoveAdapter ENDP
+
+BoardToMove PROC
+	RET
+BoardToMove ENDP
 END

@@ -129,7 +129,7 @@ boardToWndBr MACRO mvCode, bc
 done:
 ENDM
 
-boardToMove MACRO hSrc, hDest
+boardToMoveIsWhiteMv MACRO hSrc, hDest
 	
 ENDM
 
