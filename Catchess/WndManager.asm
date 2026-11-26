@@ -409,6 +409,26 @@ PaintPiece PROC
 	RET 4
 PaintPiece ENDP
 
+; @ Desc:		Updates a square with the new color/image
+UpdateSquare PROC
+; @ Params:		DWORD:	eax		-	ptr to a WNDMSG
+; @ Return:		VOID
+	LOCAL updateMsg:WNDMSG
+	PUSH edi
+	PUSH esi
+	MOV esi, eax
+	LEA edi, updateMsg
+	copyStruct SIZEOF WNDMSG, esi, edi
+
+	MOV updateMsg.uMsg, BP_UPDATESQR
+	copyStruct SIZEOF WNDMSG, edi, OFFSET wndPass
+	MOV al, ADAPT_WNDMSG
+	CALL BoardAdapter
+
+	POP esi
+	POP edi
+	RET
+UpdateSquare ENDP
 ;
 toggleHL PROC
 ;	@ Params:	eax - offset to MOVESTRUCT with coords to be highlighted
