@@ -54,7 +54,7 @@ boardToWndPt MACRO sqrLen, x, y
 ;				DWORD:	x		-	x coord of board coord
 ;				DWORD:	y		-	y coord of board coord
 ; @ Result:		DWORD:	eax		-	point value
-	PUSHREG < edx, ebx, y, x, sqrLen >
+	PUSHM < edx, ebx, y, x, sqrLen >
 	POP ebx
 	POP eax
 	DEC eax

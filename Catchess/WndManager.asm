@@ -328,7 +328,7 @@ GetSquareRect ENDP
 GetTopLeft PROC
 ; @ Params:		DWORD:	eax			-	a point
 ; @ Return:		DOWRD:	eax			-	top left corner of a square as a point
-	PUSHREG < edx, ebx, eax >
+	PUSHM < edx, ebx, eax >
 
 	; Get y coord
 	SHR eax, 16

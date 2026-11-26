@@ -156,7 +156,7 @@ InitBMPs PROC
 	MOV ecx, 1
 	MOV esi, OFFSET imgPath
 	initBMPLoop:
-		PUSHREG < edi, esi, ecx>
+		PUSHM < edi, esi, ecx>
 		INVOKE CreateCompatibleDC,	NULL				; hDC
 		POP ecx
 		MOV hPieceDC[ecx * TYPE DWORD], eax				; Save device context for piece

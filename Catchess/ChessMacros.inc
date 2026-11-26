@@ -71,7 +71,7 @@ POPADRET MACRO
 ENDM
 
 ; @ Desc:		Pushes all registers that are provided in a delimiter
-PUSHREG MACRO	regs:REQ
+PUSHM MACRO	regs:REQ
 ; @ Params:		DWORD:	regs	-	delimiter containing registers to be pushed
 ; @ Result:		Registers pushed on stack
 ; @ Comments:	Use POPREG macro to pop registers from stack
@@ -84,7 +84,7 @@ ENDM
 POPREG MACRO	regs:REQ
 ; @ Params:		DWORD:	regs	-	delimiter containing registers to be popped
 ; @ Result:		Values on stack popped into registers
-; @ Comments:	Registers must be in the reverse order of PUSHREG
+; @ Comments:	Registers must be in the reverse order of PUSHM
 	FOR reg, <regs>
 		POP reg
 	ENDM
@@ -96,7 +96,7 @@ strScan MACRO	src, c
 ;				DWORD:	c		-	character to be found
 ; @ Result:		DWORD:	src		-	offset of char + 1
 ; @ Comments:	Assumes that string contains the character. Will not stop until character is found
-	PUSHREG < edi, ecx, eax >
+	PUSHM < edi, ecx, eax >
 	PUSH src
 	POP edi
 	PUSH c

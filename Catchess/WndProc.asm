@@ -67,7 +67,7 @@ WndProc PROC, hWnd:DWORD, uMsg:DWORD, wParam:DWORD, lParam:DWORD
 
 	paintSqr:
 		INVOKE GetDC,		hWndMain
-		PUSHREG < eax, eax, eax >		; For PaintSquare, PaintPiece, and ReleaseDC
+		PUSHM < eax, eax, eax >		; For PaintSquare, PaintPiece, and ReleaseDC
 		MOV eax, wParam
 		CALL PaintSquare
 		CALL PaintPiece
