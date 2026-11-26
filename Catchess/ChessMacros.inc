@@ -1,3 +1,13 @@
+; @ Desc:		Copies a value into a local variable
+copyLocal MACRO size, hSrc, localDest
+; @ Params:		DWORD:	size		-	size in bytes of the data to be copied
+;				DWORD:	hSrc		-	ptr to the source data
+;				STRUCT:	localDest	-	data of the same type or struct type as hSrc specified
+;											by the local label
+; @ Result:		DWORD:	eax			-	ptr to local variable
+
+ENDM
+
 ; @ Description: Copies data from one struct to another of the same type
 copyStruct MACRO structSize, hSrc, hDest
 ; @ Params:		structSize	-		Size of the struct
