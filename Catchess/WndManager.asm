@@ -227,27 +227,7 @@ LClickHandler PROC
 
 	paintSqr:
 	
-	; Get color of square
-	MOV curHL.uMsg, BP_COLOR
-	MOV eax, OFFSET curHL
-	PUSH eax				; Push param
-	INVOKE BoardProc		; Gets piece for move
-
-	; Case no square selected before
-	CMP prevHL.coord, NULL
-	JZ HLCurSqr
-
-	; Check if same square was clicked
-	MOV eax, prevHL.coord
-	CMP eax, curHL.coord
-	JZ deselectSquare
-	 
-	; Case possible move, jump if not move
-	CMP prevHL.piece, NULL
-	JZ unHLPrevSqr
-
-	MOV prevHL.uMsg, BP_MOVE
-	MOV eax, OFFSET prevHL
+	
 	PUSH eax
 	CALL BoardProc
 	JMP unHLPrevSqr
