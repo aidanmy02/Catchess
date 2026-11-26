@@ -228,27 +228,7 @@ LClickHandler PROC
 	paintSqr:
 	
 	
-	PUSH eax
-	CALL BoardProc
-	JMP unHLPrevSqr
-
-	; Condition for no square selected
-	deselectSquare:
-		MOV curHL.coord, NULL
-	; Case square selected before
-	unHLPrevSqr:
-		MOV eax, OFFSET prevHL
-		CALL toggleHL
-		MOV eax, curHL.coord
-		CMP eax, NULL
-		JZ clickDone
-
-	HLCurSqr:
-		MOVZX eax, curHL.sqrColor
-		PUSH eax		; Save sqrColor
-		MOV curHL.sqrColor, HL
-		MOV eax, OFFSET curHL
-		CALL toggleHL
+	
 		POP eax
 		MOV curHL.sqrColor, al
 
