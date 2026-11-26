@@ -59,6 +59,12 @@ WndToBoard PROC
 
 	wndToBoardBc SQR_LEN, wndBuf.pt
 	MOV boardBuf.coord, ax
+
+	CMP wndBuf.uMsg, BP_UPDATESQR	; If just update square, set move message based on wndPass.img
+	JNZ done						;
+		MOV eax, wndBuf.img
+		MOV boardBuf.mv, al
+	done:
 	RET
 WndToBoard ENDP
 

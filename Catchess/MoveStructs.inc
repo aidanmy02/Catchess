@@ -1,10 +1,10 @@
-COORD STRUCT
+BOARDCOORD STRUCT
 	x BYTE ?
 	y BYTE ?
-COORD ENDS
+BOARDCOORD ENDS
 
 MOVEMSG STRUCT
-	coord		COORD	<>
-	isWhiteMv	BYTE	?		; Boolean
-	isChecked	BYTE	?		; Boolean
+	coord		BOARDCOORD	<>
+	isWhiteMv	BYTE		?		; Boolean
+	isChecked	BYTE		?		; Boolean
 MOVEMSG ENDS
