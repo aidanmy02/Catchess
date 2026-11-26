@@ -49,6 +49,10 @@ BoardProc PROC
 		MOVZX eax, bpMsg.coord
 		CALL GetSqrContent
 		MOV bpMsg.pc, al
+		JMP sendToWndProc
+
+	sendToWndProc:
+		copyStruct SIZEOF BOARDMSG, edi, OFFSET boardPass
 		MOV al, ADAPT_BOARDMSG
 		CALL WndAdapter
 

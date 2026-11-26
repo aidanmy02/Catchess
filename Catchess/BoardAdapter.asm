@@ -37,7 +37,7 @@ BoardAdapter PROC
 	adaptWndMsg:
 		copyStruct SIZEOF WNDMSG, OFFSET wndPass, OFFSET wndBuf
 		CALL WndToBoard
-		copyStruct SIZEOF BOARDMSG, OFFSET boardPass, OFFSET boardBuf
+		copyStruct SIZEOF BOARDMSG, OFFSET boardBuf, OFFSET boardPass
 		JMP passBoardMsg
  
 	adaptMoveMsg:
