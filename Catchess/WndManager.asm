@@ -43,8 +43,11 @@ numPieceTypes EQU 12
 paint WNDMSG <>
 
 ; POINT structs
-prevClick	POINT <-1, -1>		; Initialize to impossible point
-curClick	POINT <>
+curClick	POINT	<>
+prevClick	POINT	<-1, -1>		; Initialize to impossible point
+
+; Booleans
+isPrevHL	BYTE	FALSE			; True if previous click is highlighted
 
 ; Handles for pieces' device contexts
 hPieceDC DWORD NUM_IMGS DUP(0)
@@ -198,16 +201,23 @@ OldWndProc ENDP
 LClickHandler PROC
 ; @ Params:		DWORD:	eax		-	a point
 ; @ Retunr:		VOID
-	MOV curClick, eax
+	LOCAL clickMsg:WNDMSG
+	MOV clickMsg.pt, eax
 	CMP prevClick, eax
 	JNZ checkMove
-		CALL ToggleHL
-		JMP clickDone
+		CMP isPrevHL, TRUE
+		JNZ highlight
+			MOV clickMsg.br, NULL
+			JMP paintSqr
+		highlight:
+			MOV clickMsg.br, CLICKHL
+			JMP paintSqr
 	checkMove:
 		MOV wndPass.pt, eax
 		PUSH OFFSET wndPass
 		CALL BoardAdapter		; Gets piece for move
 
+	paintSqr:
 	; Get color of square
 	MOV curHL.uMsg, BP_COLOR
 	MOV eax, OFFSET curHL
