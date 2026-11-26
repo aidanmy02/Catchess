@@ -1,5 +1,6 @@
 INCLUDE Config.inc
 INCLUDE AdapterDef.inc
+INCLUDE ChessDef.inc
 INCLUDE ChessMacros.inc
 EXTERN OldMoveProc:PROTO
 

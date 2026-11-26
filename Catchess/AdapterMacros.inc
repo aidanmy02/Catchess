@@ -102,9 +102,9 @@ boardToWndBr MACRO mvCode, bc
 	LOCAL done
 	MOVZX eax, mvCode
 
-	CMP al, MV_INVALID
+	CMP al, MV_OFF
 	JZ getSqrColor
-	CMP al, MV_VALID
+	CMP al, MV_ON
 	JZ getHL
 	CMP al, MV_CHECK
 	JZ getCheckHL

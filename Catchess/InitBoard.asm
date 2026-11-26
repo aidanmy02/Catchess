@@ -4,6 +4,7 @@ INCLUDE Board.inc
 INCLUDE BoardDef.inc
 INCLUDE BoardStructs.inc
 INCLUDE Chess.inc
+INCLUDE ChessDef.inc
 PUBLIC InitBoard
 INFINITE EQU 0FFFFFFFFh
 
@@ -34,7 +35,7 @@ InitBoard PROC
 	INC ecx				;
 	XOR ebx, ebx
 	MOV boardPass.uMsg, WM_PAINTSQR	; Set uMsg to WM_SQR for all calls
-	MOV boardPass.mv, MV_INVALID	; Set mv to MV_INVALID for all calls
+	MOV boardPass.mv, MV_OFF		; Set mv to MV_INVALID for all calls
 
 	startCol:
 		LOOP loopCol

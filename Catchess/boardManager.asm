@@ -1,4 +1,5 @@
 INCLUDE Chess.inc
+INCLUDE ChessDef.inc
 INCLUDE ChessMacros.inc
 INCLUDE Board.inc
 INCLUDE BoardStructs.inc

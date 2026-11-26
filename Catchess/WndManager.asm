@@ -1,5 +1,6 @@
 INCLUDE ChessMacros.inc
 INCLUDE Chess.inc
+INCLUDE ChessDef.inc
 INCLUDE Error.inc
 INCLUDE Wnd.inc
 INCLUDE WndStructs.inc
