@@ -20,12 +20,11 @@ copyStruct MACRO structSize, hSrc, hDest
 ; @ Params:		structSize	-		Size of the struct
 ;				hSrc		-		Address of source struct
 ;				hDest		-		Address of destination struct
-	PUSHM < edi, esi, ecx >
+; @ Result:		Data from hSrc copied to hDest
+	PUSHM < edi, esi, ecx, structSize, hSrc, hDest >
+	POPM < edi, esi, ecx >			; Move params into registers
 
-	MOV ecx, structSize
-	MOV esi, hSrc
-	MOV edi, hDest
-	REP MOVSB
+	REP MOVSB						; Copy 
 
 	POPM < ecx, esi, edi >
 ENDM
