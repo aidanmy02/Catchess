@@ -1,5 +1,6 @@
 INCLUDE Config.inc
 INCLUDE AdapterDef.inc
+INCLUDE Chess.inc
 INCLUDE ChessDef.inc
 INCLUDE ChessMacros.inc
 INCLUDE Board.inc
@@ -16,24 +17,27 @@ EXTERN GetSqrContent:PROTO
 .data
 ; BOARDMSG structs
 boardPass BOARDMSG <>
-bpMsg BOARDMSG <>
 
 .code
 ; @ Desc:		Entry point for board related operations and calls
 BoardProc PROC
 ; @ Params:		DWORD:	eax		-	ptr to a BOARDMSG struct
 ; @ Return:		VOID
+	LOCAL bpMsg:BOARDMSG
 	PUSH esi
 	MOV esi, eax
-	CMP esi, BP_MOVE
-	JZ move
+	LEA edi, bpMsg
+	copyStruct SIZEOF BOARDMSG, esi, edi
 
-	move:
-		copyStruct SIZEOF BOARDMSG, esi, OFFSET bpMsg
-		MOVZX eax, (BOARDMSG PTR [esi]).coord
+	CMP bpMsg.uMsg, BP_MOVE
+	JZ checkMove
+	JMP done
+
+	checkMove:
+		MOVZX eax, bpMsg.coord
 		CALL GetSqrContent
-		MOV (BOARDMSG PTR [esi]).pc, al
-		copyStruct SIZEOF BOARDMSG, OFFSET bpMsg, OFFSET boardPass
+		MOV bpMsg.pc, al
+		copyStruct SIZEOF BOARDMSG, edi, OFFSET boardPass
 		MOV al, ADAPT_BOARDMSG
 		JMP done
 
