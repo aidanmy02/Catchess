@@ -1,5 +1,3 @@
-; hMsg and hRet must be registers that can be used for base-index ops
-
 ; @ Description: Converts a point to a board coord
 wndToBoardBc MACRO sqrLen, pt
 ; @ Params:		sqrLen	-	size of a square in the window

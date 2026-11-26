@@ -33,8 +33,8 @@ InitBoard PROC
 	MOV ecx, NUM_COLS	; Outer loop over columns
 	INC ecx				;
 	XOR ebx, ebx
-	MOV boardPass.uMsg, WM_SQR	; Set uMsg to WM_SQR for all calls
-	MOV boardPass.mv, MV_INVALID; Set mv to MV_INVALID for all calls
+	MOV boardPass.uMsg, WM_PAINTSQR	; Set uMsg to WM_SQR for all calls
+	MOV boardPass.mv, MV_INVALID	; Set mv to MV_INVALID for all calls
 
 	startCol:
 		LOOP loopCol

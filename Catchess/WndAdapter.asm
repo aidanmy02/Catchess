@@ -39,7 +39,7 @@ WndAdapter PROC
 	sendMsg:
 		PUSHAD
 		INVOKE SendMessageA,	hWndMain,		; hWnd
-								WM_PAINTSQR,	; uMsg
+								wndPass.uMsg,	; uMsg
 								ADDR wndPass,	; wParam
 								NULL
 		POPAD
@@ -50,6 +50,9 @@ WndAdapter ENDP
 
 ; @ Desc:		Converts board compatible data to wnd compatible data
 BoardToWnd PROC
+	MOV eax, boardBuf.uMsg
+	MOV wndBuf.uMsg, eax
+
 	PUSH ebx
 	MOVZX eax, boardBuf.coord.x
 	MOVZX ebx, boardBuf.coord.y

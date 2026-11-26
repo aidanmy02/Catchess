@@ -213,6 +213,7 @@ LClickHandler PROC
 			MOV clickMsg.br, CLICKHL
 			JMP paintSqr
 	checkMove:
+		MOV wndPass.uMsg, BP_MOVE
 		MOV wndPass.pt, eax
 		PUSH OFFSET wndPass
 		CALL BoardAdapter		; Gets piece for move
