@@ -208,11 +208,17 @@ LClickHandler PROC
 	JNZ checkMove
 		CMP isPrevHL, TRUE
 		JNZ highlight
-			MOV clickMsg.br, NULL
-			JMP paintSqr
+			MOV clickMsg.br, MV_OFF
+			JMP updateSqr
 		highlight:
-			MOV clickMsg.br, CLICKHL
-			JMP paintSqr
+			MOV clickMsg.br, MV_ON
+			JMP updateSqr
+		updateSqr:
+			MOV clickMsg.uMsg, BP_UPDATESQR
+			LEA eax, clickMsg
+			copyStruct SIZEOF WNDMSG, eax, OFFSET wndPass
+			MOV al, ADAPT_WNDMSG
+			CALL BoardAdapter
 	checkMove:
 		MOV wndPass.uMsg, BP_MOVE
 		MOV wndPass.pt, eax
@@ -220,6 +226,7 @@ LClickHandler PROC
 		CALL BoardAdapter		; Gets piece for move
 
 	paintSqr:
+	
 	; Get color of square
 	MOV curHL.uMsg, BP_COLOR
 	MOV eax, OFFSET curHL

@@ -27,7 +27,7 @@ pcImgAdapt BYTE NULL,'P','R','N','B','Q','K','p','r','n','b','q','k',0
 ; @ Description: Converts a struct containing data to BOARDMSG format
 BoardAdapter PROC
 ; @ Params:		BYTE:	al			-	Contains code for the type of struct to be converted
-;				WNDMSG:	wndBuf		-	Contains data
+;				WNDMSG:	wndPass		-	Contains data
 ; @ Return:		VOID
 	CMP al, ADAPT_WNDMSG
 	JZ adaptWndMsg
@@ -62,7 +62,7 @@ WndToBoard PROC
 
 	CMP wndBuf.uMsg, BP_UPDATESQR	; If just update square, set move message based on wndPass.img
 	JNZ done						;
-		MOV eax, wndBuf.img
+		MOV eax, wndBuf.br
 		MOV boardBuf.mv, al
 	done:
 	RET
