@@ -37,8 +37,8 @@ BoardAdapter PROC
 		copyStruct SIZEOF WNDMSG, OFFSET wndPass, OFFSET wndBuf
 		CALL WndToBoard
 		copyStruct SIZEOF BOARDMSG, OFFSET boardPass, OFFSET boardBuf
-		PUSH OFFSET boardPass
-		MOV eax, BP_MOVE
+		MOV boardPass.uMsg, BP_MOVE
+		MOV eax, OFFSET boardPass
 		CALL BoardProc
 		JMP done
 
