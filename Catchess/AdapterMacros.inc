@@ -133,6 +133,6 @@ boardToMoveIsWhiteMv MACRO hSrc, hDest
 	
 ENDM
 
-moveToBoard MACRO hSrc, hDest
+moveToBoardPc MACRO hSrc, hDest
 	
 ENDM

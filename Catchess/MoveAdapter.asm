@@ -6,9 +6,13 @@ INCLUDE BoardStructs.inc
 INCLUDE ChessMacros.inc
 INCLUDE MoveStructs.inc
 
+PUBLIC movePass
+
 EXTERN boardPass:BOARDMSG
+
 .data
 movePass	MOVEMSG		<>
+
 boardBuf	BOARDMSG	<>
 moveBuf		MOVEMSG		<>
 .code
