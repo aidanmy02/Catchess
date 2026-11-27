@@ -68,16 +68,18 @@ exchange MACRO val1:REQ, val2:REQ
 ;				BYTE | WORD | DWORD:	val2	-	a register or memory location
 ; @ Result:		val1, val2 exchanged values
 ; @ Comments:	ebp cannot be an parameter
-;				val1 and val2 must be the same size 
-	LOCAL pushVals
-	PUSH ebp
-	MOV ebp, esp
-	CMP TYPE val1, TYPE DWORD
-	JZ pushVals
+	PUSH eax
+	MOV al, TYPE val1
+	CMP al, TYPE BYTE
+	JNZ xchgVals
 
-	pushVals:
+	xchgVals:
 
-	POPM < ebp >
+		PUSH val1
+		PUSH val2
+		POP val1
+		POP val2
+done:
 ENDM
 
 ; @ Description: Restores all registers after a PUSHAD instruction except eax, which is kept the same
