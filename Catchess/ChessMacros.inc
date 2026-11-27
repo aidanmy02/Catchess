@@ -111,7 +111,7 @@ mathAbsDiff MACRO val1, val2
 ;				BYTE | WORD | DWORD		val2	-	a register or memory location
 ; @ Result:		eax contains abs diff
 ; @ Comments:	params must be same size
-	PUSHM < eax, ebx >
+	PUSH ebx
 	IF TYPE val1 EQ TYPE DWORD
 		PUSHM < val2, val1 >
 		POPM < eax, ebx >
@@ -134,7 +134,7 @@ mathAbsDiff MACRO val1, val2
 	
 	SUB eax, ebx
 	mathAbs eax
-	POPM < eax, ebx >
+	POP ebx
 ENDM
 
 ; @ Description: Restores all registers after a PUSHAD instruction except eax, which is kept the same
