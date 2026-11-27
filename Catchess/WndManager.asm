@@ -208,7 +208,8 @@ LClickHandler PROC
 	MOV curSqrTL, eax
 	CMP prevClick, eax
 	JNZ checkMove
-		TEST isPrevHL, TRUE
+		LEA eax, clickMsg
+		CALL ToggleHighlight
 		JMP clickDone
 
 	checkMove:
@@ -415,6 +416,19 @@ ToggleHighlight PROC
 	LOCAL HLMsg:WNDMSG, ptrHLMsg:DWORD
 	copyLocal SIZEOF WNDMSG, eax, HLMsg
 	MOV ptrHLMsg, eax
+
+	TEST isPrevHL, TRUE
+	JNZ toggleHL
+		MOV HLMsg.br, MV_ON
+		JMP updateSqr
+	toggleHL:
+		MOV HLMsg.br, MV_OFF
+		JMP updateSqr
+	updateSqr:
+		XOR isPrevHL, TRUE
+		MOV eax, ptrHLMsg
+		CALL UpdateSquare
+
 	RET
 ToggleHighlight ENDP
 
