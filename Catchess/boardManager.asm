@@ -371,18 +371,13 @@ SetMove PROC
 	RET
 SetMove ENDP
 
-;
+; @ Desc:		Sets the value at the specified board coordinate to the provided piece code
 SetSqrContent PROC
+; @ Params:		WORD:	[esp]		-	a board coord
+;				WORD:	[esp + 2]	-	a piece code
+; @ Return:		VOID
 
-	; Set piece
-
-	; Restore registers
-	POP edx
-	POP ecx
-	POP ebx
-	POP esi
-	POP ebp
-	RET 4
+	RET
 SetSqrContent ENDP
 
 END
