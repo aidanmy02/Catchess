@@ -64,19 +64,6 @@ hCheckMateHLBr	DWORD	?
 ; Implementation of WndProc for message processing
 ; Source: https://learn.microsoft.com/en-us/windows/win32/api/winuser/nc-winuser-wndproc
 OldWndProc PROC, hWnd:DWORD, wpUMsg:DWORD, wpWParam:DWORD, wpLParam:DWORD
-	
-		INVOKE FillRect,		hdc,\				; hDC
-								ADDR updateRect,\				; lprc
-								eax					; hbr
-
-		XOR eax, eax
-		MOV al, (MOVESTRUCT PTR [esi]).piece
-		CMP eax, NULL
-		JZ wpDone
-		CALL getImgOffset
-
-		MOV esi, eax
-		DEC esi
 		INVOKE TransparentBlt,	hdc,\							; hdcDest
 								updateRect.left,\				; xoriginDest
 								updateRect.top,\	 			; yoriginDest
@@ -89,13 +76,6 @@ OldWndProc PROC, hWnd:DWORD, wpUMsg:DWORD, wpWParam:DWORD, wpLParam:DWORD
 								sqrLen,\						; hSrc
 								COLOR_TRANS						; crTransparent
 
-		JMP wpDone
-
-	wpDestroy:
-		INVOKE ExitProcess,		NULL
-		JMP wpDone
-
-	wpSys:
 
 	wpDone:
 	RET
