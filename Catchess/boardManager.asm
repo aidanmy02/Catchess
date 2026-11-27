@@ -229,24 +229,21 @@ OldBoardProc ENDP
 GetMove PROC
 ; @ Params:		DWORD:	eax		-	ptr to a BOARDMSG
 ; @ Return:		BYTE:	al		-	true if move is valid, else false
-	LOCAL checkMv:BOARDMSG, ptrCheckMv:DWORD
 	PUSH esi
 	MOV esi, eax
 	getMv TEXTEQU <(BOARDMSG PTR [esi])>
-	copyLocal SIZEOF BOARDMSG, eax, checkMv
-	MOV ptrCheckMv, eax
 
 	MOV getMv.uMsg, MP_MOVE		; Message for checking if move is valid
-	MOVZX eax, getMv.curCoord		; Get square content
+	MOVZX eax, getMv.curCoord	; Get square content
 	CALL GetSqrContent
 	MOV getMv.curPc, al
 	MOVZX eax, getMv.prevCoord
 	CALL GetSqrContent
 	MOV getMv.prevPc, al
 	MOV al, isWhiteMove
-	MOV checkMv.mv, al				; Pass whether it is white move or black move
+	MOV getMv.mv, al			; Pass whether it is white move or black move
 
-	copyStruct SIZEOF BOARDMSG, ptrCheckMv, OFFSET boardPass
+	copyStruct SIZEOF BOARDMSG, esi, OFFSET boardPass
 	MOV al, ADAPT_BOARDMSG
 	CALL MoveAdapter			; Get move validity
 
