@@ -23,6 +23,16 @@ PawnMove PROC
 	CMP pMvDiff.x, NULL		; If move goes outside of column of prev, check for capture
 	JNZ capture				;
 
+	CMP pMvDiff.y, 1			; If move goes further than forward, check if forward 2 is valid
+	JNZ fwd2					;
+	CMP pawnMv.curPc, NULL		; If dest square not empty, invalid
+	JNZ invalid					;
+	JMP direction				; Check direction is correct
+
+	fwd2:
+
+	direction:
+		
 	capture:
 
 	valid:
