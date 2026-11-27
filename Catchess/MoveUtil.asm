@@ -14,7 +14,16 @@ MoveCheck PROC
 	LOCAL mvCheck:MOVEMSG, ptrMvCheck:DWORD
 	copyLocal SIZEOF MOVEMSG, eax, mvCheck
 	MOV ptrMvCheck, eax
+	
+	MOV al, mvCheck.pc
+	charToLower al
+	CMP al, 'p'
+	JZ pawnMove
 
+	pawnMove:
+		JMP done
+
+	done:
 	RET
 MoveCheck ENDP
 END
