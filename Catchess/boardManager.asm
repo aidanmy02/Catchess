@@ -11,6 +11,7 @@ PUBLIC curHL
 PUBLIC prevHL
 PUBLIC isWhiteMove
 PUBLIC GetSqrContent
+PUBLIC SetMove
 PUBLIC isWhitePiece
 PUBLIC OldBoardProc
 PUBLIC CheckMove
@@ -357,6 +358,18 @@ isWhitePiece PROC
 	gotPieceColor:
 	RET
 isWhitePiece ENDP
+
+; @ Desc:		Modifies BOARDSTRUCTs with provided coords and pieces from BOARDMSG
+SetMove PROC
+; @ Params:		DWORD:	eax		-	ptr to a BOARDMSG
+; @ Return:		VOID
+	LOCAL setMv:BOARDMSG, ptrSetMv:DWORD
+	copyLocal SIZEOF BOARDMSG, eax, setMv
+	MOV ptrSetMv, eax
+
+
+	RET
+SetMove ENDP
 
 ;
 SetSqrContent PROC

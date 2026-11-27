@@ -16,6 +16,7 @@ EXTERN OldBoardProc:PROTO
 EXTERN CheckMove:PROTO
 EXTERN GetSqrContent:PROTO
 EXTERN MoveAdapter:PROTO
+EXTERN SetMove:PROTO
 EXTERN WndAdapter:PROTO
 .data
 ; BOARDMSG structs
@@ -43,10 +44,14 @@ BoardProc PROC
 		CALL CheckMove
 		CMP al, FALSE				; If not move, update square
 		JZ notMove
-
+		TEST al, TRUE				; If not move, no update to board
+		JZ done
+		MOV eax, ptrBpMsg
+		CALL SetMove
 		notMove:
 			MOV bpMsg.mv, MV_ON		; Highlight square
 			JMP updateSqr
+		JMP done
 		JMP done
 
 	updateSqr:
