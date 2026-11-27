@@ -292,10 +292,6 @@ GetSqrContent PROC
 ; @ Params:		BYTE:	al			-	x coord
 ;				BYTE:	ah			-	y coord
 ; @ Return:		BYTE:	al			-	piece code or null for empty
-	TEST eax, 0FFFF0000h
-	JZ getCont
-	JMP done
-	getCont:
 	PUSHM < esi, edx, ebx, eax >
 	MOV esi, OFFSET board
 
