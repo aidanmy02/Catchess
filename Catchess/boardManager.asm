@@ -376,7 +376,27 @@ SetSqrContent PROC
 ; @ Params:		WORD:	[esp]		-	a board coord
 ;				WORD:	[esp + 2]	-	a piece code
 ; @ Return:		VOID
+	PUSH ebp
+	MOV ebp, esp
+	PUSHM < esi, edx, ebx >
 
+	MOV esi, [ebp + 8]				; BOARDSTRUCT ptr
+	MOVZX eax, BYTE PTR [ebp + 12]	; board coord
+	
+	DEC al				; Get offset of column
+	MOV bl, NUM_COLS	;
+	MUL bl				;
+	ADD esi, eax		;
+
+	MOVZX eax, BYTE PTR [ebp + 13]	; Get offset of square
+	DEC al							;
+	ADD esi, eax					;
+
+	MOV al, [ebp + 10]
+	MOV [esi], al
+
+	POPM < ebx, edx, esi >
+	POP ebp
 	RET
 SetSqrContent ENDP
 
