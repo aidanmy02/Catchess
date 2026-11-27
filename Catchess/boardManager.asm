@@ -14,7 +14,7 @@ PUBLIC GetSqrContent
 PUBLIC SetMove
 PUBLIC isWhitePiece
 PUBLIC OldBoardProc
-PUBLIC CheckMove
+PUBLIC GetMove
 
 EXTERN boardPass:BOARDMSG
 
@@ -226,7 +226,7 @@ OldBoardProc PROC
 OldBoardProc ENDP
 
 ; @ Desc:		Checks if a move is valid through MoveProc
-CheckMove PROC
+GetMove PROC
 ; @ Params:		DWORD:	eax		-	ptr to a BOARDMSG
 ; @ Return:		BYTE:	al		-	true if move is valid, else false
 	LOCAL checkMv:BOARDMSG, ptrCheckMv:DWORD
@@ -252,7 +252,7 @@ CheckMove PROC
 
 	POP esi
 	RET
-CheckMove ENDP
+GetMove ENDP
 
 ;
 isValidMove PROC

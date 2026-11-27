@@ -13,7 +13,7 @@ PUBLIC BoardProc
 PUBLIC boardPass
 
 EXTERN OldBoardProc:PROTO
-EXTERN CheckMove:PROTO
+EXTERN GetMove:PROTO
 EXTERN GetSqrContent:PROTO
 EXTERN MoveAdapter:PROTO
 EXTERN SetMove:PROTO
@@ -41,7 +41,7 @@ BoardProc PROC
 
 	checkMv:
 		MOV eax, ptrBpMsg
-		CALL CheckMove
+		CALL GetMove
 		TEST al, TRUE				; If not move, no update to board
 		JZ done
 			MOV eax, ptrBpMsg
