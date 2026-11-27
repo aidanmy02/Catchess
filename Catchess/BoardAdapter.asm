@@ -64,8 +64,15 @@ WndToBoard PROC
 	wndToBoardBc SQR_LEN, wndBuf.curPt
 	MOV boardBuf.curCoord, ax
 
-	MOV eax, wndBuf.br
-	MOV boardBuf.mv, al
+	CMP wndBuf.uMsg, BP_UPDATESQR	; Prev coord only relevant for BP_MOVE
+	JZ getBrush						; 
+		wndToBoardBc SQR_LEN, wndBuf.prevPt
+		MOV boardBuf.prevCoord, ax
+		JMP done					; MV message only relevant for BP_UPDATESQR
+	getBrush:						;
+		MOV eax, wndBuf.br			;
+		MOV boardBuf.mv, al			;
+	
 	done:
 	RET
 WndToBoard ENDP
