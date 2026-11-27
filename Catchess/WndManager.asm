@@ -209,16 +209,6 @@ LClickHandler PROC
 	CMP prevClick, eax
 	JNZ checkMove
 		TEST isPrevHL, TRUE
-		JNZ toggleHighlight
-			MOV clickMsg.br, MV_ON
-			JMP updateSqr
-		toggleHighlight:
-			MOV clickMsg.br, MV_OFF
-			JMP updateSqr
-		updateSqr:
-			XOR isPrevHL, TRUE
-			LEA eax, clickMsg
-			CALL UpdateSquare
 		JMP clickDone
 
 	checkMove:
@@ -417,6 +407,16 @@ PaintPiece PROC
 	POP ebp
 	RET 4
 PaintPiece ENDP
+
+; @ Desc:		Toggles highlight for the currect square
+ToggleHighlight PROC
+; @ Params:		DWORD:	eax		-	ptr to a MOVEMSG
+; @ Return:		VOID
+	LOCAL HLMsg:WNDMSG, ptrHLMsg:DWORD
+	copyLocal SIZEOF WNDMSG, eax, HLMsg
+	MOV ptrHLMsg, eax
+	RET
+ToggleHighlight ENDP
 
 ; @ Desc:		Updates a square with the new color/image
 UpdateSquare PROC
