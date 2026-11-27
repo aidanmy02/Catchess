@@ -14,7 +14,10 @@ PUBLIC GetSqrContent
 PUBLIC isWhitePiece
 PUBLIC OldBoardProc
 
+EXTERN boardPass:BOARDMSG
+
 EXTERN MoveProc:PROTO
+EXTERN MoveAdapter:PROTO
 
 numCols EQU 8
 numRows EQU 8
@@ -227,6 +230,20 @@ CheckMove PROC
 	LOCAL checkMv:BOARDMSG, ptrCheckMv:DWORD
 	copyLocal SIZEOF BOARDMSG, eax, checkMv
 	MOV ptrCheckMv, eax
+
+	MOV checkMv.uMsg, MP_MOVE		; Message for checking if move is valid
+	MOVZX eax, checkMv.curCoord		; Get square content
+	CALL GetSqrContent
+	MOV checkMv.curPc, al
+	MOVZX eax, checkMv.prevCoord
+	CALL GetSqrContent
+	MOV checkMv.prevPc, al
+	MOV al, isWhiteMove
+	MOV checkMv.mv, al				; Pass whether it is white move or black move
+
+	copyStruct SIZEOF BOARDMSG, ptrCheckMv, OFFSET boardPass
+	MOV al, ADAPT_BOARDMSG
+	CALL MoveAdapter			; Get move validity
 
 	RET
 CheckMove ENDP
