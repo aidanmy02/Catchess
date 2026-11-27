@@ -64,27 +64,7 @@ hCheckMateHLBr	DWORD	?
 ; Implementation of WndProc for message processing
 ; Source: https://learn.microsoft.com/en-us/windows/win32/api/winuser/nc-winuser-wndproc
 OldWndProc PROC, hWnd:DWORD, wpUMsg:DWORD, wpWParam:DWORD, wpLParam:DWORD
-		; 
-		; Get MOVESTRUCT address from wParam
-		MOV esi, wpWParam
-
-		; Get square color
-		XOR eax, eax
-		MOV al, (MOVESTRUCT PTR [esi]).sqrColor
-
-		CMP al, WHITE
-		JZ isWhiteSqr
-
-		CMP al, BLACK
-		JZ isBlackSqr
-
-		CMP al, HL
-		JZ isHLSqr
-
-		CMP al, CHECKHL
-		JZ isCheckHLSqr
-
-		CMP al, CHECKMATEHL
+		
 		JZ isCheckMateHLSqr
 
 		isWhiteSqr:
