@@ -42,16 +42,10 @@ BoardProc PROC
 	checkMv:
 		MOV eax, ptrBpMsg
 		CALL CheckMove
-		CMP al, FALSE				; If not move, update square
-		JZ notMove
 		TEST al, TRUE				; If not move, no update to board
 		JZ done
-		MOV eax, ptrBpMsg
-		CALL SetMove
-		notMove:
-			MOV bpMsg.mv, MV_ON		; Highlight square
-			JMP updateSqr
-		JMP done
+			MOV eax, ptrBpMsg
+			CALL SetMove
 		JMP done
 
 	updateSqr:

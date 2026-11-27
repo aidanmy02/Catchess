@@ -373,19 +373,7 @@ SetMove ENDP
 
 ;
 SetSqrContent PROC
-;	@ Params:	ax - x coord
-;				eax upper half - y coord
-;				stack - piece
-;
-;	@ Return:	al - piece
-	PUSH ebp
-	MOV ebp, esp
 
-	; Save registers
-	PUSH esi
-	PUSH ebx
-	PUSH ecx
-	PUSH edx
 
 	; Get coords out of eax
 	MOVZX ebx, ax
