@@ -15,6 +15,11 @@ PawnMove PROC
 	MOV ptrPawnMv, eax
 
 
+	mathAbsDiff pawnMv.curCoord.x, pawnMv.prevCoord.x
+	MOV bl, al
+	mathAbsDiff pawnMv.curCoord.y, pawnMv.prevCoord.y
+	MOV bh, al
+
 	RET
 PawnMove ENDP
 

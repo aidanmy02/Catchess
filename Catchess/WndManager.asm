@@ -271,9 +271,8 @@ SendMove PROC
 	copyLocal SIZEOF WNDMSG, eax, sendMv
 	MOV ptrSendMv, eax
 
-	MOV eax, sendMv.curPt		; Copy point to wndPass
-	MOV wndPass.curPt, eax		;
-	MOV wndPass.uMsg, BP_MOVE	; Message to check if move to pass to BoardProc
+	MOV sendMv.uMsg, BP_MOVE
+	copyStruct SIZEOF WNDMSG, ptrSendMv, OFFSET wndPass
 	PUSH OFFSET wndPass			;
 	MOV al, ADAPT_WNDMSG		;
 	CALL BoardAdapter			; If is move, sets pieces for move, else does nothing
