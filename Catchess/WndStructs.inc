@@ -19,7 +19,8 @@ POINT ENDS
 ; Mirrors MOVESTRUCT used in BoardManager with Wnd relevant data
 WNDMSG STRUCT
 	uMsg DWORD ?
-	pt POINT <>
+	curPt	POINT <>
+	prevPt	POINT <>
 	img DWORD ?
 	br DWORD ?
 WNDMSG ENDS

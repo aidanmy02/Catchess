@@ -61,8 +61,8 @@ WndToBoard PROC
 	MOV eax, wndBuf.uMsg
 	MOV boardBuf.uMsg, eax
 
-	wndToBoardBc SQR_LEN, wndBuf.pt
-	MOV boardBuf.coord, ax
+	wndToBoardBc SQR_LEN, wndBuf.curPt
+	MOV boardBuf.curCoord, ax
 
 	MOV eax, wndBuf.br
 	MOV boardBuf.mv, al

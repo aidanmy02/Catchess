@@ -19,8 +19,9 @@ BOARDCOORD ENDS
 
 ; For passing messages
 BOARDMSG STRUCT
-	uMsg DWORD ?	
-	coord BOARDCOORD <>		; coord of piece on board
+	uMsg DWORD ?
+	curCoord	BOARDCOORD <>
+	prevCoord	BOARDCOORD <>
 	pc BYTE ?				; piece
 	mv BYTE ?				; kind of move
 BOARDMSG ENDS
