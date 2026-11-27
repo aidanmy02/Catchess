@@ -113,15 +113,28 @@ mathAbsDiff MACRO val1, val2
 ; @ Comments:	params must be same size
 	PUSHM < eax, ebx >
 	IF TYPE val1 EQ TYPE DWORD
-		MOV eax, val1
-		MOV ebx, val2
+		PUSHM < val2, val1 >
+		POPM < eax, ebx >
+	ELSEIF TYPE val1 EQ TYPE WORD
+		PUSHM < val2, val1 >
+		XOR eax, eax
+		XOR ebx, ebx
+		POPM < ax, bx >
 	ELSE
-		MOVZX eax, val1
-		MOVZX ebx, val2
+		IFIDNI <val2>, <al>
+			MOV ah, val1
+			MOVZX ebx, val2
+			MOVZX eax, ah
+		ELSE
+			MOV al, val1
+			MOVZX ebx, val2
+			AND eax, 0FFh
+		ENDIF
 	ENDIF
 	
 	SUB eax, ebx
 	mathAbs eax
+	POPM < eax, ebx >
 ENDM
 
 ; @ Description: Restores all registers after a PUSHAD instruction except eax, which is kept the same
