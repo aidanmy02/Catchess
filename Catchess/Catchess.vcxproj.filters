@@ -60,6 +60,9 @@
     <MASM Include="MoveUtil.asm">
       <Filter>Source Files</Filter>
     </MASM>
+    <MASM Include="Pawn.asm">
+      <Filter>Source Files</Filter>
+    </MASM>
   </ItemGroup>
   <ItemGroup>
     <None Include="Chess.inc">

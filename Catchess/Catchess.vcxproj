@@ -160,6 +160,7 @@
     <MASM Include="MoveAdapter.asm" />
     <MASM Include="MoveProc.asm" />
     <MASM Include="MoveUtil.asm" />
+    <MASM Include="Pawn.asm" />
     <MASM Include="WndProc.asm" />
     <None Include="ChessMacros.inc">
       <FileType>Document</FileType>
