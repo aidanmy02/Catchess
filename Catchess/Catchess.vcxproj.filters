@@ -116,5 +116,8 @@
     <None Include="MoveMacros.inc">
       <Filter>Header Files</Filter>
     </None>
+    <None Include="ChessStructs.inc">
+      <Filter>Header Files</Filter>
+    </None>
   </ItemGroup>
 </Project>
