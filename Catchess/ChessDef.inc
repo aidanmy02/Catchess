@@ -1,3 +1,8 @@
+; Global Constants
+NULL EQU 0
+FALSE EQU 0
+TRUE EQU 1
+
 ; Move result types
 MV_OFF			EQU 0		; Piece moves onto square, Highlight			
 MV_ON			EQU 1		; Piece moves off square,  Unhighlight
