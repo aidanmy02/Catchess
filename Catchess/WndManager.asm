@@ -219,7 +219,6 @@ LClickHandler PROC
 			XOR isPrevHL, TRUE
 			LEA eax, clickMsg
 			CALL UpdateSquare
-			CALL BoardAdapter
 		JMP clickDone
 
 	checkMove:
