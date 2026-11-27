@@ -55,16 +55,16 @@ BoardToWnd PROC
 	MOV wndBuf.uMsg, eax
 
 	PUSH ebx
-	MOVZX eax, boardBuf.coord.x
-	MOVZX ebx, boardBuf.coord.y
+	MOVZX eax, boardBuf.curCoord.x
+	MOVZX ebx, boardBuf.curCoord.y
 	boardToWndPt SQR_LEN, eax, ebx
-	MOV wndBuf.pt, eax
+	MOV wndBuf.curPt, eax
 	POP ebx
 
 	boardToWndImg boardBuf.pc
 	MOV wndBuf.img, eax
 
-	boardToWndBr boardBuf.mv, boardBuf.coord
+	boardToWndBr boardBuf.mv, boardBuf.curCoord
 	MOV wndBuf.br, eax
 	RET
 BoardToWnd ENDP

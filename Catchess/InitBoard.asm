@@ -53,11 +53,11 @@ InitBoard PROC
 			LOOP loopRow
 			JMP endRow
 		loopRow:
-			MOV boardPass.coord.x, bl	; Set coord
-			MOV boardPass.coord.y, cl	;
+			MOV boardPass.curCoord.x, bl	; Set coord
+			MOV boardPass.curCoord.y, cl	;
 			
 			; TODO revert to ax when old coord system is gone
-			MOVZX eax, boardPass.coord	; Get piece
+			MOVZX eax, boardPass.curCoord	; Get piece
 			CALL GetSqrContent			;
 			MOV boardPass.pc, al		;
 			

@@ -39,7 +39,7 @@ BoardProc PROC
 
 	checkMove:
 		MOV bpMsg.uMsg, MP_MOVE		; Message for checking if move is valid
-		MOVZX eax, bpMsg.coord		; Get square content
+		MOVZX eax, bpMsg.curCoord		; Get square content
 		CALL GetSqrContent
 		MOV bpMsg.pc, al
 		MOV al, isWhiteMove
@@ -58,7 +58,7 @@ BoardProc PROC
 
 	updateSqr:
 		MOV bpMsg.uMsg, WM_PAINTSQR
-		MOVZX eax, bpMsg.coord
+		MOVZX eax, bpMsg.curCoord
 		CALL GetSqrContent
 		MOV bpMsg.pc, al
 		JMP sendToWndProc
