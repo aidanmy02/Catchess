@@ -66,7 +66,7 @@ LClickHandler PROC
 ; @ Params:		DWORD:	eax		-	a point
 ; @ Retunr:		VOID
 	LOCAL clickMsg:WNDMSG, curSqrTL:DWORD
-	MOV clickMsg.pt, eax
+	MOV clickMsg.curPt, eax
 	CALL GetTopLeft
 	MOV curSqrTL, eax
 	CMP prevClick, eax
@@ -203,9 +203,9 @@ PaintSquare PROC
 	MOV esi, eax
 
 	MOV eax, OFFSET updateRect
-	MOV paint.pt, eax				; Set paint.pt to the RECT to be painted
+	MOV paint.curPt, eax			; Set paint.pt to the RECT to be painted
 	PUSH eax
-	MOV eax, (WNDMSG PTR [esi]).pt
+	MOV eax, (WNDMSG PTR [esi]).curPt
 	CALL GetSquareRect				; Set updateRect to the square to be painted
 
 	MOV eax, (WNDMSG PTR [esi]).img
@@ -266,8 +266,8 @@ SendMove PROC
 	copyLocal SIZEOF WNDMSG, eax, sendMv
 	MOV ptrSendMv, eax
 
-	MOV eax, sendMv.pt			; Copy point to wndPass
-	MOV wndPass.pt, eax			;
+	MOV eax, sendMv.curPt		; Copy point to wndPass
+	MOV wndPass.curPt, eax		;
 	MOV wndPass.uMsg, BP_MOVE	; Message to check if move to pass to BoardProc
 	PUSH OFFSET wndPass			;
 	MOV al, ADAPT_WNDMSG		;
@@ -278,7 +278,7 @@ SendMove PROC
 	CALL UpdateSquare			;
 
 	MOV eax, prevClick			; Paint changes to previous clicked square
-	MOV sendMv.pt, eax			;
+	MOV sendMv.curPt, eax		;
 	MOV sendMv.br, MV_OFF		;
 	MOV eax, ptrSendMv			;
 	CALL UpdateSquare			;
