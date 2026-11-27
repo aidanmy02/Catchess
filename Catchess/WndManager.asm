@@ -76,6 +76,8 @@ LClickHandler PROC
 		JMP clickDone
 
 	checkMove:
+		LEA eax, clickMsg
+		CALL SendMove
 		MOV wndPass.uMsg, BP_MOVE
 		MOV wndPass.pt, eax
 		PUSH OFFSET wndPass
@@ -271,6 +273,19 @@ PaintPiece PROC
 	POP ebp
 	RET 4
 PaintPiece ENDP
+
+; @ Desc:		Sends info about the current click to determine if it is a move
+SendMove PROC
+; @ Params:		DWORD:	eax		-	ptr to a WNDMSG
+; @ Return:		VOID
+	LOCAL sendMv:WNDMSG, ptrSendMv:DWORD
+	copyLocal SIZEOF WNDMSG, eax, sendMv
+	MOV ptrSendMv, eax
+
+
+
+	RET
+SendMove ENDP
 
 ; @ Desc:		Toggles highlight for the currect square
 ToggleHighlight PROC
