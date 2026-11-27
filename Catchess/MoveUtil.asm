@@ -4,9 +4,14 @@ INCLUDE ChessStructs.inc
 INCLUDE ChessMacros.inc
 INCLUDE MoveStructs.inc
 
+PUBLIC GetSquareContentMv
 PUBLIC MoveCheck
 
 EXTERN PawnMove:PROTO
+
+EXTERN GetSqrContent:PROTO
+
+EXTERN moveBoard:BOARDSTRUCT
 
 .code
 
@@ -33,4 +38,13 @@ MoveCheck PROC
 	done:
 	RET
 MoveCheck ENDP
+
+; @ Desc:		Gets the content of a square specified by a board coord from moveBoard
+GetSquareContentMv PROC
+; @ Params:		WORD:	ax		-	a board coord
+; @ Return:		BYTE:	al		-	a piece code
+	PUSH OFFSET moveBoard
+	CALL GetSqrContent
+	RET
+GetSquareContentMv ENDP
 END

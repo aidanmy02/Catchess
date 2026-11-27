@@ -5,6 +5,8 @@ INCLUDE ChessStructs.inc
 INCLUDE MoveMacros.inc
 INCLUDE MoveStructs.inc
 
+EXTERN GetSquareContentMv:PROTO
+
 EXTERN moveBoard:BOARDSTRUCT
 
 PUBLIC PawnMove
@@ -45,7 +47,8 @@ PawnMove PROC
 	fwd2:
 		CMP pMvDiff.y, 2		; If not fwd2, then invalid
 		JNZ invalid				;
-		
+		MOV ax, pawnMv.prevCoord
+		CALL GetSquareContentMv
 
 
 
