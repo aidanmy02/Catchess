@@ -223,27 +223,7 @@ OldBoardProc ENDP
 
 OldInitBoard PROC
 	
-		startRow:
-		LOOP loopRow
-		JMP endRow
-		loopRow:
-			
-			PUSH esi
-
-			; Send WM_PAINT message to GetMessage
-			INVOKE SendMessageA,	hWndMain,\			; hWnd
-									WM_SQR,\			; uMsg
-									esi,\				; wParam
-									NULL				; lParam
-			
-			POP esi
-			POP ecx
-			POP ebx
-		JMP startRow
-		endRow:
-
-	endLoop:
-	RET
+		
 OldInitBoard ENDP
 
 ;
