@@ -78,6 +78,7 @@ LClickHandler PROC
 	checkMove:
 		LEA eax, clickMsg
 		CALL SendMove
+		COMMENT @
 		MOV wndPass.uMsg, BP_MOVE
 		MOV wndPass.pt, eax
 		PUSH OFFSET wndPass
@@ -93,7 +94,7 @@ LClickHandler PROC
 		CALL UpdateSquare
 		OR isPrevHL, TRUE
 		JMP clickDone
-
+		@
 	paintSqr:
 
 	clickDone:
@@ -282,7 +283,24 @@ SendMove PROC
 	copyLocal SIZEOF WNDMSG, eax, sendMv
 	MOV ptrSendMv, eax
 
+	MOV eax, sendMv.pt			; Copy point to wndPass
+	MOV wndPass.pt, eax			;
+	MOV wndPass.uMsg, BP_MOVE	; Message to check if move to pass to BoardProc
+	PUSH OFFSET wndPass			;
+	MOV al, ADAPT_WNDMSG		;
+	CALL BoardAdapter			; If is move, sets pieces for move, else does nothing
 
+	MOV sendMv.br, MV_ON		; Paint changes to current square
+	MOV eax, ptrSendMv			;
+	CALL UpdateSquare			;
+
+	MOV eax, prevClick			; Paint changes to previous clicked square
+	MOV sendMv.pt, eax			;
+	MOV sendMv.br, MV_OFF		;
+	MOV eax, ptrSendMv			;
+	CALL UpdateSquare			;
+
+	OR isPrevHL, TRUE			; Set isPrevHL to true
 
 	RET
 SendMove ENDP
