@@ -222,22 +222,7 @@ OldBoardProc PROC
 OldBoardProc ENDP
 
 OldInitBoard PROC
-	; Loop over all columns
-	MOV ecx, numCols
-	INC ecx
-	MOV esi, OFFSET move	; Use esi to keep track of the current field of each MOVESTRUCT
-
-	startCol:
-	LOOP loopCol
-	JMP endLoop
-	loopCol:
-		; Copy ecx into edx to use for move.coord.x and save before inner loop
-		MOV ebx, ecx
-
-		; Inner loop count
-		MOV ecx, numRows
-		INC ecx
-
+	
 		startRow:
 		LOOP loopRow
 		JMP endRow
@@ -276,9 +261,6 @@ OldInitBoard PROC
 			POP ebx
 		JMP startRow
 		endRow:
-		; Return outer loop counter to ecx
-		MOV ecx, ebx
-	JMP startCol
 
 	endLoop:
 	RET
