@@ -3,6 +3,20 @@ NULL EQU 0
 FALSE EQU 0
 TRUE EQU 1
 
+; Piece Codes
+WPAWN EQU 'P'
+WROOK EQU 'R'
+WKNIGHT EQU 'N'
+WBISHOP EQU 'B'
+WQUEEN EQU 'Q'
+WKING EQU 'K'
+BPAWN EQU 'p'
+BROOK EQU 'r'
+BKNIGHT EQU 'n'
+BBISHOP EQU 'b'
+BQUEEN EQU 'q'
+BKING EQU 'k'
+
 ; Move result types
 MV_OFF			EQU 0		; Piece moves onto square, Highlight			
 MV_ON			EQU 1		; Piece moves off square,  Unhighlight

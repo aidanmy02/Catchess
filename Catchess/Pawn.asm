@@ -12,6 +12,10 @@ PawnMove PROC
 	LOCAL pawnMv:MOVEMSG, ptrPawnMv:DWORD
 	copyLocal SIZEOF MOVEMSG, eax, pawnMv
 	MOV ptrPawnMv, eax
+
+
+
+	RET
 PawnMove ENDP
 
 END
