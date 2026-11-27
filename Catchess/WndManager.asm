@@ -44,8 +44,7 @@ numPieceTypes EQU 12
 paint WNDMSG <>
 
 ; POINT structs
-curClick	POINT	<>
-prevClick	POINT	<-1, -1>		; Initialize to impossible point
+click	WNDMSG	<,,<-1,-1>,,>		; Initialize prevPt to impossible point
 
 ; Booleans
 isPrevHL	BYTE	FALSE			; True if previous click is highlighted
@@ -65,24 +64,22 @@ hCheckMateHLBr	DWORD	?
 LClickHandler PROC
 ; @ Params:		DWORD:	eax		-	a point
 ; @ Retunr:		VOID
-	LOCAL clickMsg:WNDMSG, curSqrTL:DWORD
-	MOV clickMsg.curPt, eax
 	CALL GetTopLeft
-	MOV curSqrTL, eax
-	CMP prevClick, eax
+	MOV click.curPt, eax
+	CMP click.prevPt, eax
 	JNZ checkMove
-		LEA eax, clickMsg
+		LEA eax, click
 		CALL ToggleHighlight
 		JMP clickDone
 
 	checkMove:
-		LEA eax, clickMsg
+		LEA eax, click
 		CALL SendMove
 	paintSqr:
 
 	clickDone:
-	MOV eax, curSqrTL
-	MOV prevClick, eax
+	MOV eax, click.curPt
+	MOV click.prevPt, eax
 	RET
 LClickHandler ENDP
 
@@ -277,7 +274,7 @@ SendMove PROC
 	MOV eax, ptrSendMv			;
 	CALL UpdateSquare			;
 
-	MOV eax, prevClick			; Paint changes to previous clicked square
+	MOV eax, sendMv.prevPt		; Paint changes to previous clicked square
 	MOV sendMv.curPt, eax		;
 	MOV sendMv.br, MV_OFF		;
 	MOV eax, ptrSendMv			;
