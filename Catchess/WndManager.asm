@@ -64,26 +64,6 @@ hCheckMateHLBr	DWORD	?
 ; Implementation of WndProc for message processing
 ; Source: https://learn.microsoft.com/en-us/windows/win32/api/winuser/nc-winuser-wndproc
 OldWndProc PROC, hWnd:DWORD, wpUMsg:DWORD, wpWParam:DWORD, wpLParam:DWORD
-	; Get WP code
-	
-	wpPaint:
-		INVOKE BeginPaint,		hWnd,\			; hWnd
-								ADDR paintParam	; lpPaint
-		
-		; Check if BeginPaint returned hdc
-		CMP eax, NULL
-		JNZ beganPaint
-		
-		; BeginPaint failed
-		MOV eax, ERR_BEGINPAINT
-		PUSH eax
-
-		beganPaint:
-		INVOKE EndPaint,		hWnd,\				; hWnd
-								ADDR paintParam		; lpPaint
-		JMP wpDone
-
-	wpSqr:
 		; 
 		; Get MOVESTRUCT address from wParam
 		MOV esi, wpWParam
