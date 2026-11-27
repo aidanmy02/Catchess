@@ -64,27 +64,7 @@ hCheckMateHLBr	DWORD	?
 ; Implementation of WndProc for message processing
 ; Source: https://learn.microsoft.com/en-us/windows/win32/api/winuser/nc-winuser-wndproc
 OldWndProc PROC, hWnd:DWORD, wpUMsg:DWORD, wpWParam:DWORD, wpLParam:DWORD
-		
-		JZ isCheckMateHLSqr
-
-		isWhiteSqr:
-			MOV eax, hWhiteBr
-			JMP gotSqrColor
-
-		isBlackSqr:
-			MOV eax, hBlackBr
-			JMP gotSqrColor
-
-		isHLSqr:
-			MOV eax, hHLBr
-			JMP gotSqrColor
-
-		isCheckHLSqr:
-			MOV eax, hCheckHLBr
-			JMP gotSqrColor
-
-		isCheckMateHLSqr:
-			MOV eax, hCheckMateHLBr
+	
 			JMP gotSqrColor
 
 		gotSqrColor:
