@@ -294,7 +294,6 @@ GetSqrContent PROC
 ; @ Return:		BYTE:	al			-	piece code or null for empty
 	TEST eax, 0FFFF0000h
 	JZ getCont
-	CALL OldGetSqrContent
 	JMP done
 	getCont:
 	PUSHM < esi, edx, ebx, eax >
@@ -317,23 +316,6 @@ GetSqrContent PROC
 	done:
 	RET
 GetSqrContent ENDP
-
-;
-OldGetSqrContent PROC
-	; Add row offset
-	ADD eax, ecx
-	DEC eax			; 0-based index
-
-	; Get piece
-	ADD eax, OFFSET board
-	MOV al, [eax]
-
-	; Restore registers
-	POP edx
-	POP ecx
-	POP ebx
-	RET
-OldGetSqrContent ENDP
 
 ;
 isWhitePiece PROC
