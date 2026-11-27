@@ -1,6 +1,7 @@
 INCLUDE Config.inc
 INCLUDE ChessDef.inc
 INCLUDE ChessMacros.inc
+INCLUDE MoveMacros.inc
 INCLUDE MoveStructs.inc
 
 PUBLIC PawnMove
@@ -27,11 +28,11 @@ PawnMove PROC
 	JNZ fwd2					;
 	CMP pawnMv.curPc, NULL		; If dest square not empty, invalid
 	JNZ invalid					;
-	JMP direction				; Check direction is correct
+	jmpIfBlack pawnMv.prevPc, blackPawn
+
+	blackPawn:
 
 	fwd2:
-
-	direction:
 		
 	capture:
 

@@ -113,5 +113,8 @@
     <None Include="MoveStructs.inc">
       <Filter>Header Files</Filter>
     </None>
+    <None Include="MoveMacros.inc">
+      <Filter>Header Files</Filter>
+    </None>
   </ItemGroup>
 </Project>
