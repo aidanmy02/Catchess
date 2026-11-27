@@ -44,7 +44,7 @@ BoardAdapter PROC
 		JMP passBoardMsg
  
 	adaptMoveMsg:
-		copyStruct SIZEOF WNDMSG, OFFSET movePass, OFFSET moveBuf
+		copyStruct SIZEOF MOVEMSG, OFFSET movePass, OFFSET moveBuf
 		CALL MoveToBoard
 		copyStruct SIZEOF BOARDMSG, OFFSET boardBuf, OFFSET boardPass
 		JMP passBoardMsg
@@ -78,6 +78,7 @@ WndToBoard PROC
 WndToBoard ENDP
 
 MoveToBoard PROC
+	copyStruct SIZEOF MOVEMSG, OFFSET moveBuf, OFFSET boardBuf
 	RET
 MoveToBoard ENDP
 
