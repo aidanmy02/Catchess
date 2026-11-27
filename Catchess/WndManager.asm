@@ -65,27 +65,7 @@ hCheckMateHLBr	DWORD	?
 ; Source: https://learn.microsoft.com/en-us/windows/win32/api/winuser/nc-winuser-wndproc
 OldWndProc PROC, hWnd:DWORD, wpUMsg:DWORD, wpWParam:DWORD, wpLParam:DWORD
 	; Get WP code
-	MOV eax, wpUMsg
-
-	CMP eax, WM_LBUTTONDOWN
-	JZ wpClick
-
-	; Jump to code action
-	CMP eax, WM_PAINT
-	JZ wpPaint
-	CMP eax, WM_SQR
-	JZ wpSqr
-	CMP eax, WM_DESTROY
-	JZ wpDestroy
-	JMP wpSys
-
-	wpClick:
-		MOV eax, wpLParam
-		CALL transCoordsToBoard
- 		MOV curHL.coord, eax
-		CALL LclickHandler
-		JMP wpDone
-
+	
 	wpPaint:
 		INVOKE BeginPaint,		hWnd,\			; hWnd
 								ADDR paintParam	; lpPaint
