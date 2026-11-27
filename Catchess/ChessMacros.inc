@@ -105,6 +105,25 @@ mathAbs MACRO val
 done:
 ENDM
 
+; @ Desc:		gives absolute value of the difference between two values
+mathAbsDiff MACRO val1, val2
+; @ Params:		BYTE | WORD | DWORD		val1	-	a register or memory location
+;				BYTE | WORD | DWORD		val2	-	a register or memory location
+; @ Result:		eax contains abs diff
+; @ Comments:	params must be same size
+	PUSHM < eax, ebx >
+	IF TYPE val1 EQ TYPE DWORD
+		MOV eax, val1
+		MOV ebx, val2
+	ELSE
+		MOVZX eax, val1
+		MOVZX ebx, val2
+	ENDIF
+	
+	SUB eax, ebx
+	mathAbs eax
+ENDM
+
 ; @ Description: Restores all registers after a PUSHAD instruction except eax, which is kept the same
 POPADRET MACRO
 ; @ Params:		DWORD:	eax		-	Value to be saved
