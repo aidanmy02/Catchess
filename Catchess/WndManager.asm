@@ -67,12 +67,20 @@ LClickHandler PROC
 	CALL GetTopLeft
 	MOV click.curPt, eax
 	CMP click.prevPt, eax
+	JZ toggle
+	CMP click.prevPt.x, -1
 	JNZ checkMove
+
+	toggle:
 		LEA eax, click
 		CALL ToggleHighlight
-		JMP clickDone
+		XOR isPrevHL, TRUE
+		TEST isPrevHL, TRUE			; If not highlighted after toggle, set prevPt.x to -1
+		JNZ clickDone				;
+			MOV click.curPt.x, -1	;
+			JMP clickDone			;
 
-	checkMove:
+	checkMove: 
 		LEA eax, click
 		CALL SendMove
 	paintSqr:
@@ -301,10 +309,10 @@ ToggleHighlight PROC
 		MOV HLMsg.br, MV_OFF
 		JMP updateSqr
 	updateSqr:
-		XOR isPrevHL, TRUE
 		MOV eax, ptrHLMsg
 		CALL UpdateSquare
 
+	done:
 	RET
 ToggleHighlight ENDP
 

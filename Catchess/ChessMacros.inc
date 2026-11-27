@@ -96,10 +96,10 @@ ENDM
 
 ; @ Desc:		produces absolute value of a value
 mathAbs MACRO val
-; @ Params:		BYTE | WORD | DWORD		val		-	a value
+; @ Params:		BYTE | WORD | DWORD		val		-	a register or memory location
 ; @ Result:		val contains absolute value
 	LOCAL done
-	CMP val, NULL
+	CMP val, 0
 	JG done
 	NEG val
 done:
