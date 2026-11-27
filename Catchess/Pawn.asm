@@ -15,7 +15,6 @@ PawnMove PROC
 	MOV ptrPawnMv, eax
 
 
-	exchange pawnMv.prevCoord, pawnMv.curCoord
 	RET
 PawnMove ENDP
 

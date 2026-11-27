@@ -94,6 +94,17 @@ byteExchange MACRO val1:REQ, val2:REQ
 	POP edx
 ENDM
 
+; @ Desc:		produces absolute value of a value
+mathAbs MACRO val
+; @ Params:		BYTE | WORD | DWORD		val		-	a value
+; @ Result:		val contains absolute value
+	LOCAL done
+	CMP val, NULL
+	JG done
+	NEG val
+done:
+ENDM
+
 ; @ Description: Restores all registers after a PUSHAD instruction except eax, which is kept the same
 POPADRET MACRO
 ; @ Params:		DWORD:	eax		-	Value to be saved

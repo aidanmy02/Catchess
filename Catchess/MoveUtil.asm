@@ -23,6 +23,7 @@ MoveCheck PROC
 	JZ pawnMv
 
 	pawnMv:
+		MOV eax, ptrMvCheck
 		CALL PawnMove
 		JMP done
 
