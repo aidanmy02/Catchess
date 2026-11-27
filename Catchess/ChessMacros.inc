@@ -83,11 +83,18 @@ done:
 	POP edx
 ENDM
 
+; @ Desc:		helper macro for exchange macro
 byteExchange MACRO val1:REQ, val2:REQ
+; @ Params:		BYTE:	val1	-	a register or memory location
+;				BYTE:	val2	-	a register or memory location
+; @ Result:		val1, val2 exchanged values
+; @ Comments:	edx byte registers cannot be parameters
+	PUSH edx
 	MOV dl, val1
 	MOV dh, val2
 	MOV val1, dh
 	MOV val2, dl
+	POP edx
 ENDM
 
 ; @ Description: Restores all registers after a PUSHAD instruction except eax, which is kept the same
