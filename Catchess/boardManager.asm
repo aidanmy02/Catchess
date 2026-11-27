@@ -374,27 +374,7 @@ SetMove ENDP
 ;
 SetSqrContent PROC
 
-
-	; Get coords out of eax
-	MOVZX ebx, ax
-	SHR eax, 16
-	MOV ecx, eax
-
-	; Get column offset
-	MOV eax, numCols
-	DEC ebx			; 0-based index
-	XOR edx, edx
-	MUL ebx
-	INC ebx			; restore ebx to 1-based index
-	; Add row offset
-	ADD eax, ecx
-	DEC eax			; 0-based index
-
 	; Set piece
-	ADD eax, OFFSET board
-	MOV esi, eax
-	MOV al, [ebp + 8]
-	MOV [esi], al
 
 	; Restore registers
 	POP edx
