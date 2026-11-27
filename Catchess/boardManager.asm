@@ -220,12 +220,6 @@ OldBoardProc PROC
 	POP ebp
 	RET 4
 OldBoardProc ENDP
-
-OldInitBoard PROC
-	
-		
-OldInitBoard ENDP
-
 ;
 isValidMove PROC
 ;	@ Return:	al - True if valid, else false
