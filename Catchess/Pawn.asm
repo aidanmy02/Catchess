@@ -8,6 +8,7 @@ INCLUDE MoveStructs.inc
 EXTERN moveBoard:BOARDSTRUCT
 
 PUBLIC PawnMove
+
 .code
 ; @ Desc:		Determines if a pawn move is valid
 PawnMove PROC

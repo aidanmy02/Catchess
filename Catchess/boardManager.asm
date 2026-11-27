@@ -21,6 +21,8 @@ EXTERN boardPass:BOARDMSG
 EXTERN MoveProc:PROTO
 EXTERN MoveAdapter:PROTO
 
+EXTERN moveBoard:BOARDSTRUCT
+
 numCols EQU 8
 numRows EQU 8
 
@@ -378,6 +380,18 @@ SetMove PROC
 	PUSH ax
 	PUSH setMv.prevCoord
 	PUSH OFFSET board
+	CALL SetSqrContent
+
+	MOVZX ax, setMv.prevPc
+	PUSH ax
+	PUSH setMv.curCoord
+	PUSH OFFSET moveBoard
+	CALL SetSqrContent
+
+	MOV ax, NULL
+	PUSH ax
+	PUSH setMv.prevCoord
+	PUSH OFFSET moveBoard
 	CALL SetSqrContent
 
 	RET
