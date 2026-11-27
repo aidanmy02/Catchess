@@ -368,14 +368,26 @@ SetMove PROC
 	copyLocal SIZEOF BOARDMSG, eax, setMv
 	MOV ptrSetMv, eax
 
+	MOVZX ax, setMv.prevPc
+	PUSH ax
+	PUSH setMv.curCoord
+	PUSH OFFSET board
+	CALL SetSqrContent
+
+	MOV ax, NULL
+	PUSH ax
+	PUSH setMv.prevCoord
+	PUSH OFFSET board
+	CALL SetSqrContent
 
 	RET
 SetMove ENDP
 
 ; @ Desc:		Sets the value at the specified board coordinate to the provided piece code
 SetSqrContent PROC
-; @ Params:		WORD:	[esp]		-	a board coord
-;				WORD:	[esp + 2]	-	a piece code
+; @ Params:		DWORD:	[ebp + 8]	-	ptr to a BOARDSTRUCT
+;				WORD:	[ebp + 12]	-	a board coord
+;				WORD:	[ebp + 14]	-	a piece code
 ; @ Return:		VOID
 	PUSH ebp
 	MOV ebp, esp
@@ -393,7 +405,7 @@ SetSqrContent PROC
 	DEC al							;
 	ADD esi, eax					;
 
-	MOV al, [ebp + 10]
+	MOV al, [ebp + 14]
 	MOV [esi], al
 
 	POPM < ebx, edx, esi >
