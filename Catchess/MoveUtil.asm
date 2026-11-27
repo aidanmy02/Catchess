@@ -11,11 +11,10 @@ PUBLIC MoveCheck
 MoveCheck PROC
 ; @ Params:		DWORD:	eax		-	ptr to a MOVEMSG struct
 ; @ Return:		BYTE:	al		-	TRUE if move is valid, else FALSE
-	LOCAL mvCheck:MOVEMSG
+	LOCAL mvCheck:MOVEMSG, ptrMvCheck:DWORD
 	copyLocal SIZEOF MOVEMSG, eax, mvCheck
+	MOV ptrMvCheck, eax
 
-	POP esi
-	POP edi
 	RET
 MoveCheck ENDP
 END

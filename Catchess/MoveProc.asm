@@ -16,13 +16,9 @@ EXTERN MoveCheck:PROTO
 MoveProc PROC
 ; @ Params:		DWORD:	eax		-	ptr to a MOVEMSG struct
 ; @ Return:		BYTE:	al		-	TRUE if move is valid, else FALSE
-	LOCAL mvMsg:MOVESTRUCT, ptrMvMsg:DWORD
-	PUSH edi
-	PUSH esi
-	MOV esi, eax
-	LEA edi, mvMsg
-	copyStruct SIZEOF MOVEMSG, esi, edi
-	MOV ptrMvMsg, edi
+	LOCAL mvMsg:MOVEMSG, ptrMvMsg:DWORD
+	copyLocal SIZEOF MOVEMSG, eax, mvMsg
+	MOV ptrMvMsg, eax
 	CMP mvMsg.uMsg, MP_MOVE
 	JZ mv
 
@@ -33,8 +29,6 @@ MoveProc PROC
 		JMP done
 
 	done:
-	POP esi
-	POP edi
 	RET
 MoveProc ENDP
 
