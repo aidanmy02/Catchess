@@ -1,5 +1,5 @@
 INCLUDE Chess.inc
-
+INCLUDE ChessStructs.inc
 GetSqrContent PROTO
 
 PUBLIC OldMoveProc

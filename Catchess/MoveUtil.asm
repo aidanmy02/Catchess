@@ -1,5 +1,6 @@
 INCLUDE Config.inc
 INCLUDE ChessDef.inc
+INCLUDE ChessStructs.inc
 INCLUDE ChessMacros.inc
 INCLUDE MoveStructs.inc
 

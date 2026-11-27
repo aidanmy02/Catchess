@@ -2,6 +2,7 @@ INCLUDE Config.inc
 INCLUDE AdapterDef.inc
 INCLUDE Chess.inc
 INCLUDE ChessDef.inc
+INCLUDE ChessStructs.inc
 INCLUDE ChessMacros.inc
 INCLUDE Board.inc
 INCLUDE BoardDef.inc

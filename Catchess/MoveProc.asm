@@ -3,6 +3,7 @@ INCLUDE AdapterDef.inc
 INCLUDE Chess.inc
 INCLUDE ChessDef.inc
 INCLUDE ChessMacros.inc
+INCLUDE ChessStructs.inc
 INCLUDE MoveStructs.inc
 EXTERN OldMoveProc:PROTO
 
