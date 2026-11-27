@@ -5,9 +5,10 @@ INCLUDE BoardDef.inc
 INCLUDE BoardStructs.inc
 INCLUDE Chess.inc
 INCLUDE ChessDef.inc
+INCLUDE ChessStructs.inc
 PUBLIC InitBoard
 INFINITE EQU 0FFFFFFFFh
-
+EXTERN board:BOARDSTRUCT
 ; Procedures
 EXTERN BoardAdapter:PROTO
 EXTERN GetSqrContent:PROTO
@@ -58,6 +59,7 @@ InitBoard PROC
 			
 			; TODO revert to ax when old coord system is gone
 			MOVZX eax, boardPass.curCoord	; Get piece
+			PUSH OFFSET board				;
 			CALL GetSqrContent			;
 			MOV boardPass.curPc, al		;
 			

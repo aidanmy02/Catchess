@@ -237,9 +237,11 @@ GetMove PROC
 
 	MOV getMv.uMsg, MP_MOVE		; Message for checking if move is valid
 	MOVZX eax, getMv.curCoord	; Get square content
+	PUSH OFFSET board
 	CALL GetSqrContent
 	MOV getMv.curPc, al
 	MOVZX eax, getMv.prevCoord
+	PUSH OFFSET board
 	CALL GetSqrContent
 	MOV getMv.prevPc, al
 	MOV al, isWhiteMove
@@ -324,9 +326,12 @@ GetSqrColor ENDP
 GetSqrContent PROC
 ; @ Params:		BYTE:	al			-	x coord
 ;				BYTE:	ah			-	y coord
+;				DWORD:	[ebp + 8]	-	ptr to BOARDSTRUCT
 ; @ Return:		BYTE:	al			-	piece code or null for empty
+	PUSH ebp
+	MOV ebp, esp
 	PUSHM < esi, edx, ebx, eax >
-	MOV esi, OFFSET board
+	MOV esi, [ebp + 8]
 
 	MOV bl, NUM_COLS		; Get offset of column of coord
 	DEC al					;
@@ -341,9 +346,9 @@ GetSqrContent PROC
 
 	MOV al, BYTE PTR [esi]
 
-	POPM < ebx, edx, esi >
+	POPM < ebx, edx, esi, ebp >
 	done:
-	RET
+	RET 4
 GetSqrContent ENDP
 
 ;

@@ -19,6 +19,7 @@ EXTERN GetSqrContent:PROTO
 EXTERN MoveAdapter:PROTO
 EXTERN SetMove:PROTO
 EXTERN WndAdapter:PROTO
+EXTERN board:BOARDSTRUCT
 .data
 ; BOARDMSG structs
 boardPass BOARDMSG <>
@@ -52,6 +53,7 @@ BoardProc PROC
 	updateSqr:
 		MOV bpMsg.uMsg, WM_PAINTSQR
 		MOVZX eax, bpMsg.curCoord
+		PUSH OFFSET board
 		CALL GetSqrContent
 		MOV bpMsg.curPc, al
 		JMP sendToWndProc
