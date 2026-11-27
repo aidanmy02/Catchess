@@ -25,7 +25,6 @@ MoveProc PROC
 	mv:
 		MOV eax, ptrMvMsg
 		CALL MoveCheck
-		MOV al, FALSE
 		JMP done
 
 	done:

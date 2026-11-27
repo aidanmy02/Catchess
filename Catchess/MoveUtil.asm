@@ -21,6 +21,8 @@ MoveCheck PROC
 	charToLower al
 	CMP al, 'p'
 	JZ pawnMv
+	MOV al, FALSE
+	JMP done
 
 	pawnMv:
 		MOV eax, ptrMvCheck

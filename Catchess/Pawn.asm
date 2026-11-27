@@ -28,9 +28,15 @@ PawnMove PROC
 	JNZ fwd2					;
 	CMP pawnMv.curPc, NULL		; If dest square not empty, invalid
 	JNZ invalid					;
+	MOV al, pawnMv.prevCoord.y
 	jmpIfBlack pawnMv.prevPc, blackPawn
-
-	blackPawn:
+		CMP al, pawnMv.curCoord.y	; If moving in negative y direction (backwards), invalid
+		JNB invalid					;
+		JMP valid					; valid fwd1 move
+	blackPawn:						
+		CMP al, pawnMv.curCoord.y	; If moving in positive y direction (backwards), invalid
+		JNA invalid					;
+		JMP valid					; valid fwd1 move
 
 	fwd2:
 		
