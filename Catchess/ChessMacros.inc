@@ -67,19 +67,27 @@ exchange MACRO val1:REQ, val2:REQ
 ; @ Params:		BYTE | WORD | DWORD:	val1	-	a register or memory location
 ;				BYTE | WORD | DWORD:	val2	-	a register or memory location
 ; @ Result:		val1, val2 exchanged values
-; @ Comments:	ebp cannot be an parameter
-	PUSH eax
-	MOV al, TYPE val1
-	CMP al, TYPE BYTE
+; @ Comments:	For byte parameters, edx byte registers cannot be parameters
+	LOCAL done, xchgVals
+	PUSH edx
+	MOV dl, TYPE val1
+	CMP dl, TYPE BYTE
 	JNZ xchgVals
-
+		byteExchange val1, val2
 	xchgVals:
-
 		PUSH val1
 		PUSH val2
 		POP val1
 		POP val2
 done:
+	POP edx
+ENDM
+
+byteExchange MACRO val1:REQ, val2:REQ
+	MOV dl, val1
+	MOV dh, val2
+	MOV val1, dh
+	MOV val2, dl
 ENDM
 
 ; @ Description: Restores all registers after a PUSHAD instruction except eax, which is kept the same
