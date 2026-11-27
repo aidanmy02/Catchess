@@ -22,7 +22,12 @@ WaitForSingleObject PROTO,	hHandle:DWORD,
 							dwMilliseconds:DWORD
 
 .code
+; @ Desc:		Initilizes the board in the window by sending the inital configuration of the board
+;					to WndProc
 InitBoard PROC
+; @ Params:		DWORD:	[esp + 8]	-	handle to a semaphore
+; @ Return:		VOID
+; @ Comments:	Accessed through a thread, exits thread at end of initialization loop
 	PUSH ebp
 	MOV ebp, esp
 	PUSHAD
@@ -64,6 +69,9 @@ InitBoard PROC
 		MOV cl, bl				; Restore outer loop counter
 	JMP startCol
 	endCol:
+
+	INVOKE ExitThread,		NULL
+
 	POPAD
 	POP ebp
 	RET 4
