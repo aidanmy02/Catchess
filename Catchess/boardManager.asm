@@ -15,7 +15,6 @@ PUBLIC isWhitePiece
 PUBLIC OldBoardProc
 
 EXTERN MoveProc:PROTO
-EXTERN checkMove:MOVESTRUCT
 
 numCols EQU 8
 numRows EQU 8
@@ -220,6 +219,18 @@ OldBoardProc PROC
 	POP ebp
 	RET 4
 OldBoardProc ENDP
+
+; @ Desc:		Checks if a move is valid through MoveProc
+CheckMove PROC
+; @ Params:		DWORD:	eax		-	ptr to a BOARDMSG
+; @ Return:		BYTE:	al		-	true if move is valid, else false
+	LOCAL checkMv:BOARDMSG, ptrCheckMv:DWORD
+	copyLocal SIZEOF BOARDMSG, eax, checkMv
+	MOV ptrCheckMv, eax
+
+	RET
+CheckMove ENDP
+
 ;
 isValidMove PROC
 ;	@ Return:	al - True if valid, else false
