@@ -5,6 +5,8 @@ INCLUDE MoveStructs.inc
 
 PUBLIC MoveCheck
 
+EXTERN PawnMove:PROTO
+
 .code
 
 ; @ Desc:		Calls the move checking procedure for a piece
@@ -18,9 +20,10 @@ MoveCheck PROC
 	MOV al, mvCheck.prevPc
 	charToLower al
 	CMP al, 'p'
-	JZ pawnMove
+	JZ pawnMv
 
-	pawnMove:
+	pawnMv:
+		CALL PawnMove
 		JMP done
 
 	done:

@@ -3,6 +3,7 @@ INCLUDE ChessDef.inc
 INCLUDE ChessMacros.inc
 INCLUDE MoveStructs.inc
 
+PUBLIC PawnMove
 .code
 ; @ Desc:		Determines if a pawn move is valid
 PawnMove PROC
@@ -14,7 +15,7 @@ PawnMove PROC
 	MOV ptrPawnMv, eax
 
 
-
+	exchange pawnMv.prevCoord, pawnMv.curCoord
 	RET
 PawnMove ENDP
 

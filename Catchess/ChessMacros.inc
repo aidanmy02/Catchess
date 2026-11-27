@@ -68,18 +68,15 @@ exchange MACRO val1:REQ, val2:REQ
 ;				BYTE | WORD | DWORD:	val2	-	a register or memory location
 ; @ Result:		val1, val2 exchanged values
 ; @ Comments:	For byte parameters, edx byte registers cannot be parameters
-	LOCAL done, xchgVals
 	PUSH edx
-	MOV dl, TYPE val1
-	CMP dl, TYPE BYTE
-	JNZ xchgVals
+	IF TYPE val1 EQ TYPE BYTE
 		byteExchange val1, val2
-	xchgVals:
+	ELSE
 		PUSH val1
 		PUSH val2
 		POP val1
 		POP val2
-done:
+	ENDIF
 	POP edx
 ENDM
 
