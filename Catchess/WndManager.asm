@@ -61,26 +61,6 @@ hCheckHLBr		DWORD	?
 hCheckMateHLBr	DWORD	?
 
 .code
-; Implementation of WndProc for message processing
-; Source: https://learn.microsoft.com/en-us/windows/win32/api/winuser/nc-winuser-wndproc
-OldWndProc PROC, hWnd:DWORD, wpUMsg:DWORD, wpWParam:DWORD, wpLParam:DWORD
-		INVOKE TransparentBlt,	hdc,\							; hdcDest
-								updateRect.left,\				; xoriginDest
-								updateRect.top,\	 			; yoriginDest
-								sqrLen,\						; wDest
-								sqrLen,\						; hDest
-								hPieceDC[esi * TYPE DWORD],\	; hdcSrc
-								0,\								; xoriginSrc
-								0,\								; yoriginSrc
-								sqrLen,\						; wSrc
-								sqrLen,\						; hSrc
-								COLOR_TRANS						; crTransparent
-
-
-	wpDone:
-	RET
-OldWndProc ENDP
-
 ; @ Desc:		Handles left click event
 LClickHandler PROC
 ; @ Params:		DWORD:	eax		-	a point
