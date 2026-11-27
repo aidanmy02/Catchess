@@ -78,23 +78,6 @@ LClickHandler PROC
 	checkMove:
 		LEA eax, clickMsg
 		CALL SendMove
-		COMMENT @
-		MOV wndPass.uMsg, BP_MOVE
-		MOV wndPass.pt, eax
-		PUSH OFFSET wndPass
-		CALL BoardAdapter		; Gets piece for move
-		LEA eax, clickMsg
-		PUSH eax
-		MOV clickMsg.br, MV_ON
-		CALL UpdateSquare
-		MOV eax, prevClick
-		MOV clickMsg.pt, eax
-		MOV clickMsg.br, MV_OFF
-		POP eax
-		CALL UpdateSquare
-		OR isPrevHL, TRUE
-		JMP clickDone
-		@
 	paintSqr:
 
 	clickDone:
