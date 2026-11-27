@@ -20,6 +20,8 @@ EXTERN WndAdapter:PROTO
 ; BOARDMSG structs
 boardPass BOARDMSG <>
 
+isWhiteMove		BYTE	TRUE	; Game starts on white move
+
 .code
 ; @ Desc:		Entry point for board related operations and calls
 BoardProc PROC
@@ -36,15 +38,19 @@ BoardProc PROC
 	JMP done
 
 	checkMove:
-		MOV bpMsg.uMsg, MP_MOVE
-		MOVZX eax, bpMsg.coord
+		MOV bpMsg.uMsg, MP_MOVE		; Message for checking if move is valid
+		MOVZX eax, bpMsg.coord		; Get square content
 		CALL GetSqrContent
 		MOV bpMsg.pc, al
+		MOV al, isWhiteMove
+		MOV bpMsg.mv, al			; Pass whether it is white move or black move
+
 		copyStruct SIZEOF BOARDMSG, ptrBpMsg, OFFSET boardPass
 		MOV al, ADAPT_BOARDMSG
-		CALL MoveAdapter
-		CMP al, FALSE
+		CALL MoveAdapter			; Send move message to MoveProc
+		CMP al, FALSE				; If not move, update square
 		JZ notMove
+
 		notMove:
 			MOV bpMsg.mv, MV_ON		; Highlight square
 			JMP updateSqr

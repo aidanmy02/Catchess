@@ -41,7 +41,12 @@ MoveAdapter PROC
 	RET
 MoveAdapter ENDP
 
+; @ Desc:		Converts board compatible data to move compatible data
 BoardToMove PROC
+; @ Params:		NONE
+; @ Return:		VOID
+	copyStruct SIZEOF MOVEMSG, OFFSET boardBuf, OFFSET moveBuf
 	RET
 BoardToMove ENDP
+
 END
