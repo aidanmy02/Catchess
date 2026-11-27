@@ -227,27 +227,7 @@ OldInitBoard PROC
 		LOOP loopRow
 		JMP endRow
 		loopRow:
-			; Set uMsg
-			MOV move.uMsg, WM_SQR
-			; Set x coordinate of board
-			MOV move.coord.x, bx		; ebx contains col
-			; Set y coordinate of board
-			MOV move.coord.y, cx		; ecx contains row
-
-			; Set piece
-			MOV eax, move.coord
-			CALL GetSqrContent
-			MOV move.piece, al
-
-			; Get square Color
-			MOV eax, move.coord
-			CALL GetSqrColor
-			MOV move.sqrColor, al
 			
-			; Save counters
-			PUSH ebx
-			PUSH ecx
-			; Save current address
 			PUSH esi
 
 			; Send WM_PAINT message to GetMessage
