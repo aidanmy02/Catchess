@@ -65,23 +65,6 @@ hCheckMateHLBr	DWORD	?
 ; Source: https://learn.microsoft.com/en-us/windows/win32/api/winuser/nc-winuser-wndproc
 OldWndProc PROC, hWnd:DWORD, wpUMsg:DWORD, wpWParam:DWORD, wpLParam:DWORD
 	
-			JMP gotSqrColor
-
-		gotSqrColor:
-		; Save brush handle
-		PUSH eax
-
-		; Get RECT of square
-		MOV eax, (MOVESTRUCT PTR [esi]).coord
-		CALL transCoordsToWnd
-		MOV edi, eax
-
-		; Get handle to DC
-		INVOKE GetDC,			hWndMain			; hWnd
-		MOV hdc, eax
-
-		; Return brush handle to eax
-		POP eax
 		INVOKE FillRect,		hdc,\				; hDC
 								ADDR updateRect,\				; lprc
 								eax					; hbr
