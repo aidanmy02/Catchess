@@ -1,8 +1,11 @@
 INCLUDE Config.inc
 INCLUDE ChessDef.inc
 INCLUDE ChessMacros.inc
+INCLUDE ChessStructs.inc
 INCLUDE MoveMacros.inc
 INCLUDE MoveStructs.inc
+
+EXTERN moveBoard:BOARDSTRUCT
 
 PUBLIC PawnMove
 .code

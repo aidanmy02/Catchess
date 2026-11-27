@@ -9,8 +9,12 @@ EXTERN OldMoveProc:PROTO
 
 PUBLIC MoveProc
 
+PUBLIC moveBoard
+
 EXTERN MoveCheck:PROTO
+
 .data
+moveBoard	BOARDSTRUCT		<>		; Mirrors the board in BoardPrco
 
 .code
 ; @ Desc:		Entry point for all move related operations and calls

@@ -19,6 +19,8 @@ EXTERN wndPass:WNDMSG
 EXTERN boardPass:BOARDMSG
 EXTERN movePass:MOVEMSG
 
+EXTERN moveBoard:BOARDSTRUCT
+
 .data
 boardBuf BOARDMSG <>		; Buffers for info that needs to be transfered. All mutations happen to these.
 wndBuf WNDMSG <>			;	Copying to external adapt structs don at the end
