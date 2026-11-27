@@ -13,6 +13,7 @@ PUBLIC isWhiteMove
 PUBLIC GetSqrContent
 PUBLIC isWhitePiece
 PUBLIC OldBoardProc
+PUBLIC CheckMove
 
 EXTERN boardPass:BOARDMSG
 

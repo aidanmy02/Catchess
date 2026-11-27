@@ -13,6 +13,7 @@ PUBLIC BoardProc
 PUBLIC boardPass
 
 EXTERN OldBoardProc:PROTO
+EXTERN CheckMove:PROTO
 EXTERN GetSqrContent:PROTO
 EXTERN MoveAdapter:PROTO
 EXTERN WndAdapter:PROTO
@@ -32,22 +33,14 @@ BoardProc PROC
 	MOV ptrBpMsg, eax
 
 	CMP bpMsg.uMsg, BP_MOVE
-	JZ checkMove
+	JZ checkMv
 	CMP bpMsg.uMsg, BP_UPDATESQR
 	JZ updateSqr
 	JMP done
 
-	checkMove:
-		MOV bpMsg.uMsg, MP_MOVE		; Message for checking if move is valid
-		MOVZX eax, bpMsg.curCoord		; Get square content
-		CALL GetSqrContent
-		MOV bpMsg.curPc, al
-		MOV al, isWhiteMove
-		MOV bpMsg.mv, al			; Pass whether it is white move or black move
-
-		copyStruct SIZEOF BOARDMSG, ptrBpMsg, OFFSET boardPass
-		MOV al, ADAPT_BOARDMSG
-		CALL MoveAdapter			; Send move message to MoveProc
+	checkMv:
+		MOV eax, ptrBpMsg
+		CALL CheckMove
 		CMP al, FALSE				; If not move, update square
 		JZ notMove
 
