@@ -438,15 +438,6 @@ UpdateSquare PROC
 	POP edi
 	RET
 UpdateSquare ENDP
-;
-toggleHL PROC
-;	@ Params:	eax - offset to MOVESTRUCT with coords to be highlighted
-		INVOKE SendMessageA,	hWndMain,\				; hWnd
-								WM_SQR,\				; uMsg
-								eax,\					; wParam
-								NULL					; lParam
-		RET
-toggleHL ENDP
 
 ;
 transCoordsToWnd PROC
