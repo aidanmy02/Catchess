@@ -36,7 +36,9 @@ IMG_BQ EQU 11
 IMG_BK EQU 12
 
 ; WNDCLASSEXA Codes
-COLOR_WINDOW EQU 5		; hbrBackground		; Source: https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getsyscolor
+; Source: https://learn.microsoft.com/en-us/windows/win32/winmsg/window-class-styles
+CS_HREDRAW		EQU		2	; style
+CS_VREDRAW		EQU		1	;
 
 ; LoadCursorA Codes
 IDC_ARROW EQU 32512		; lpCursorName		; Source: https://learn.microsoft.com/en-us/windows/win32/menurc/about-cursors

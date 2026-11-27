@@ -85,9 +85,11 @@ InitWnd PROC
 	PUSH ebp
 	MOV ebp, esp
 	MOV wc.lpfnWndProc, eax		; Set pointer to WndProc
-	CALL CreateWnd
 	CALL InitBMPs
 	CALL InitBrushes
+
+	MOV wc.style, CS_HREDRAW OR CS_VREDRAW	; Make window resizable
+	CALL CreateWnd
 	MOV eax, [ebp + 8]
 	INVOKE ReleaseSemaphore,	eax,		; hSemaphore
 								1,			; lReleaseCount
