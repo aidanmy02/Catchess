@@ -61,7 +61,7 @@ BoardToWnd PROC
 	MOV wndBuf.curPt, eax
 	POP ebx
 
-	boardToWndImg boardBuf.pc
+	boardToWndImg boardBuf.curPc
 	MOV wndBuf.img, eax
 
 	boardToWndBr boardBuf.mv, boardBuf.curCoord

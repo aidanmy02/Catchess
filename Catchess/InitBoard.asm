@@ -59,7 +59,7 @@ InitBoard PROC
 			; TODO revert to ax when old coord system is gone
 			MOVZX eax, boardPass.curCoord	; Get piece
 			CALL GetSqrContent			;
-			MOV boardPass.pc, al		;
+			MOV boardPass.curPc, al		;
 			
 			MOV al, ADAPT_BOARDMSG
 			CALL WndAdapter

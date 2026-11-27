@@ -22,7 +22,8 @@ BOARDMSG STRUCT
 	uMsg DWORD ?
 	curCoord	BOARDCOORD <>
 	prevCoord	BOARDCOORD <>
-	pc BYTE ?				; piece
+	curPc		BYTE		?	; pieces
+	prevPc		BYTE		?	;
 	mv BYTE ?				; kind of move
 BOARDMSG ENDS
 

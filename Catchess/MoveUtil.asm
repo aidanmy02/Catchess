@@ -15,7 +15,7 @@ MoveCheck PROC
 	copyLocal SIZEOF MOVEMSG, eax, mvCheck
 	MOV ptrMvCheck, eax
 	
-	MOV al, mvCheck.pc
+	MOV al, mvCheck.prevPc
 	charToLower al
 	CMP al, 'p'
 	JZ pawnMove
