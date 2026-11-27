@@ -9,7 +9,7 @@ copyLocal MACRO size:REQ, hSrc:REQ, localDest:REQ
 
 	POPM < esi, ecx >					; Move params into registers
 	LEA edi, localDest
-	copyStruct SIZEOF MOVEMSG, esi, edi
+	copyStruct size, esi, edi
 	MOV eax, edi
 
 	POPM < ecx, esi, edi >

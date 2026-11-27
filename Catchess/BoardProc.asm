@@ -25,12 +25,9 @@ boardPass BOARDMSG <>
 BoardProc PROC
 ; @ Params:		DWORD:	eax		-	ptr to a BOARDMSG struct
 ; @ Return:		VOID
-	LOCAL bpMsg:BOARDMSG
-	PUSH edi
-	PUSH esi
-	MOV esi, eax
-	LEA edi, bpMsg
-	copyStruct SIZEOF BOARDMSG, esi, edi
+	LOCAL bpMsg:BOARDMSG, ptrBpMsg:DWORD
+	copyLocal SIZEOF BOARDMSG, eax, bpMsg
+	MOV ptrBpMsg, eax
 
 	CMP bpMsg.uMsg, BP_MOVE
 	JZ checkMove
@@ -43,7 +40,7 @@ BoardProc PROC
 		MOVZX eax, bpMsg.coord
 		CALL GetSqrContent
 		MOV bpMsg.pc, al
-		copyStruct SIZEOF BOARDMSG, edi, OFFSET boardPass
+		copyStruct SIZEOF BOARDMSG, ptrBpMsg, OFFSET boardPass
 		MOV al, ADAPT_BOARDMSG
 		CALL MoveAdapter
 		CMP al, FALSE
@@ -61,13 +58,11 @@ BoardProc PROC
 		JMP sendToWndProc
 
 	sendToWndProc:
-		copyStruct SIZEOF BOARDMSG, edi, OFFSET boardPass
+		copyStruct SIZEOF BOARDMSG, ptrBpMsg, OFFSET boardPass
 		MOV al, ADAPT_BOARDMSG
 		CALL WndAdapter
 
 	done:
-	POP esi
-	POP edi
 	RET
 BoardProc ENDP
 
