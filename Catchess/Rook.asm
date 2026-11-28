@@ -56,7 +56,7 @@ RookMove PROC
 	JMP startRookLoop
 
 	rookDest:
-		isValidDest rookMv.curCoord, <GetSquareContentMv>, rookMv.curPc,\
+		isValidDest rookMv.curCoord, <GetSquareContentMv>,rookMv.curPc,,\
 					<isDiffColor>, invalid
 		MOV eax, ptrRookMv
 		CALL SetRookTargetMove
