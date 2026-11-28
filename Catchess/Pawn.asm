@@ -10,7 +10,7 @@ EXTERN GetSquareContentMv:PROTO
 EXTERN MoveProc:PROTO
 
 EXTERN moveBoard:BOARDSTRUCT
-
+EXTERN moveRet:MOVEMSG
 PUBLIC PawnMove
 
 .code
@@ -81,7 +81,13 @@ PawnMove PROC
 		MOV pawnMv.uMsg, MP_TRACKEDMOVE
 		MOV eax, ptrPawnMv
 		CALL MoveProc
-		
+		allocLocalStruct MOVEMSG
+		PUSH eax
+		copyStruct SIZEOF MOVEMSG, OFFSET moveRet, eax
+		MOV bx, (MOVEMSG PTR [eax]).curCoord
+		MOV cx, (MOVEMSG PTR [eax]).prevCoord
+		POP eax
+		deallocLocalStruct MOVEMSG
 
 	valid:
 		MOV ah, FALSE

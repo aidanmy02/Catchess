@@ -10,6 +10,7 @@ EXTERN OldMoveProc:PROTO
 PUBLIC MoveProc
 
 PUBLIC moveBoard
+PUBLIC moveRet
 
 EXTERN MoveCheck:PROTO
 
@@ -68,9 +69,16 @@ ReturnHandler PROC
 ;						@ Return:	DWORD:	eax		-	ptr to MoveMsg
 	CMP movePass.uMsg, MP_TRACKEDMOVE
 	JZ trackedMove
+	
 	trackedMove:
 		CMP al, TM_FWD2
+		JZ fwd2
 
+		fwd2:
+			copyStruct SIZEOF MOVEMSG, OFFSET movePass, OFFSET moveRet
+			JMP done
+	
+	done:
 	RET
 ReturnHandler ENDP
 
