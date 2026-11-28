@@ -31,6 +31,13 @@ getRInc MACRO dCoord
 			MOV dCoord, VPOS
 			JMP done
 	setH:
+		CMP al, NULL
+		JG setHI
+			MOV dCoord, HNEG
+			JMP done
 		setHI:
+			MOV dCoord, HPOS
+			JMP done
+
 done:
 ENDM
