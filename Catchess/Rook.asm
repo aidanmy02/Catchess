@@ -5,7 +5,7 @@ INCLUDE ChessMacros.inc
 INCLUDE ChessStructs.inc
 INCLUDE BoardDef.inc
 INCLUDE MoveDef.inc
-INCLUDE MoveMacros.inc
+INCLUDE Macros.inc
 INCLUDE MoveStructs.inc
 
 PUBLIC RookMove

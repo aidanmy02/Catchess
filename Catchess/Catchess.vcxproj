@@ -185,7 +185,7 @@
     <None Include="ErrorMsgs.inc" />
     <None Include="HeapHandler.inc" />
     <None Include="MoveDef.inc" />
-    <None Include="MoveMacros.inc" />
+    <None Include="ChessMacros.inc" />
     <None Include="MoveStructs.inc" />
     <None Include="Wnd.inc" />
     <None Include="WndDef.inc" />

@@ -3,7 +3,7 @@ INCLUDE Chess.inc
 INCLUDE ChessDef.inc
 INCLUDE ChessMacros.inc
 INCLUDE ChessStructs.inc
-INCLUDE MoveMacros.inc
+INCLUDE Macros.inc
 INCLUDE MoveStructs.inc
 
 EXTERN GetSquareContentMv:PROTO
