@@ -60,7 +60,6 @@ BoardToCheck PROC
 	cBuf	EQU (BOARDMSG PTR cBufPtr)
 	
 	copyStruct SIZEOF BOARDMSG, bBufPtr, cBufPtr
-
 	copyStruct SIZEOF CHECKMSG, cBufPtr, OFFSET checkPass
 
 	POP ebp

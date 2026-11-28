@@ -16,6 +16,7 @@ PUBLIC BoardProc
 PUBLIC boardPass
 
 EXTERN OldBoardProc:PROTO
+EXTERN GetCheck:PROTO
 EXTERN GetMove:PROTO
 EXTERN GetSqrContent:PROTO
 EXTERN MoveAdapter:PROTO
@@ -50,6 +51,8 @@ BoardProc PROC
 	JZ updateSqr
 	CMP bpMsg.uMsg, BP_TRACKEDMOVE
 	JZ trackedMv
+	CMP bpMsg.uMsg, BP_CHECKSTATUS
+	JZ checkStatus
 	CMP bpMsg.uMsg, BP_ENPASSANT
 	JZ enPassant
 	JMP done
@@ -69,6 +72,11 @@ BoardProc PROC
 			CALL SetMove			;
 			JMP done
 	
+	checkStatus:
+		MOV eax, ptrBpMsg
+		CALL GetCheck
+	JMP done
+
 	enPassant:
 		XOR eax, eax			; Set square content on board to null
 		MOV bpMsg.curPc, al		;

@@ -18,6 +18,7 @@ PUBLIC SetSqrContent
 PUBLIC SetTrackedMove
 PUBLIC isWhitePiece
 PUBLIC OldBoardProc
+PUBLIC GetCheck
 PUBLIC GetMove
 PUBLIC TrackedMoveHandler
 PUBLIC UpdateTrackedMove
@@ -235,6 +236,14 @@ OldBoardProc PROC
 	POP ebp
 	RET 4
 OldBoardProc ENDP
+
+; @ Desc:		Determines if king specified by isWhiteMove is in check
+GetCheck PROC
+; @ Params:		DWORD:	eax		-	ptr to a BOARDMSG
+; @ Return:		BYTE:	al		-	true if king is in check
+	
+	RET
+GetCheck ENDP
 
 ; @ Desc:		Checks if a move is valid through MoveProc
 GetMove PROC
