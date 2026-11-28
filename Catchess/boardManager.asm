@@ -37,8 +37,8 @@ move MOVESTRUCT <>
 curHL MOVESTRUCT <>
 prevHL MOVESTRUCT <,<NULL,NULL>,,>
 
-isWhiteMove BYTE TRUE		; BOOL: Game starts with white move
-lastFwd2	BYTE	FALSE	; BOOL:	If last move was pawn move fwd2, then TRUE
+isWhiteMove BYTE		TRUE		; BOOL: Game starts with white move
+lastFwd2	BOARDMSG	<FALSE>		; If last move was fwd2, uMsg is TRUE 
 
 .code
 OldBoardProc PROC
@@ -420,7 +420,8 @@ SetTrackedMove PROC
 	JZ setFwd2
 
 	setFwd2:
-		MOV lastFwd2, TRUE
+		copyStruct SIZEOF BOARDMSG, ptrSetTrackMv, OFFSET lastFwd2
+		MOV lastFwd2.uMsg, TRUE
 		JMP done
 
 	done:
@@ -462,7 +463,7 @@ UpdateTrackedMove PROC
 ; @ Params:		NONE
 ; @ Return:		VOID
 	PUSHAD
-	MOV lastFwd2, FALSE		; Set fwd2 to false; updated to again if was fwd2
+	MOV lastFwd2.uMsg, FALSE		; Set fwd2 to false; updated to again if was fwd2
 
 	POPAD
 	RET
