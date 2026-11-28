@@ -29,6 +29,11 @@ KingMove PROC
 	mathAbsDiff kingMv.curCoord.y, kingMv.prevCoord.y
 	MOV kMvDiff.y, al
 
+	MOV ax, kMvDiff
+	OR ax, 0101h		; Set bit 0 of x and y coords
+	XOR ax, 0101h		; If any other bit than bit 0 is set, then invalid
+	JNZ invalid			;
+
 	valid:
 		MOV al, TRUE
 		JMP done
