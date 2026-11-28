@@ -41,11 +41,15 @@ KnightMove PROC
 	adjRank:
 		CMP ah, 1	; If abs change x = 2 and y != 1, then invalid
 		JNZ invalid	;
-		JMP valid	; Abs change x = 2 and y = 1
+		JMP knightDest	; Abs change x = 2 and y = 1
 	adjFile:
-		CMP ah, 1	; If abs change x != 1 and y = 2, then invalid
+		CMP al, 1	; If abs change x != 1 and y = 2, then invalid
 		JNZ invalid	;
-		JMP valid	; Abs change x = 1 and y = 2
+		JMP knightDest	; Abs change x = 1 and y = 2
+
+	knightDest:
+		isValidDest knightMv.curCoord, <GetSquareContentMv>, knightMv.curPc,\
+					<isDiffColor>, invalid
 
 	valid:
 		MOV al, TRUE
