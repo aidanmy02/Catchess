@@ -29,6 +29,10 @@ copyStruct MACRO structSize, hSrc, hDest
 	POPM < ecx, esi, edi >
 ENDM
 
+createLocalStruct MACRO structType:REQ, name:REQ
+
+ENDM
+
 ; @ Dest:		Converts a character to lower case
 charToLower MACRO c:REQ
 ; @ Params:		BYTE:	c	-	a character
@@ -167,6 +171,22 @@ POPM MACRO	regs:REQ
 	ENDM
 ENDM
 
+; @ Desc:		Rounds up to align a value on a DWORD boundary for the stack
+stackAlign MACRO val
+; @ Params:		DWORD:	val		-	a value
+; @ Result:		DWORD:	eax		-	val rounded up to nearest multiple of 4
+; @ Comments:	If parameter is eax register, it is mutated to new val
+	IF TYPE val EQ TYPE DWORD
+		MOV eax, val
+	ELSE
+		MOVZX eax, val
+	ENDIF
+		TEST al, 3h		; If already aligned on DWORD boardary, don't change
+		JZ done			;
+		AND al, 0FCh	; Clear bits 1 and 0
+		ADD eax, 100h	; Add 4
+done:
+ENDM
 ; @ Desc:		Scans a string for a specific character
 strScan MACRO	src, c
 ; @ Params:		DWORD:	src		-	offset of the string; must be a register or memory location
