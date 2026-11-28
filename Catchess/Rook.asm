@@ -65,6 +65,8 @@ RookMove PROC
 		isDiffColor al, rookMv.prevPc
 		CMP al, TRUE			; If dest square piece same color as moving rook, invalid
 		JNZ invalid				;
+		MOV eax, ptrRookMv
+		CALL SetRookTargetMove
 		JMP valid
 
 	valid:
@@ -79,5 +81,19 @@ RookMove PROC
 	POPM < ebx, ecx, edx >
 	RET
 RookMove ENDP
+
+; @ Desc:		Sets the value of ah to target code for rook move if relevant
+SetRookTargetMove PROC
+; @ Params:		DWORD:	eax		-	ptr to a MOVEMSG
+; @ Return:		BYTE:	ah		-	target move code
+	PUSH esi
+
+	qsRook:
+		MOV ah, TM_QSROOK
+		JMP done
+	done:
+	POP esi
+	RET
+SetRookTargetMove ENDP
 
 END
