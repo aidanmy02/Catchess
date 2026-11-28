@@ -55,6 +55,7 @@ BoardAdapter PROC
 	passBoardMsg:
 		MOV eax, OFFSET boardPass
 		CALL BoardProc
+		CALL ReturnHandler
 	
 	done:
 	RET
@@ -87,17 +88,24 @@ MoveToBoard ENDP
 
 ; @ Desc:		Handles return values for select BP codes
 ReturnHandler PROC
-; @ Params:		DWORD:	eax		-	ptr to a BOARDMSG
+; @ Params:		DWORD:	eax		-	value specified by uMsg in input param
 ; @ Return:		DWORD:	eax		-	value specified by uMsg in input param
 ; @ Cases:		BP_TRACKEDMOVE:	
 ;					@ Cases:	-	TM_FWD2
 ;								@ Params	-	tracked move code
 ;								@ Return	-	data from boardPass copied into movePass
-	LOCAL retBoard:BOARDMSG, ptrRetBoard:DWORD
-	copyLocal SIZEOF BOARDMSG, eax, retBoard
-	MOV ptrRetBoard, eax
+	CMP boardPass.uMsg, BP_TRACKEDMOVE
+	JZ trackedMove
 
+	trackedMove:
+		CMP eax, TM_FWD2
+		JZ fwd2
 
+		fwd2:
+			copyStruct SIZEOF BOARDMSG, OFFSET boardPass, OFFSET movePass
+			JMP done
+
+	done:
 	RET
 ReturnHandler ENDP
 
