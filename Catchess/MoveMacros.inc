@@ -43,18 +43,18 @@ done:
 ENDM
 
 ; @ Desc:		Determines if a board coord is a valid square
-isValidSquare bc
+isValidSquare MACRO bc
 ; @ Param:		DWORD:	bc	-	board coord
 ; @ Result:		DOWRD:	bc	-	BOOL - TRUE if valid square, else false
 	LOCAL invalid, done
-	CMP al, NULL
-	JNA invalid
-	CMP al, NUM_COLS
-	JA invalid
-	CMP ah, NULL
-	JNA invalid
-	CMP ah, NUM_ROWS
-	JA invalid
+	CMP al, NULL		; If x less than 1, invalid
+	JNA invalid			;
+	CMP al, NUM_COLS	; If x greater than num cols, then invalid
+	JA invalid			;
+	CMP ah, NULL		; If y less than 1, invalid
+	JNA invalid			; 
+	CMP ah, NUM_ROWS	; If y greater than num rows, then invalid
+	JA invalid			;
 		MOV bc, TRUE
 		JMP done
 	invalid:
