@@ -150,7 +150,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <MASM Include="BoardAdapter.asm" />
-    <MASM Include="BoardManager.asm" />
+    <MASM Include="BoardUtil.asm" />
     <MASM Include="BoardProc.asm" />
     <MASM Include="ErrorHandler.asm" />
     <MASM Include="HeapHandler.asm" />
@@ -169,7 +169,7 @@
     </None>
     <MASM Include="Moves.asm" />
     <MASM Include="WndAdapter.asm" />
-    <MASM Include="WndManager.asm" />
+    <MASM Include="WndUtil.asm" />
   </ItemGroup>
   <ItemGroup>
     <None Include="AdapterDef.inc" />
