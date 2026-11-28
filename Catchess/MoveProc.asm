@@ -20,7 +20,7 @@ EXTERN BoardAdapter:PROTO
 EXTERN movePass:MOVEMSG
 
 .data
-moveBoard	BOARDSTRUCT		<>		; Mirrors the board in BoardPrco
+moveBoard	BOARDSTRUCT		<>		; Mirrors the board in BoardProc
 
 moveRet		MOVEMSG			<>		; For passing info back to move checking procedures
 
