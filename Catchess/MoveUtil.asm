@@ -9,6 +9,7 @@ PUBLIC GetSquareContentMv
 PUBLIC MoveCheck
 
 EXTERN BishopMove:PROTO
+EXTERN KnightMove:PROTO
 EXTERN PawnMove:PROTO
 EXTERN RookMove:PROTO
 EXTERN QueenMove:PROTO
@@ -32,6 +33,8 @@ MoveCheck PROC
 	
 	CMP al, 'b'
 	JZ bishopMv
+	CMP al, 'n'
+	JZ knightMv
 	CMP al, 'p'
 	JZ pawnMv
 	CMP al, 'r'
@@ -44,6 +47,11 @@ MoveCheck PROC
 	bishopMv:
 		MOV eax, ptrMvCheck
 		CALL BishopMove
+		JMP done
+
+	knightMv:
+		MOV eax, ptrMvCheck
+		CALL KnightMove
 		JMP done
 
 	pawnMv:

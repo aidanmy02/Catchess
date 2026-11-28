@@ -30,6 +30,7 @@ KnightMove PROC
 	MOV nMvDiff.x, al
 	mathAbsDiff knightMv.curCoord.y, knightMv.prevCoord.y
 	MOV nMvDiff.y, al
+
 	MOV ax, nMvDiff
 	CMP al, 2		; If abs change in x is 2, check knight moves to an adjacent rank
 	JZ adjRank		;
@@ -41,7 +42,7 @@ KnightMove PROC
 		JNZ invalid	;
 		JMP valid	; Abs change x = 2 and y = 1
 	adjFile:
-		CMP ah, 1	; If abs change x != 1 and y = 2, then invalid
+		CMP al, 1	; If abs change x != 1 and y = 2, then invalid
 		JNZ invalid	;
 		JMP valid	; Abs change x = 1 and y = 2
 
