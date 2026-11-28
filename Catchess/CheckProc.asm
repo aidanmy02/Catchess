@@ -3,6 +3,7 @@ INCLUDE AdapterDef.inc
 INCLUDE ChessDef.inc
 INCLUDE ChessMacros.inc
 INCLUDE ChessStructs.inc
+INCLUDE CheckStructs.inc
 INCLUDE Macros.inc
 
 PUBLIC CheckProc
@@ -10,7 +11,8 @@ PUBLIC CheckProc
 .data
 checkBoard		BOARDSTRUCT		<>		; Mirrors the board in BoardProc
 
-;checkRet		CHECKMSG		<>		; For passing infor back to check checking procedures
+checkPass		CHECKMSG		<>		; For passing info to CheckAdapter
+checkRet		CHECKMSG		<>		; For passing info back to check checking procedures
 
 .code
 CheckProc PROC
