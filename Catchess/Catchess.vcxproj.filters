@@ -125,5 +125,8 @@
     <None Include="BoardMacros.inc">
       <Filter>Header Files</Filter>
     </None>
+    <None Include="MoveDef.inc">
+      <Filter>Header Files</Filter>
+    </None>
   </ItemGroup>
 </Project>

@@ -3,6 +3,7 @@ INCLUDE Chess.inc
 INCLUDE ChessDef.inc
 INCLUDE ChessMacros.inc
 INCLUDE ChessStructs.inc
+INCLUDE MoveDef.inc
 INCLUDE MoveMacros.inc
 INCLUDE MoveStructs.inc
 
