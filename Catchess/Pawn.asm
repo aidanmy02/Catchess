@@ -78,15 +78,15 @@ PawnMove PROC
 		JMP valid
 	
 	enPassant:
-		MOV pawnMv.uMsg, MP_TRACKEDMOVE
-		MOV eax, ptrPawnMv
-		CALL MoveProc
-		allocLocalStruct MOVEMSG
-		PUSH eax
-		copyStruct SIZEOF MOVEMSG, OFFSET moveRet, eax
-		MOV bx, (MOVEMSG PTR [eax]).curCoord
-		MOV cx, (MOVEMSG PTR [eax]).prevCoord
-		POP eax
+		MOV pawnMv.uMsg, MP_TRACKEDMOVE					; Send request for fwd2 tracked info
+		MOV eax, ptrPawnMv								;
+		CALL MoveProc									;
+		allocLocalStruct MOVEMSG						; Create local MOVEMSG for fwd2 tracked info
+		MOV esi, eax
+		copyStruct SIZEOF MOVEMSG, OFFSET moveRet, esi	; Copy fwd2 tracked info into local variable
+		
+		MOV ax, (MOVEMSG PTR [esi]).curCoord			; Get coord of fwd2Move
+
 		deallocLocalStruct MOVEMSG
 
 	valid:
