@@ -12,7 +12,7 @@ isDiffColor MACRO pc1, pc2
 ;				BYTE:	pc1		-	piece code
 ; @ Result:		BYTE:	al		-	TRUE if different colors, else FALSE
 ; @ Comments:	If pc1 or pc2 is NULL, considered diff colors
-	LOCAL same, diff, done
+	LOCAL same, diff, blackpc1, done
 	IFIDNI <pc2>, <al>
 		PUSH ebx
 		PUSH eax
@@ -20,15 +20,20 @@ isDiffColor MACRO pc1, pc2
 		POP ebx
 		MOV ah, bl
 		POP ebx
+	ELSE
+		MOV al, pc1
+		MOV ah, pc2
 	ENDIF
 
-	jmpIfBlack pc1, blackpc1
+	jmpIfBlack pc1, blackPc1
 		CMP ah, 'a'		; If pc1 not black and pc2 black, then diff
 		JNB diff		;
+		CMP al, NULL	; If pc1 not black and pc1 NULL, then diff
+		JZ diff			;
 		CMP ah, NULL	; If pc1 not black and pc2 NULL, then diff
 		JZ diff			;
 		JMP same
-	blackpc1:
+	blackPc1:
 		CMP ah, 'Z'		; If pc1 black and pc2 not black, then diff
 		JNA diff		;
 		JMP same
