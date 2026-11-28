@@ -13,6 +13,8 @@ INCLUDE Macros.inc
 
 PUBLIC CheckAdapter
 
+EXTERN CheckProc:PROTO
+
 EXTERN boardPass:BOARDMSG
 EXTERN checkPass:CHECKMSG
 
@@ -39,7 +41,12 @@ CheckAdapter PROC
 		PUSH esi					; Push BOARDMSG param
 		CALL BoardToCheck
 		deallocLocalStruct BOARDMSG
-	JMP done
+	JMP sendMsg
+
+	sendMsg:
+		copyStruct SIZEOF CHECKMSG, ptrCheckBuf, OFFSET checkPass
+		CALL CheckProc
+		JMP done
 
 	done:
 	POP esi
@@ -60,7 +67,6 @@ BoardToCheck PROC
 	cBuf	EQU (BOARDMSG PTR cBufPtr)
 	
 	copyStruct SIZEOF BOARDMSG, bBufPtr, cBufPtr
-	copyStruct SIZEOF CHECKMSG, cBufPtr, OFFSET checkPass
 
 	POP ebp
 	RET 8

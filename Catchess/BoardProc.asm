@@ -70,7 +70,7 @@ BoardProc PROC
 		setMv:
 			MOV eax, ptrBpMsg		; Set move
 			CALL SetMove			;
-			JMP done
+			JMP checkStatus			; Get check status for opposite color king after move
 	
 	checkStatus:
 		MOV eax, ptrBpMsg
