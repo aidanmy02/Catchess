@@ -6,6 +6,7 @@ INCLUDE ChessStructs.inc
 INCLUDE MoveMacros.inc
 INCLUDE MoveStructs.inc
 
+PUBLIC RookMove
 EXTERN GetSquareContentMv:PROTO
 EXTERN MoveProc:PROTO
 
@@ -21,9 +22,9 @@ RookMove PROC
 	copyLocal SIZEOF MOVEMSG, eax, rookMv
 	MOV ptrRookMv, eax
 
-	mathAbsDiff rookMv.curCoord.x, rookMv.prevCoord.x
+	mathDiff rookMv.curCoord.x, rookMv.prevCoord.x
 	MOV rMvDiff.x, al
-	mathAbsDiff rookMv.curCoord.y, rookMv.prevCoord.y
+	mathDiff rookMv.curCoord.y, rookMv.prevCoord.y
 	MOV rMvDiff.y, al
 
 	valid:

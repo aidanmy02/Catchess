@@ -183,6 +183,8 @@ mathDiff MACRO val1, val2
 		ENDIF
 	ENDIF
 
+	SUB eax, ebx
+	POP ebx
 ENDM
 
 ; @ Description: Restores all registers after a PUSHAD instruction except eax, which is kept the same

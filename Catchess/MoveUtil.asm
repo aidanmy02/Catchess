@@ -8,6 +8,7 @@ PUBLIC GetSquareContentMv
 PUBLIC MoveCheck
 
 EXTERN PawnMove:PROTO
+EXTERN RookMove:PROTO
 
 EXTERN GetSqrContent:PROTO
 
@@ -23,16 +24,24 @@ MoveCheck PROC
 	copyLocal SIZEOF MOVEMSG, eax, mvCheck
 	MOV ptrMvCheck, eax
 	
-	MOV al, mvCheck.prevPc
-	charToLower al
+	MOV al, mvCheck.prevPc	; Set to lower case for switch cases below
+	charToLower al			;
+	
 	CMP al, 'p'
 	JZ pawnMv
+	CMP al, 'r'
+	JZ rookMv
 	MOV al, FALSE
 	JMP done
 
 	pawnMv:
 		MOV eax, ptrMvCheck
 		CALL PawnMove
+		JMP done
+
+	rookMv:
+		MOV eax, ptrMvCheck
+		CALL RookMove
 		JMP done
 
 	done:
