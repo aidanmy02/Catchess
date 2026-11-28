@@ -45,9 +45,9 @@ RookMove PROC
 		JMP rookDest
 	rookLoop:
 		mathAddCoords dx, bx
-		isValidDest rookMv.curCoord, <GetSquareContentMv>,\
-					rookMv.prevPc, <>,\
-					<isDiffColor>, invalid
+		isValidDest dx, <GetSquareContentMv>,\
+					<>, <>,\
+					<isEmptySqr>, invalid
 	JMP startRookLoop
 
 	rookDest:

@@ -42,14 +42,9 @@ BishopMove PROC
 		JMP bishopDest
 	bishopLoop:
 		mathAddCoords dx, bx
-		MOV dx, ax
-		isValidSquare ax		; If not valid square, then not valid curCoord, so invalid
-		CMP ax, FALSE			; 
-		JZ invalid				;
-		MOV ax, dx
-		CALL GetSquareContentMv	; If square not empty along path, then invalid
-		CMP al, NULL			;
-		JNZ invalid				;
+		isValidDest dx, <GetSquareContentMv>,\
+					<>, <>,\
+					<isEmptySqr>, invalid
 	JMP startBishopLoop
 
 	bishopDest:
