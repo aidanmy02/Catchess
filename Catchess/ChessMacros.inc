@@ -50,10 +50,26 @@ ENDM
 ; @ Desc:		Gets the correct increment based on the rook movement and diff coord
 getBInc MACRO dCoord
 ; @ Params:		WORD:	dCoord		-	diff between destination and source square
-; @ Result:		BYTE:	al			-	FALSE if not valid, else vertical or horizontal diff
+; @ Result:		BYTE:	al			-	FALSE if not valid, else forward or backward diff
 ;				WORD:	dCoord		-	correct increment or FALSE if not valid
 ; @ Comments:	eax and dCoord are overwritten
+	LOCAL setInc, setFW, setBW, setFWP, setBWP, done
+	PUSHM < dCoord, dCoord >	; one push for move, one for save
+	POP ax
 
+	mathAbsDiff al, ah	; If absolute value of x and y diff not the same, then invalid
+	CMP al, NULL		;
+	JZ setInc			;
+	POP ax				; Pop dCoord to realign stack
+	MOV al, FALSE		; Invalid move
+	JMP done
+
+	setInc:
+	setFW:
+		setFWP:
+	setBW:
+		setBWP:
+done:
 ENDM
 
 ; @ Desc:		Gets the correct increment based on the rook movement and diff coord
@@ -70,7 +86,7 @@ getRInc MACRO dCoord
 	JZ setV
 	CMP ah, NULL
 	JZ setH
-	MOV dCoord, NULL
+	MOV al, FALSE
 	JMP done
 		
 	setV:
