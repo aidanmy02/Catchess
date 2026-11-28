@@ -3,6 +3,7 @@ INCLUDE Chess.inc
 INCLUDE ChessDef.inc
 INCLUDE ChessMacros.inc
 INCLUDE ChessStructs.inc
+INCLUDE CheckStructs.inc
 INCLUDE Macros.inc
 INCLUDE MoveStructs.inc
 
@@ -11,6 +12,8 @@ EXTERN MoveProc:PROTO
 
 EXTERN moveBoard:BOARDSTRUCT
 EXTERN moveRet:MOVEMSG
+
+PUBLIC PawnCheck
 PUBLIC PawnMove
 
 .code
@@ -123,4 +126,14 @@ PawnMove PROC
 	RET
 PawnMove ENDP
 
+; @ Desc:		Checks if a pawn move resulted in check
+PawnCheck PROC
+; @ Params:		PTR:	eax		-	ptr to a CHECKMSG
+; @ Return:		BYTE:	al		-	check code
+	LOCAL cMsg:CHECKMSG, ptrCMsg:DWORD
+	copyLocal SIZEOF CHECKMSG, eax, cMsg
+	MOV ptrCMsg, eax
+
+	RET
+PawnCheck ENDP
 END

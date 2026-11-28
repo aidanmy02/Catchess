@@ -21,6 +21,9 @@ CheckCheck PROC
 	copyLocal SIZEOF CHECKMSG, eax, cMsg
 	MOV ptrCMsg, eax
 
+	MOV al, cMsg.pc		; Set to lower case for switch cases below
+	charToLower al		;
+
 	CMP al, 'b'
 	JZ bCheck
 	CMP al, 'n'
