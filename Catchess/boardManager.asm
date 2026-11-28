@@ -11,6 +11,7 @@ PUBLIC curHL
 PUBLIC prevHL
 PUBLIC isWhiteMove
 PUBLIC GetSqrContent
+PUBLIC GetTrackedMoveCode
 PUBLIC SetMove
 PUBLIC SetTrackedMove
 PUBLIC isWhitePiece
@@ -257,6 +258,14 @@ GetMove PROC
 	POP esi
 	RET
 GetMove ENDP
+
+; @ Desc:		Returns info about a tracked move
+GetTrackedMoveCode PROC
+; @ Params:		DWORD:	eax		-	ptr to a BOARDMSG with passed info
+; @ Return:		BYTE:	al		-	tracked move code
+
+	RET
+GetTrackedMoveCode ENDP
 
 ;
 isValidMove PROC

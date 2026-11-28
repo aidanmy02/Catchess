@@ -16,6 +16,7 @@ PUBLIC boardPass
 EXTERN OldBoardProc:PROTO
 EXTERN GetMove:PROTO
 EXTERN GetSqrContent:PROTO
+EXTERN GetTrackedMoveCode:PROTO
 EXTERN MoveAdapter:PROTO
 EXTERN SetMove:PROTO
 EXTERN SetTrackedMove:PROTO
@@ -41,6 +42,8 @@ BoardProc PROC
 	JZ checkMv
 	CMP bpMsg.uMsg, BP_UPDATESQR
 	JZ updateSqr
+	CMP bpMsg.uMsg, BP_TRACKEDMOVE
+	JZ trackedMv
 	JMP done
 
 	checkMv:
@@ -57,7 +60,12 @@ BoardProc PROC
 			MOV eax, ptrBpMsg		; Set move
 			CALL SetMove			;
 			JMP done
-			
+	
+	trackedMv:
+		MOV eax, ptrBpMsg
+		CALL GetTrackedMoveCode
+		JMP done
+
 	updateSqr:
 		MOV bpMsg.uMsg, WM_PAINTSQR
 		MOVZX eax, bpMsg.curCoord
