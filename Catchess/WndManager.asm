@@ -273,7 +273,6 @@ SendMove PROC
 
 	MOV sendMv.uMsg, BP_MOVE
 	copyStruct SIZEOF WNDMSG, ptrSendMv, OFFSET wndPass
-	PUSH OFFSET wndPass			;
 	MOV al, ADAPT_WNDMSG		;
 	CALL BoardAdapter			; If is move, sets pieces for move, else does nothing
 

@@ -23,7 +23,6 @@ PawnMove PROC
 	copyLocal SIZEOF MOVEMSG, eax, pawnMv
 	MOV ptrPawnMv, eax
 
-
 	mathAbsDiff pawnMv.curCoord.x, pawnMv.prevCoord.x
 	MOV pMvDiff.x, al
 	mathAbsDiff pawnMv.curCoord.y, pawnMv.prevCoord.y
