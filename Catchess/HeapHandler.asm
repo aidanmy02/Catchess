@@ -1,6 +1,6 @@
 INCLUDE Config.inc
 INCLUDE Chess.inc
-INCLUDE ChessMacros.inc
+INCLUDE Macros.inc
 INCLUDE HeapHandler.inc
 
 .code

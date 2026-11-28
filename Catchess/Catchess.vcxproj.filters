@@ -119,7 +119,7 @@
     <None Include="MoveMacros.inc">
       <Filter>Header Files</Filter>
     </None>
-    <None Include="ChessStructs.inc">
+    <None Include="Macros.inc">
       <Filter>Header Files</Filter>
     </None>
     <None Include="BoardMacros.inc">

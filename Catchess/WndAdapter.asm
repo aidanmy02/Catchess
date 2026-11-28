@@ -2,7 +2,7 @@ INCLUDE Config.inc
 INCLUDE AdapterMacros.inc
 INCLUDE Chess.inc
 INCLUDE ChessDef.inc
-INCLUDE ChessMacros.inc
+INCLUDE Macros.inc
 INCLUDE WndStructs.inc
 INCLUDE WndDef.inc
 INCLUDE BoardStructs.inc

@@ -1,5 +1,5 @@
 INCLUDE Chess.inc
-INCLUDE ChessMacros.inc
+INCLUDE Macros.inc
 INCLUDE Config.inc
 INCLUDE Error.inc
 INCLUDE Wnd.inc

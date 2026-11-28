@@ -4,6 +4,7 @@ INCLUDE AdapterMacros.inc
 INCLUDE BoardDef.inc
 INCLUDE BoardStructs.inc
 INCLUDE ChessMacros.inc
+INCLUDE Macros.inc
 INCLUDE MoveStructs.inc
 
 PUBLIC movePass

@@ -2,6 +2,7 @@ INCLUDE Config.inc
 INCLUDE ChessDef.inc
 INCLUDE ChessStructs.inc
 INCLUDE ChessMacros.inc
+INCLUDE Macros.inc
 INCLUDE MoveStructs.inc
 
 PUBLIC GetSquareContentMv

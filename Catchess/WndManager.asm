@@ -1,4 +1,4 @@
-INCLUDE ChessMacros.inc
+INCLUDE Macros.inc
 INCLUDE Chess.inc
 INCLUDE ChessDef.inc
 INCLUDE Error.inc

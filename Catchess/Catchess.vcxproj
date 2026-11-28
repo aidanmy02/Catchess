@@ -164,7 +164,7 @@
     <MASM Include="Rook.asm" />
     <MASM Include="WndProc.asm" />
     <None Include="BoardMacros.inc" />
-    <None Include="ChessMacros.inc">
+    <None Include="Macros.inc">
       <FileType>Document</FileType>
     </None>
     <MASM Include="Moves.asm" />
