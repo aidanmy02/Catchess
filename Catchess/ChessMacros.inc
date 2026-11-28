@@ -154,9 +154,11 @@ isValidDest MACRO bc:REQ, sqrCont, pc1, pc2, mCmp:REQ, lbl:REQ
 ;				MACRO:	mCmp		-	comparison macro for pieces
 ;				LABEL:	lbl			-	label to jump to if isValidSquare or mCmp returns false
 ; @ Result:		If invalid, jumps to label
-; @ Comments:	Overwrites eax
-;				If pc2 is provided, mCmp takes only the result of sqrCont as argument
-;				If only pc 1 is 
+; @ Comments:	eax cannot be an argument; overwrites eax
+;				If pc2 is provided, mCmp takes only pc1 and pc2 as arguments
+;				If no sqrCont procedure is provided, then mCmp takes pc1
+;				If pc1 is not provided, then mCmp takes the resutl of sqrCont
+;				If pc1 and sqrCont provided, then mCmp takes sqrCont result and pc1 as args
 ;				mCmp must return true or false
 	LOCAL cleanStack, done
 	PUSHM < bc, bc >	
@@ -172,7 +174,7 @@ isValidDest MACRO bc:REQ, sqrCont, pc1, pc2, mCmp:REQ, lbl:REQ
 				mCmp pc1	;
 			ELSE
 				CALL sqrCont
-				IFB <pc>
+				IFB <pc1>
 					mCmp al
 				ELSE
 					mCmp al, pc1
