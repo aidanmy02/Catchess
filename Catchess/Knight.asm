@@ -14,6 +14,7 @@ EXTERN MoveProc:PROTO
 
 EXTERN moveBoard:BOARDSTRUCT
 EXTERN moveRet:MOVEMSG
+
 .code
 ; @ Desc:		Determines if a rook move is valid
 KnightMove PROC
@@ -24,6 +25,25 @@ KnightMove PROC
 	MOV ptrKnightMv, eax
 
 	PUSHM < edx, ecx, ebx >
+
+	mathAbsDiff knightMv.curCoord.x, knightMv.prevCoord.x
+	MOV nMvDiff.x, al
+	mathAbsDiff knightMv.curCoord.y, knightMv.prevCoord.y
+	MOV nMvDiff.y, al
+	MOV ax, nMvDiff
+	CMP al, 2		; If abs change in x is 2, check knight moves to an adjacent rank
+	JZ adjRank		;
+		CMP ah, 2	; If abs change in y is 2, check knight moves to an adjacent file
+		JZ adjFile	;
+		JMP invalid
+	adjRank:
+		CMP ah, 1	; If abs change x = 2 and y != 1, then invalid
+		JNZ invalid	;
+		JMP valid	; Abs change x = 2 and y = 1
+	adjFile:
+		CMP ah, 1	; If abs change x != 1 and y = 2, then invalid
+		JNZ invalid	;
+		JMP valid	; Abs change x = 1 and y = 2
 
 	valid:
 		MOV al, TRUE
