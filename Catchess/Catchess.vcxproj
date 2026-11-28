@@ -158,7 +158,7 @@
     <MASM Include="Init.asm" />
     <MASM Include="InitBoard.asm" />
     <MASM Include="InitWnd.asm" />
-    <MASM Include="KingMove.asm" />
+    <MASM Include="King.asm" />
     <MASM Include="Knight.asm" />
     <MASM Include="MoveAdapter.asm" />
     <MASM Include="MoveProc.asm" />
