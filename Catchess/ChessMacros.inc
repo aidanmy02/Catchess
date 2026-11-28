@@ -65,10 +65,25 @@ getBInc MACRO dCoord
 	JMP done
 
 	setInc:
-	setFW:
-		setFWP:
-	setBW:
-		setBWP:
+		POP ax			; If x change is positive, set a forward increment
+		CMP al, NULL	;
+		JNL setFW		;
+			CMP ah, NULL
+			JNL setBWP
+				MOV al, BNEG
+				JMP done
+			setBWP:
+				MOV al, BPOS
+				JMP done
+		setFW:
+			CMP ah, NULL
+			JNL setFWP
+				MOV al, FNEG
+				JMP done
+			setFWP:
+				MOV al, FPOS
+				JMP done
+
 done:
 ENDM
 
