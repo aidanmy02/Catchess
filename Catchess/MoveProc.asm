@@ -20,12 +20,19 @@ EXTERN movePass:MOVEMSG
 .data
 moveBoard	BOARDSTRUCT		<>		; Mirrors the board in BoardPrco
 
+moveRet		MOVEMSG			<>		; For passing info back to move checking procedures
+
 .code
 ; @ Desc:		Entry point for all move related operations and calls
 MoveProc PROC
 ; @ Params:		DWORD:	eax		-	ptr to a MOVEMSG struct
-; @ Return:		BYTE:	al		-	TRUE if move is valid, else FALSE
-; @ Return:		BYTE:	ah		-	TRUE if special case, else FALSE
+; @ Return:		DWORD:	eax		-	varies by uMsg
+; @ Cases:		MP_MOVE:
+;					@ Return	-	BYTE:	al		-	TRUE if move is valid, else FALSE
+;									BYTE:	ah		-	TRUE if special case, else FALSE
+;				MP_TRACKEDMOVE:
+;					@ Cases:	-	TM_FWD2
+;						@ Return:	DWORD:	eax		-	ptr to MoveMsg
 	LOCAL mvMsg:MOVEMSG, ptrMvMsg:DWORD
 	copyLocal SIZEOF MOVEMSG, eax, mvMsg
 	MOV ptrMvMsg, eax
@@ -45,10 +52,19 @@ MoveProc PROC
 		copyStruct SIZEOF MOVEMSG, ptrMvMsg, OFFSET movePass
 		MOV al, ADAPT_MOVEMSG
 		CALL BoardAdapter
+		CALL ReturnHandler
 		JMP done
 
 	done:
 	RET
 MoveProc ENDP
+
+; @ Desc:		Handles returns for MoveProc depending on uMsg
+ReturnHandler PROC
+; @ Params:		DWORD:	eax		-	varies by uMsg
+; @ Params:		DWORD:	eax		-	varies by uMsg
+
+	RET
+ReturnHandler ENDP
 
 END
