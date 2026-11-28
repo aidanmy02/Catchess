@@ -30,7 +30,7 @@ copyStruct MACRO structSize, hSrc, hDest
 ENDM
 
 ; @ Desc:		Creates a local struct of the specified type with the specified label
-createLocalStruct MACRO structType:REQ
+allocLocalStruct MACRO structType:REQ
 ; @ Params:		STRUCT:		structType		-	type of struct to create
 ; @ Result:		DWORD:		eax				-	ptr to struct
 	PUSH ebx
@@ -73,6 +73,16 @@ checkError MACRO errType, errCode
 	MOV al, errType
 	MOV ah, errCode
 	CALL ErrorProc
+ENDM
+
+; @ Desc:		Creates a local struct of the specified type with the specified label
+deallocLocalStruct MACRO structType:REQ
+; @ Params:		STRUCT:		structType		-	type of struct to create
+; @ Result:		VOID
+	PUSH ebx
+	MOV eax, SIZEOF structType	; Make struct size align with 
+	stackAlign eax
+	ADD esp, eax
 ENDM
 
 ; @ Desc:		exchanges the value of two registers and/or memory locations
