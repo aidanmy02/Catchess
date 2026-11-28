@@ -34,6 +34,10 @@ KingMove PROC
 	XOR ax, 0101h		; If any other bit than bit 0 is set, then invalid
 	JNZ invalid			;
 
+	isValidDest kingMv.curCoord, <>,\
+				kingMv.prevPc, kingMv.curPc,\
+				<isDiffColor>, invalid
+
 	valid:
 		MOV al, TRUE
 		JMP done

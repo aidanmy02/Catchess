@@ -49,16 +49,9 @@ BishopMove PROC
 	JMP startBishopLoop
 
 	bishopDest:
-		MOV dx, bishopMv.curCoord	; Check destination square to make sure not same color piece
-		MOV ax, dx
-		isValidSquare ax		; If not valid square, then not valid curCoord, so invalid
-		CMP ax, FALSE			; 
-		JZ invalid				;
-		MOV ax, dx
-		CALL GetSquareContentMv	; If square not empty along path, then invalid
-		isDiffColor al, bishopMv.prevPc
-		CMP al, TRUE			; If dest square piece same color as moving bishop, invalid
-		JNZ invalid				;
+		isValidDest bishopMv.curCoord, <>,\
+					bishopMv.prevPc, bishopMv.curPc,\
+					<isDiffColor>, invalid
 		JMP valid
 
 	valid:
