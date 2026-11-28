@@ -56,16 +56,8 @@ RookMove PROC
 	JMP startRookLoop
 
 	rookDest:
-		MOV dx, rookMv.curCoord	; Check destination square to make sure not same color piece
-		MOV ax, dx
-		isValidSquare ax		; If not valid square, then not valid curCoord, so invalid
-		CMP ax, FALSE			; 
-		JZ invalid				;
-		MOV ax, dx
-		CALL GetSquareContentMv	; If square not empty along path, then invalid
-		isDiffColor al, rookMv.prevPc
-		CMP al, TRUE			; If dest square piece same color as moving rook, invalid
-		JNZ invalid				;
+		isValidDest rookMv.curCoord, <GetSquareContentMv>, rookMv.curPc,\
+					<isDiffColor>, invalid
 		MOV eax, ptrRookMv
 		CALL SetRookTargetMove
 		JMP valid

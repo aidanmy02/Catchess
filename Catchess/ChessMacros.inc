@@ -158,7 +158,7 @@ isValidDest MACRO bc:REQ, sqrCont:REQ, pc, mCmp:REQ, lbl:REQ
 ;				If no piece is provided, mCmp takes only the result of sqrCont as argument
 ;					Otherwise, it takes result of sqrCont and pc as argument
 ;				mCmp must return true or false
-	LOCAL cleanStack
+	LOCAL cleanStack, done
 	PUSHM < bc, bc >	
 	POP ax
 	isValidSquare ax
@@ -177,6 +177,7 @@ isValidDest MACRO bc:REQ, sqrCont:REQ, pc, mCmp:REQ, lbl:REQ
 	cleanStack:
 		POP ax
 		JMP lbl
+done:
 ENDM
 
 ; @ Desc:		Determines if a board coord is a valid square
