@@ -36,6 +36,7 @@ RookMove PROC
 	JZ invalid
 
 	MOVZX ebx, rMvDiff	; Increment to use
+	mathAbs al			; Make diff positive
 	MOVZX ecx, al		; Diff in movement from getRInc
 	MOVZX edx, rookMv.prevCoord
 
