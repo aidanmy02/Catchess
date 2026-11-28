@@ -21,6 +21,21 @@ CheckCheck PROC
 	copyLocal SIZEOF CHECKMSG, eax, cMsg
 	MOV ptrCMsg, eax
 
+	CMP al, 'b'
+	JZ bCheck
+	CMP al, 'n'
+	JZ nCheck
+	CMP al, 'p'
+	JZ pCheck
+	CMP al, 'r'
+	JZ rCheck
+	CMP al, 'q'
+	JZ qCheck
+	CMP al, 'k'
+	JZ kCheck
+	MOV al, FALSE
+	JMP done
+
 	bCheck:
 	kCheck:
 	nCheck:
@@ -28,7 +43,7 @@ CheckCheck PROC
 	rCheck:
 	qCheck:
 
-	POP ebp
+	done:
 	RET
 CheckCheck ENDP
 
