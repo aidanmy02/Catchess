@@ -259,12 +259,6 @@ GetMove PROC
 	RET
 GetMove ENDP
 
-GetTrackedMoveCode PROC
-
-	done:
-	RET
-GetTrackedMoveCode ENDP
-
 ;
 isValidMove PROC
 ;	@ Return:	al - True if valid, else false
