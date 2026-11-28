@@ -62,7 +62,14 @@ MoveProc ENDP
 ; @ Desc:		Handles returns for MoveProc depending on uMsg
 ReturnHandler PROC
 ; @ Params:		DWORD:	eax		-	varies by uMsg
-; @ Params:		DWORD:	eax		-	varies by uMsg
+; @ Return:		DWORD:	eax		-	varies by uMsg
+; @ Cases:		MP_TRACKEDMOVE:
+;					@ Cases:	-	BYTE:	al		-	TM_FWD2
+;						@ Return:	DWORD:	eax		-	ptr to MoveMsg
+	CMP movePass.uMsg, MP_TRACKEDMOVE
+	JZ trackedMove
+	trackedMove:
+		CMP al, TM_FWD2
 
 	RET
 ReturnHandler ENDP

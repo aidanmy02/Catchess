@@ -91,18 +91,20 @@ ReturnHandler PROC
 ; @ Params:		DWORD:	eax		-	value specified by uMsg in input param
 ; @ Return:		DWORD:	eax		-	value specified by uMsg in input param
 ; @ Cases:		BP_TRACKEDMOVE:	
-;					@ Cases:	-	TM_FWD2
-;								@ Params	-	tracked move code
-;								@ Return	-	data from boardPass copied into movePass
+;					@ Cases:	-		DWORD:	al		-	TM_FWD2
+;						@ Return	-	DWORD:	al		-	TM_FWD2
+;										data from boardPass copied into movePass
 	CMP boardPass.uMsg, BP_TRACKEDMOVE
 	JZ trackedMove
 
 	trackedMove:
-		CMP eax, TM_FWD2
+		CMP al, TM_FWD2
 		JZ fwd2
 
 		fwd2:
+			PUSH eax
 			copyStruct SIZEOF BOARDMSG, OFFSET boardPass, OFFSET movePass
+			POP eax
 			JMP done
 
 	done:

@@ -474,6 +474,7 @@ TrackedMoveHandler PROC
 
 	fwd2:
 		copyStruct SIZEOF BOARDMSG, OFFSET lastFwd2, OFFSET boardPass
+		MOV al, TM_FWD2
 		JMP done
 
 	done:
