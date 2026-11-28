@@ -34,7 +34,9 @@ isWhiteMove		BYTE	TRUE	; Game starts on white move
 ; @ Desc:		Entry point for board related operations and calls
 BoardProc PROC
 ; @ Params:		DWORD:	eax		-	ptr to a BOARDMSG struct
-; @ Return:		VOID
+; @ Return:		DWORD:	eax		-	varies based on uMsg; if not listed below, VOID
+; @ Cases:		BP_TRACKEDMOVE:
+;					@ Return	-	tracked move code
 	LOCAL bpMsg:BOARDMSG, ptrBpMsg:DWORD
 	copyLocal SIZEOF BOARDMSG, eax, bpMsg
 	MOV ptrBpMsg, eax
@@ -65,7 +67,7 @@ BoardProc PROC
 	trackedMv:
 		MOV eax, ptrBpMsg
 		CALL GetTrackedMoveCode
-		tmLocalAlloc al
+		
 		JMP done
 
 	updateSqr:

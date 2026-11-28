@@ -87,11 +87,16 @@ MoveToBoard ENDP
 
 ; @ Desc:		Handles return values for select BP codes
 ReturnHandler PROC
-; @ Params:		DWORD:	eax		-	value specified by uMsg in input param
+; @ Params:		DWORD:	eax		-	ptr to a BOARDMSG
 ; @ Return:		DWORD:	eax		-	value specified by uMsg in input param
 ; @ Cases:		BP_TRACKEDMOVE:	
-;					@ Params	-	ptr to a BOARDMSG
-;					@ Return	-	ptr to a MOVEMSG
+;					@ Cases:	-	TM_FWD2
+;								@ Params	-	tracked move code
+;								@ Return	-	data from boardPass copied into movePass
+	LOCAL retBoard:BOARDMSG, ptrRetBoard:DWORD
+	copyLocal SIZEOF BOARDMSG, eax, retBoard
+	MOV ptrRetBoard, eax
+
 
 	RET
 ReturnHandler ENDP
