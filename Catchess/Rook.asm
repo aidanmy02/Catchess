@@ -26,6 +26,15 @@ RookMove PROC
 	mathAbsDiff rookMv.curCoord.y, rookMv.prevCoord.y
 	MOV rMvDiff.y, al
 
+	valid:
+		MOV al, TRUE
+		JMP done
+
+	invalid:
+		MOV al, FALSE
+		JMP done
+
+	done:
 	RET
 RookMove ENDP
 
