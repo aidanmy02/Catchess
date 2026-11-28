@@ -68,7 +68,13 @@ BoardProc PROC
 			JMP done
 	
 	enPassant:
-		
+		XOR eax, eax			; Set square content to null
+		MOV bpMsg.curPc, al		;
+		PUSH ax					;
+		PUSH bpMsg.curCoord
+		PUSH OFFSET board
+		CALL SetSqrContent
+		MOV bpMsg.mv, MV_OFF
 		JMP updateSqr
 
 	trackedMv:
