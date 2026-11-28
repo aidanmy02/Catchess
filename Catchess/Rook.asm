@@ -41,7 +41,8 @@ RookMove PROC
 		LOOP rookLoop
 		JMP valid
 		rookLoop:
-			
+			mathAddCoords ax, bx
+			MOV dx, ax
 	JMP startRookLoop
 		
 

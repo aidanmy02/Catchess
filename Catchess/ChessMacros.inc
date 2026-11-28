@@ -124,6 +124,23 @@ mathAbs MACRO val
 done:
 ENDM
 
+; @ Desc:		adds two DWORD or WORD coords
+mathAddCoords MACRO coord1, coord2
+; @ Params:		WORD | DWORD:	coord1		-	a coord
+;				WORD | DWORD:	coord2		-	a coord
+; @ Result:		WORD | DWORD:	ax | eax	-	added coords
+; @ Result:		Overwrites eax
+	IF TYPE coord1 EQ TYPE DWORD
+		; TODO: implement this
+	ELSE
+		PUSHM < ebx, coord2, coord1 >
+		POPM < ax, bx >
+		ADD al, bl
+		ADD ah, bh
+		POP ebx
+	ENDIF
+ENDM
+
 ; @ Desc:		gives absolute value of the difference between two values
 mathAbsDiff MACRO val1, val2
 ; @ Params:		BYTE | WORD | DWORD		val1	-	a register or memory location
