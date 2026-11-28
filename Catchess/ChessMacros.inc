@@ -76,7 +76,6 @@ ENDM
 deallocLocalStruct MACRO structType:REQ
 ; @ Params:		STRUCT:		structType		-	type of struct to create
 ; @ Result:		VOID
-	PUSH ebx
 	MOV eax, SIZEOF structType	; Make struct size align with 
 	stackAlign eax
 	ADD esp, eax

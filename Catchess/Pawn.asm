@@ -102,9 +102,8 @@ PawnMove PROC
 		CMP al, 1								;
 		JNZ enPassantInvalid					;
 
-		MOV pawnMv.uMsg, MP_ENPASSANT
+		MOV (MOVEMSG PTR [esi]).uMsg, MP_ENPASSANT
 		MOV ax, (MOVEMSG PTR [esi]).curCoord
-		MOV pawnMv.curCoord, ax
 		MOV eax, esi
 		CALL MoveProc
 		deallocLocalStruct MOVEMSG				; deallocate struct

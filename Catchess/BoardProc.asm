@@ -25,6 +25,7 @@ EXTERN TrackedMoveHandler:PROTO
 EXTERN UpdateTrackedMove:PROTO
 EXTERN WndAdapter:PROTO
 EXTERN board:BOARDSTRUCT
+EXTERN moveBoard:BOARDSTRUCT
 .data
 ; BOARDMSG structs
 boardPass BOARDMSG <>
@@ -68,11 +69,17 @@ BoardProc PROC
 			JMP done
 	
 	enPassant:
-		XOR eax, eax			; Set square content to null
-		MOV bpMsg.curPc, al		; 
+		XOR eax, eax			; Set square content on board to null
+		MOV bpMsg.curPc, al		;
 		PUSH ax					;
 		PUSH bpMsg.curCoord
 		PUSH OFFSET board
+		CALL SetSqrContent
+		XOR eax, eax			; Set square content on moveBoard to null
+		MOV bpMsg.curPc, al		; 
+		PUSH ax					;
+		PUSH bpMsg.curCoord
+		PUSH OFFSET moveBoard
 		CALL SetSqrContent
 		MOV bpMsg.mv, MV_OFF
 		JMP updateSqr
