@@ -452,8 +452,17 @@ SetTrackedMove PROC
 		setCastleField:
 			CMP al, 'r'
 			JNZ kingMove
-
+				CMP ah, TM_QSROOK
+				JNZ kingsideRookMove
+					MOV (CASTLESTRUCT PTR [edi]).hasMovedQSRook, TRUE	; Queenside rook moved
+					JMP done
+				kingsideRookMove:
+					MOV (CASTLESTRUCT PTR [edi]).hasMovedKSRook, TRUE	; Kingside rook moved
+					JMP done
 			kingMove:
+				MOV (CASTLESTRUCT PTR [edi]).hasMovedKing, TRUE		; King has moved
+				JMP done
+
 	done:
 	POPM < esi, edi, ebp >
 	RET 4
