@@ -24,6 +24,11 @@ KingMove PROC
 
 	PUSHM < edx, ecx, ebx >
 
+	mathAbsDiff kingMv.curCoord.x, kingMv.prevCoord.x
+	MOV kMvDiff.x, al
+	mathAbsDiff kingMv.curCoord.y, kingMv.prevCoord.y
+	MOV kMvDiff.y, al
+
 	valid:
 		MOV al, TRUE
 		JMP done
