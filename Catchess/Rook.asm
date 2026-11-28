@@ -45,18 +45,14 @@ RookMove PROC
 		JMP rookDest
 	rookLoop:
 		mathAddCoords dx, bx
-		MOV dx, ax
-		isValidSquare ax		; If not valid square, then not valid curCoord, so invalid
-		CMP ax, FALSE			; 
-		JZ invalid				;
-		MOV ax, dx
-		CALL GetSquareContentMv	; If square not empty along path, then invalid
-		CMP al, NULL			;
-		JNZ invalid				;
+		isValidDest rookMv.curCoord, <GetSquareContentMv>,\
+					rookMv.prevPc, <>,\
+					<isDiffColor>, invalid
 	JMP startRookLoop
 
 	rookDest:
-		isValidDest rookMv.curCoord, <GetSquareContentMv>,rookMv.curPc,,\
+		isValidDest rookMv.curCoord, <>,\
+					rookMv.prevPc, rookMv.curPc,\
 					<isDiffColor>, invalid
 		MOV eax, ptrRookMv
 		CALL SetRookTargetMove

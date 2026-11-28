@@ -48,7 +48,8 @@ KnightMove PROC
 		JMP knightDest	; Abs change x = 1 and y = 2
 
 	knightDest:
-		isValidDest knightMv.curCoord, <GetSquareContentMv>, knightMv.prevPc, knightMv.curPc,\
+		isValidDest knightMv.curCoord, <>,\
+					knightMv.prevPc, knightMv.curPc,\
 					<isDiffColor>, invalid
 
 	valid:
