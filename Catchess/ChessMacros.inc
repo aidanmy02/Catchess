@@ -29,8 +29,17 @@ copyStruct MACRO structSize, hSrc, hDest
 	POPM < ecx, esi, edi >
 ENDM
 
-createLocalStruct MACRO structType:REQ, name:REQ
-
+; @ Desc:		Creates a local struct of the specified type with the specified label
+createLocalStruct MACRO structType:REQ
+; @ Params:		STRUCT:		structType		-	type of struct to create
+; @ Result:		DWORD:		eax				-	ptr to struct
+	PUSH ebx
+	MOV eax, SIZEOF structType	; Make struct size align with 
+	stackAlign eax
+	MOV ebx, eax
+	MOV eax, esp
+	SUB esp, ebx
+	POP ebx
 ENDM
 
 ; @ Dest:		Converts a character to lower case
