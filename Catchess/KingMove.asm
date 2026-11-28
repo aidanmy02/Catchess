@@ -16,5 +16,24 @@ EXTERN moveRet:MOVEMSG
 .code
 ; @ Desc:		Determines if a king move is valid
 KingMove PROC
+; @ Params:		DWORD:	eax		-	ptr to a MOVEMSG
+; @ Return:		BYTE:	al		-	true if valid move, else false
+	LOCAL kingMv:MOVEMSG, ptrKingMv:DWORD, kMvDiff:BOARDCOORD
+	copyLocal SIZEOF MOVEMSG, eax, kingMv
+	MOV ptrKingMv, eax
+
+	PUSHM < edx, ecx, ebx >
+
+	valid:
+		MOV al, TRUE
+		JMP done
+
+	invalid:
+		MOV al, FALSE
+		JMP done
+
+	done:
+	POPM < ebx, ecx, edx >
+	RET
 KingMove ENDP
 END
