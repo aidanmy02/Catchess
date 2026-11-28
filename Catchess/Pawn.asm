@@ -85,9 +85,14 @@ PawnMove PROC
 		MOV esi, eax
 		copyStruct SIZEOF MOVEMSG, OFFSET moveRet, esi	; Copy fwd2 tracked info into local variable
 		
-		CMP (MOVEMSG PTR [esi]).curCoord, FALSE			; If last was not fwd2, invalid
+		CMP (MOVEMSG PTR [esi]).uMsg, FALSE				; If last was not fwd2, invalid
 		JZ enPassantInvalid								;
 		
+		MOV al, (MOVEMSG PTR [esi]).curPc	; If fwd 2 pawn is not opposite color pawn of moving pawn,
+		charToggle al						;	then invalid
+		CMP al, pawnMv.prevPc				;
+		JNZ enPassantInvalid				;
+
 		MOV ax, (MOVEMSG PTR [esi]).curCoord	; Get coord of fwd2 move
 		CMP ah, pawnMv.prevCoord.y				; If prevCoord rank not same as fwd2 move, then invalid
 		JNZ enPassantInvalid					;
@@ -100,9 +105,9 @@ PawnMove PROC
 		MOV pawnMv.uMsg, MP_ENPASSANT
 		MOV ax, (MOVEMSG PTR [esi]).curCoord
 		MOV pawnMv.curCoord, ax
-		deallocLocalStruct MOVEMSG				; deallocate struct
-		MOV eax, ptrPawnMv
+		MOV eax, esi
 		CALL MoveProc
+		deallocLocalStruct MOVEMSG				; deallocate struct
 		JMP valid
 
 	valid:

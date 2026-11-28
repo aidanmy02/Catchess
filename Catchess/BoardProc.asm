@@ -69,7 +69,7 @@ BoardProc PROC
 	
 	enPassant:
 		XOR eax, eax			; Set square content to null
-		MOV bpMsg.curPc, al		;
+		MOV bpMsg.curPc, al		; 
 		PUSH ax					;
 		PUSH bpMsg.curCoord
 		PUSH OFFSET board

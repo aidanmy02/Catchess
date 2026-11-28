@@ -424,6 +424,8 @@ SetTrackedMove PROC
 	setFwd2:
 		copyStruct SIZEOF BOARDMSG, ptrSetTrackMv, OFFSET lastFwd2
 		MOV lastFwd2.uMsg, TRUE
+		MOV al, lastFwd2.prevPc		; Set update curPiece to match board
+		MOV lastFwd2.curPc, al		;
 		JMP done
 
 	done:
@@ -457,7 +459,7 @@ SetSqrContent PROC
 
 	POPM < ebx, edx, esi >
 	POP ebp
-	RET
+	RET 8
 SetSqrContent ENDP
 
 ; @ Desc:		Returns info about a tracked move
