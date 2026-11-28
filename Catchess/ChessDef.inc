@@ -24,3 +24,6 @@ MV_CHECK		EQU 2
 MV_CHECKMATE	EQU 3
 BP_MOVE			EQU 3
 MP_MOVE			EQU 0
+
+; Tracked move codes
+TM_FWD2			EQU 0
