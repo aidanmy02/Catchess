@@ -12,6 +12,7 @@ PUBLIC prevHL
 PUBLIC isWhiteMove
 PUBLIC GetSqrContent
 PUBLIC SetMove
+PUBLIC SetTrackedMove
 PUBLIC isWhitePiece
 PUBLIC OldBoardProc
 PUBLIC GetMove
@@ -401,6 +402,17 @@ SetMove PROC
 
 	RET
 SetMove ENDP
+
+; @ Desc:		Determines which tracked move needs to be set and performs track
+SetTrackedMove PROC
+; @ Params:		DWORD:	eax		-	ptr to a BOARDMSG
+; @ Return:		VOID
+	LOCAL setTrackMv:BOARDMSG, ptrSetTrackMv
+	copyLocal SIZEOF BOARDMSG, eax, setTrackMv
+	MOV ptrSetTrackMv, eax
+
+	RET
+SetTrackedMove ENDP
 
 ; @ Desc:		Sets the value at the specified board coordinate to the provided piece code
 SetSqrContent PROC

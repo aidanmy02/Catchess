@@ -18,6 +18,7 @@ EXTERN GetMove:PROTO
 EXTERN GetSqrContent:PROTO
 EXTERN MoveAdapter:PROTO
 EXTERN SetMove:PROTO
+EXTERN SetTrackedMove:PROTO
 EXTERN WndAdapter:PROTO
 EXTERN board:BOARDSTRUCT
 .data
@@ -46,10 +47,15 @@ BoardProc PROC
 		CALL GetMove
 		TEST al, TRUE				; If not move, no update to board
 		JZ done
-			MOV eax, ptrBpMsg
+		TEST ah, TRUE				; If tracked move, call SetTrackedMove
 			CALL SetMove
-		JMP done
-
+			MOV eax, ptrBpMsg		; 
+			CALL SetTrackedMove		;
+		setMv:
+			MOV eax, ptrBpMsg		; Set move
+			CALL SetMove			;
+			JMP done
+			
 	updateSqr:
 		MOV bpMsg.uMsg, WM_PAINTSQR
 		MOVZX eax, bpMsg.curCoord
