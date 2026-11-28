@@ -42,6 +42,15 @@ MoveProc PROC
 	JZ mv
 	CMP mvMsg.uMsg, MP_TRACKEDMOVE
 	JZ trackedMv
+	CMP mvMsg.uMsg, MP_ENPASSANT
+	JZ enPassant
+
+	enPassant:
+		MOV mvMsg.uMsg, BP_ENPASSANT
+		copyStruct SIZEOF MOVEMSG, ptrMvMsg, OFFSET movePass
+		MOV al, ADAPT_MOVEMSG
+		CALL BoardAdapter
+		JMP done
 
 	mv:
 		MOV eax, ptrMvMsg

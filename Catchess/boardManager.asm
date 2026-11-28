@@ -12,6 +12,7 @@ PUBLIC prevHL
 PUBLIC isWhiteMove
 PUBLIC GetSqrContent
 PUBLIC SetMove
+PUBLIC SetSqrContent
 PUBLIC SetTrackedMove
 PUBLIC isWhitePiece
 PUBLIC OldBoardProc

@@ -19,6 +19,7 @@ EXTERN GetMove:PROTO
 EXTERN GetSqrContent:PROTO
 EXTERN MoveAdapter:PROTO
 EXTERN SetMove:PROTO
+EXTERN SetSqrContent:PROTO
 EXTERN SetTrackedMove:PROTO
 EXTERN TrackedMoveHandler:PROTO
 EXTERN UpdateTrackedMove:PROTO
@@ -47,6 +48,8 @@ BoardProc PROC
 	JZ updateSqr
 	CMP bpMsg.uMsg, BP_TRACKEDMOVE
 	JZ trackedMv
+	CMP bpMsg.uMsg, BP_ENPASSANT
+	JZ enPassant
 	JMP done
 
 	checkMv:
@@ -64,6 +67,10 @@ BoardProc PROC
 			CALL SetMove			;
 			JMP done
 	
+	enPassant:
+		
+		JMP updateSqr
+
 	trackedMv:
 		MOV eax, ptrBpMsg
 		CALL TrackedMoveHandler
