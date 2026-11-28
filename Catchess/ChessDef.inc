@@ -26,6 +26,6 @@ BP_MOVE			EQU 3
 MP_MOVE			EQU 0
 
 ; Tracked move codes
-TM_QSROOK		EQU		0	; Queenside rook moved
-TM_KSROOK		EQU		1	; Kingside rook moved
-TM_FWD2			EQU		2	; Pawn moved forward 2
+TM_FWD2			EQU		0	; Pawn moved forward 2
+TM_QSROOK		EQU		1	; Queenside rook moved
+TM_KSROOK		EQU		2	; Kingside rook moved

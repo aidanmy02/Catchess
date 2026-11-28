@@ -87,10 +87,24 @@ SetRookTargetMove PROC
 ; @ Params:		DWORD:	eax		-	ptr to a MOVEMSG
 ; @ Return:		BYTE:	ah		-	target move code
 	PUSH esi
+	MOV esi, eax
+	MOV ax, (MOVEMSG PTR [esi]).prevCoord
+
+	jmpIfBlack (MOVEMSG PTR [esi]).prevPc, blackRook 
+		
+	blackRook:
 
 	qsRook:
 		MOV ah, TM_QSROOK
 		JMP done
+
+	ksRook:
+		MOV ah, TM_KSROOK
+		JMP done
+
+	notTargeted:
+		MOV ah, NULL
+
 	done:
 	POP esi
 	RET
