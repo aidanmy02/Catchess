@@ -155,6 +155,7 @@
     <MASM Include="BoardProc.asm" />
     <MASM Include="CheckAdapter.asm" />
     <MASM Include="CheckProc.asm" />
+    <MASM Include="CheckUtil.asm" />
     <MASM Include="ErrorHandler.asm" />
     <MASM Include="HeapHandler.asm" />
     <MASM Include="Init.asm" />
