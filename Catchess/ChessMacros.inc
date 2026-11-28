@@ -130,6 +130,22 @@ getRInc MACRO dCoord
 done:
 ENDM
 
+; @ Desc:		Determines if a pc signifies an empty square (is NULL)
+isEmptySqr MACRO pc:REQ
+; @ Params:		BYTE:	pc			-	a piece code
+; @ Result:		BYTE:	al			-	TRUE if pc is NULL, else false
+; @ Comments:	Overwrites al
+	LOCAL notEmpty, done
+	CMP pc, NULL
+	JNZ notEmpty
+		MOV al, TRUE
+		JMP done
+	notEmpty:
+		MOV al, FALSE
+
+done:
+ENDM
+
 ; @ Desc:		Determines if a sqr is a valid based on coord and params
 isValidDest MACRO bc:REQ, sqrCont:REQ, pc, mCmp:REQ, lbl:REQ
 ; @ Params:		WORD:	bc			-	board coord
