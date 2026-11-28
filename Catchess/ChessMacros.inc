@@ -57,31 +57,35 @@ getBInc MACRO dCoord
 	PUSHM < dCoord, dCoord >	; one push for move, one for save
 	POP ax
 
-	mathAbsDiff al, ah	; If absolute value of x and y diff not the same, then invalid
-	CMP al, NULL		;
-	JZ setInc			;
-	POP ax				; Pop dCoord to realign stack
-	MOV al, FALSE		; Invalid move
-	JMP done
+	mathAbs al			; If diff of absolute values of x and y not the same, then invalid
+	mathAbs ah			;
+	CMP al, NULL		; If (al and ah not equal) or (al or ah) NULL, invalid
+	JZ invalid			;
+		CMP al, ah		;
+		JZ setInc		;
+	invalid:
+		POP ax				; Pop dCoord to realign stack
+		MOV al, FALSE		; Invalid move
+		JMP done
 
 	setInc:
 		POP ax			; If x change is positive, set a forward increment
 		CMP al, NULL	;
 		JNL setFW		;
 			CMP ah, NULL
-			JNL setBWP
-				MOV al, BNEG
+			JNG setBWP
+				MOV ax, BNEG
 				JMP done
 			setBWP:
-				MOV al, BPOS
+				MOV ax, BPOS
 				JMP done
 		setFW:
 			CMP ah, NULL
 			JNL setFWP
-				MOV al, FNEG
+				MOV ax, FNEG
 				JMP done
 			setFWP:
-				MOV al, FPOS
+				MOV ax, FPOS
 				JMP done
 
 done:
