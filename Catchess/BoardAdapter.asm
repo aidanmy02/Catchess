@@ -85,4 +85,15 @@ MoveToBoard PROC
 	RET
 MoveToBoard ENDP
 
+; @ Desc:		Handles return values for select BP codes
+ReturnHandler PROC
+; @ Params:		DWORD:	eax		-	value specified by uMsg in input param
+; @ Return:		DWORD:	eax		-	value specified by uMsg in input param
+; @ Cases:		BP_TRACKEDMOVE:	
+;					@ Params	-	ptr to a BOARDMSG
+;					@ Return	-	ptr to a MOVEMSG
+
+	RET
+ReturnHandler ENDP
+
 END

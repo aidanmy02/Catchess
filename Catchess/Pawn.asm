@@ -1,4 +1,5 @@
 INCLUDE Config.inc
+INCLUDE Chess.inc
 INCLUDE ChessDef.inc
 INCLUDE ChessMacros.inc
 INCLUDE ChessStructs.inc
@@ -6,6 +7,7 @@ INCLUDE MoveMacros.inc
 INCLUDE MoveStructs.inc
 
 EXTERN GetSquareContentMv:PROTO
+EXTERN MoveProc:PROTO
 
 EXTERN moveBoard:BOARDSTRUCT
 
@@ -72,10 +74,13 @@ PawnMove PROC
 		CMP pMvDiff.x, 1			; If moves further than 1 file, invalid
 		JNZ invalid					;
 		CMP pawnMv.curPc, NULL		; If dest square is empty, check for enPassant
-		JNZ enPassant				;
+		JZ enPassant				;
 		JMP valid
 	
 	enPassant:
+		MOV pawnMv.uMsg, MP_TRACKEDMOVE
+		MOV eax, ptrPawnMv
+		CALL MoveProc
 		
 
 	valid:

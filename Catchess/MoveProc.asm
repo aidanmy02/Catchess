@@ -41,6 +41,7 @@ MoveProc PROC
 		JMP done
 
 	trackedMv:
+		MOV mvMsg.uMsg, BP_TRACKEDMOVE
 		copyStruct SIZEOF MOVEMSG, ptrMvMsg, OFFSET movePass
 		MOV al, ADAPT_MOVEMSG
 		CALL BoardAdapter
