@@ -65,12 +65,22 @@ PawnMove PROC
 			CALL GetSquareContentMv
 			CMP al, NULL				; If square not empty, invalid
 			JNZ invalid					;
+			MOV ah, TRUE
 			JMP valid
 
 	capture:
-
+		CMP pMvDiff.x, 1			; If moves further than 1 file, invalid
+		JNZ invalid					;
+		CMP pawnMv.curPc, NULL		; If dest square is empty, check for enPassant
+		JNZ enPassant				;
+		JMP valid
+	
+	enPassant:
+		
 
 	valid:
+		MOV ah, FALSE
+	validFwd2:
 		MOV al, TRUE
 		JMP done
 

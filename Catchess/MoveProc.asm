@@ -21,6 +21,7 @@ moveBoard	BOARDSTRUCT		<>		; Mirrors the board in BoardPrco
 MoveProc PROC
 ; @ Params:		DWORD:	eax		-	ptr to a MOVEMSG struct
 ; @ Return:		BYTE:	al		-	TRUE if move is valid, else FALSE
+; @ Return:		BYTE:	ah		-	TRUE if special case, else FALSE
 	LOCAL mvMsg:MOVEMSG, ptrMvMsg:DWORD
 	copyLocal SIZEOF MOVEMSG, eax, mvMsg
 	MOV ptrMvMsg, eax
