@@ -91,8 +91,21 @@ SetRookTargetMove PROC
 	MOV ax, (MOVEMSG PTR [esi]).prevCoord
 
 	jmpIfBlack (MOVEMSG PTR [esi]).prevPc, blackRook 
-		
+		CMP ah, 1			; If white and not first rank, already moved
+		JNZ notTargeted		;
+		CMP al, 1			; If white and first rank and a file, white queenside rook move
+		JZ qsRook			;
+		CMP al, NUM_COLS	; If white and first rank and h file, white kingside rook move
+		JZ ksRook
+		JMP notTargeted		; already moved
 	blackRook:
+		CMP ah, NUM_ROWS	; If black and not eighth rank, already moved
+		JNZ notTargeted		;
+		CMP al, 1			; If black and eighth rank and a file, black queenside rook move
+		JZ qsRook			;
+		CMP al, NUM_COLS	; If black and eighth rank and h file, black kingside rook move
+		JZ ksRook			;
+		JMP notTargeted		; already moved
 
 	qsRook:
 		MOV ah, TM_QSROOK
