@@ -41,3 +41,22 @@ getRInc MACRO dCoord
 
 done:
 ENDM
+
+; @ Desc:		Determines if a board coord is a valid square
+isValidSquare bc
+; @ Param:		DWORD:	bc	-	board coord
+; @ Result:		DOWRD:	bc	-	BOOL - TRUE if valid square, else false
+	LOCAL valid, invalid, done
+	CMP al, NULL
+	JNA invalid
+
+	invalid:
+		MOV bc, FALSE
+		JMP done
+
+	valid:
+		MOV bc, TRUE
+		JMP done
+
+done:
+ENDM
