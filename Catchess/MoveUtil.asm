@@ -11,6 +11,7 @@ PUBLIC MoveCheck
 EXTERN BishopMove:PROTO
 EXTERN PawnMove:PROTO
 EXTERN RookMove:PROTO
+EXTERN QueenMove:PROTO
 
 EXTERN GetSqrContent:PROTO
 
@@ -35,6 +36,8 @@ MoveCheck PROC
 	JZ pawnMv
 	CMP al, 'r'
 	JZ rookMv
+	CMP al, 'q'
+	JZ queenMv
 	MOV al, FALSE
 	JMP done
 
@@ -51,6 +54,11 @@ MoveCheck PROC
 	rookMv:
 		MOV eax, ptrMvCheck
 		CALL RookMove
+		JMP done
+
+	queenMv:
+		MOV eax, ptrMvCheck
+		CALL QueenMove
 		JMP done
 
 	done:
