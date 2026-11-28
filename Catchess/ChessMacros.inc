@@ -33,13 +33,10 @@ ENDM
 allocLocalStruct MACRO structType:REQ
 ; @ Params:		STRUCT:		structType		-	type of struct to create
 ; @ Result:		DWORD:		eax				-	ptr to struct
-	PUSH ebx
 	MOV eax, SIZEOF structType	; Make struct size align with 
 	stackAlign eax
-	MOV ebx, eax
+	SUB esp, eax
 	MOV eax, esp
-	SUB esp, ebx
-	POP ebx
 ENDM
 
 ; @ Dest:		Converts a character to lower case
@@ -195,6 +192,7 @@ stackAlign MACRO val
 ; @ Params:		DWORD:	val		-	a value
 ; @ Result:		DWORD:	eax		-	val rounded up to nearest multiple of 4
 ; @ Comments:	If parameter is eax register, it is mutated to new val
+	LOCAL done
 	IF TYPE val EQ TYPE DWORD
 		MOV eax, val
 	ELSE
@@ -206,6 +204,7 @@ stackAlign MACRO val
 		ADD eax, 100h	; Add 4
 done:
 ENDM
+
 ; @ Desc:		Scans a string for a specific character
 strScan MACRO	src, c
 ; @ Params:		DWORD:	src		-	offset of the string; must be a register or memory location

@@ -162,6 +162,7 @@
     <MASM Include="MoveUtil.asm" />
     <MASM Include="Pawn.asm" />
     <MASM Include="WndProc.asm" />
+    <None Include="BoardMacros.inc" />
     <None Include="ChessMacros.inc">
       <FileType>Document</FileType>
     </None>

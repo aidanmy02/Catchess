@@ -6,6 +6,7 @@ INCLUDE ChessStructs.inc
 INCLUDE ChessMacros.inc
 INCLUDE Board.inc
 INCLUDE BoardDef.inc
+INCLUDE BoardMacros.inc
 INCLUDE BoardStructs.inc
 
 ; Procedures
@@ -64,6 +65,7 @@ BoardProc PROC
 	trackedMv:
 		MOV eax, ptrBpMsg
 		CALL GetTrackedMoveCode
+		tmLocalAlloc al
 		JMP done
 
 	updateSqr:
