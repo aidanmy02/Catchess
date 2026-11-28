@@ -45,6 +45,7 @@ RookMove PROC
 		JMP rookDest
 	rookLoop:
 		mathAddCoords dx, bx
+		MOV dx, ax
 		isValidDest dx, <GetSquareContentMv>,\
 					<>, <>,\
 					<isEmptySqr>, invalid

@@ -42,6 +42,7 @@ BishopMove PROC
 		JMP bishopDest
 	bishopLoop:
 		mathAddCoords dx, bx
+		MOV dx, ax
 		isValidDest dx, <GetSquareContentMv>,\
 					<>, <>,\
 					<isEmptySqr>, invalid
