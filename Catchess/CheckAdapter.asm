@@ -14,6 +14,7 @@ INCLUDE Macros.inc
 PUBLIC CheckAdapter
 
 EXTERN boardPass:BOARDMSG
+EXTERN checkPass:CHECKMSG
 
 .code
 ; @ Dest:		Converts data to a compatible format and passes it to CheckProc
@@ -32,9 +33,26 @@ CheckAdapter PROC
 		MOV esi, eax
 		passedMsg EQU (BOARDMSG PTR [esi])
 		copyStruct SIZEOF BOARDMSG, OFFSET boardPass, esi
+		LEA eax, checkBuf			; Push CHECKMSG param
+		MOV ptrCheckBuf, eax		;
+		PUSH ptrCheckBuf			;
+		PUSH esi					; Push BOARDMSG param
+		CALL BoardToCheck
+		deallocLocalStruct BOARDMSG
+		JMP done
 
 	done:
 	POP esi
 	RET
 CheckAdapter ENDP
+
+; @ Desc:		Handles message conversion for BOARDMSG to CHECKMSG
+BoardToCheck PROC
+; @ Params:		PTR:	[ebp + 8]	-	ptr to BOARDMSG buffer
+;				PTR:	[ebp + 12]	-	ptr to CHECKMSG buffer
+; @ Return:		VOID
+
+	RET
+BoardToCheck ENDP
+
 END

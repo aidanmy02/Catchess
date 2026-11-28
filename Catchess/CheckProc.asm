@@ -8,6 +8,8 @@ INCLUDE Macros.inc
 
 PUBLIC CheckProc
 
+PUBLIC checkPass
+
 .data
 checkBoard		BOARDSTRUCT		<>		; Mirrors the board in BoardProc
 
