@@ -46,9 +46,9 @@ BoardProc PROC
 		MOV eax, ptrBpMsg
 		CALL GetMove
 		TEST al, TRUE				; If not move, no update to board
-		JZ done
+		JZ done						;
 		TEST ah, TRUE				; If tracked move, call SetTrackedMove
-			CALL SetMove
+		JZ setMv					;
 			MOV eax, ptrBpMsg		; 
 			CALL SetTrackedMove		;
 		setMv:

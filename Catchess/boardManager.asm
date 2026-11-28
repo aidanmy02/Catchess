@@ -37,6 +37,7 @@ curHL MOVESTRUCT <>
 prevHL MOVESTRUCT <,<NULL,NULL>,,>
 
 isWhiteMove BYTE TRUE		; BOOL: Game starts with white move
+lastFwd2	BYTE	FALSE	; BOOL:	If last move was pawn move fwd2, then TRUE
 
 .code
 OldBoardProc PROC
@@ -411,6 +412,17 @@ SetTrackedMove PROC
 	copyLocal SIZEOF BOARDMSG, eax, setTrackMv
 	MOV ptrSetTrackMv, eax
 
+	MOV al, setTrackMv.prevPc
+	charToLower al
+	
+	CMP al, 'p'
+	JZ setFwd2
+
+	setFwd2:
+		MOV lastFwd2, TRUE
+		JMP done
+
+	done:
 	RET
 SetTrackedMove ENDP
 
@@ -443,5 +455,14 @@ SetSqrContent PROC
 	POP ebp
 	RET
 SetSqrContent ENDP
+
+; @ Desc:		Updates tracked move variables that are updated after each move
+UpdateTrackedMove PROC
+; @ Params:		NONE
+; @ Return:		VOID
+	MOV lastFwd2, FALSE		; Set fwd2 to false; updated to again if was fwd2
+
+	RET
+UpdateTrackedMove ENDP
 
 END
