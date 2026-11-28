@@ -15,6 +15,21 @@ EXTERN GetSqrContent:PROTO
 .code
 ; @ Desc:		Calls the check checking procedure for a piece
 CheckCheck PROC
+; @ Params:		PTR:	eax		-	ptr to a CHECKMSG struct
+; @ Return:		BYTE:	al		-	check code
+	LOCAL cMsg:CHECKMSG, ptrCMsg:DWORD
+	copyLocal SIZEOF CHECKMSG, eax, cMsg
+	MOV ptrCMsg, eax
+
+	bCheck:
+	kCheck:
+	nCheck:
+	pCheck:
+	rCheck:
+	qCheck:
+
+	POP ebp
 	RET
 CheckCheck ENDP
+
 END
