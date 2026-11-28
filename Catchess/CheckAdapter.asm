@@ -39,7 +39,7 @@ CheckAdapter PROC
 		PUSH esi					; Push BOARDMSG param
 		CALL BoardToCheck
 		deallocLocalStruct BOARDMSG
-		JMP done
+	JMP done
 
 	done:
 	POP esi
@@ -51,8 +51,20 @@ BoardToCheck PROC
 ; @ Params:		PTR:	[ebp + 8]	-	ptr to BOARDMSG buffer
 ;				PTR:	[ebp + 12]	-	ptr to CHECKMSG buffer
 ; @ Return:		VOID
+	PUSH ebp
+	MOV ebp, esp
 
-	RET
+	bBufPtr EQU DWORD PTR [ebp + 8]
+	bBuf	EQU (BOARDMSG PTR bBufPtr)
+	cBufPtr EQU DWORD PTR [ebp + 12]
+	cBuf	EQU (BOARDMSG PTR cBufPtr)
+	
+	copyStruct SIZEOF BOARDMSG, bBufPtr, cBufPtr
+
+	copyStruct SIZEOF CHECKMSG, cBufPtr, OFFSET checkPass
+
+	POP ebp
+	RET 8
 BoardToCheck ENDP
 
 END
