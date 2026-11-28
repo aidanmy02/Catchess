@@ -8,3 +8,10 @@ BOARDSTRUCT STRUCT
 	_g BYTE WKNIGHT,WPAWN,	0,	0,	0,	0,	BPAWN,	BKNIGHT
 	_h BYTE WROOK,	WPAWN,	0,	0,	0,	0,	BPAWN,	BROOK
 BOARDSTRUCT ENDS
+
+CASTLE STRUCT
+	hasMovedKing	BYTE	?	; BOOL: TRUE if king has moved
+	isChecked		BYTE	?	; BOOL: TRUE if king is in check (used for message passing)
+	hasMovedQSRook	BYTE	?	; BOOL:	TRUE if queenside rook has moved
+	hasMovedKSRook	BYTE	?	; BOOL: TRUE if kingside rook has moved
+CASTLE ENDS

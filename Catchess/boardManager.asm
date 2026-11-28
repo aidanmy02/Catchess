@@ -418,6 +418,8 @@ SetTrackedMove PROC
 	MOV al, setTrackMv.prevPc
 	charToLower al
 	
+	CMP al, 'r'
+	JZ setRookMv
 	CMP al, 'p'
 	JZ setFwd2
 
@@ -427,6 +429,10 @@ SetTrackedMove PROC
 		MOV al, lastFwd2.prevPc		; Set update curPiece to match board
 		MOV lastFwd2.curPc, al		;
 		JMP done
+
+	setRookMv:
+		CMP ah, NULL
+		JZ done
 
 	done:
 	RET
