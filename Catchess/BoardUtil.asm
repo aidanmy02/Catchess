@@ -418,12 +418,15 @@ SetTrackedMove PROC
 	LOCAL setTrackMv:BOARDMSG, ptrSetTrackMv
 	copyLocal SIZEOF BOARDMSG, eax, setTrackMv
 	MOV ptrSetTrackMv, eax
+	PUSH esi
 
 	MOV al, setTrackMv.prevPc
 	charToLower al
 	
 	CMP al, 'r'
-	JZ setRookMv
+	JZ setCastle
+	CMP al, 'k'
+	JZ setCastle
 	CMP al, 'p'
 	JZ setFwd2
 
@@ -434,14 +437,18 @@ SetTrackedMove PROC
 		MOV lastFwd2.curPc, al		;
 		JMP done
 
-	setRookMv:
+	setCastle:
 		CMP ah, NULL
 		JZ done
 		jmpIfBlack setTrackMv.prevPc, blackRook
-
+			MOV esi, OFFSET wCastle
+			JMP setCastleField
 		blackRook:
+			MOV esi, OFFSET bCastle
+		setCastleField:
 
 	done:
+	POP esi
 	RET
 SetTrackedMove ENDP
 
