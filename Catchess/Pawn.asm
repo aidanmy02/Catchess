@@ -27,22 +27,22 @@ PawnMove PROC
 	mathAbsDiff pawnMv.curCoord.y, pawnMv.prevCoord.y
 	MOV pMvDiff.y, al
 
-	CMP pMvDiff.x, NULL		; If move goes outside of column of prev, check for capture
-	JNZ capture				;
-
-	CMP pawnMv.curPc, NULL		; If dest square not empty, invalid
-	JNZ invalid					;
 	CMP pMvDiff.y, 1			; If move goes further than forward, check if forward 2 is valid
 	JNZ fwd2					;
 	MOV al, pawnMv.prevCoord.y
-	jmpIfBlack pawnMv.prevPc, blackPawn
+	jmpIfBlack pawnMv.prevPc, blackFwd1
 		CMP al, pawnMv.curCoord.y	; If moving in negative y direction (backwards), invalid
 		JNB invalid					;
-		JMP valid					; valid fwd1 move
-	blackPawn:						
+		JMP	fwd1					; valid fwd1 move
+	blackFwd1:						
 		CMP al, pawnMv.curCoord.y	; If moving in positive y direction (backwards), invalid
 		JNA invalid					;
-		JMP valid					; valid fwd1 move
+	fwd1:
+		CMP pMvDiff.x, NULL		; If move goes outside of column of prev, check for capture
+		JNZ capture				;
+		CMP pawnMv.curPc, NULL	; If dest square not empty, invalid
+		JNZ invalid				;
+		JMP valid				; valid fwd1 move
 
 	fwd2:
 		CMP pMvDiff.y, 2		; If not fwd2, then invalid
@@ -62,7 +62,9 @@ PawnMove PROC
 			CMP al, NULL				; If square not empty, invalid
 			JNZ invalid					;
 			JMP valid
+
 	capture:
+
 
 	valid:
 		MOV al, TRUE
