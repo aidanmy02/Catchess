@@ -15,6 +15,26 @@ EXTERN MoveProc:PROTO
 EXTERN moveBoard:BOARDSTRUCT
 EXTERN moveRet:MOVEMSG
 .code
+; @ Desc:		Determines if a bishop move is valid
 BishopMove PROC
+; @ Params:		DWORD:	eax		-	ptr to a MOVEMSG
+; @ Return:		BYTE:	al		-	true if valid move, else false
+	LOCAL rookMv:MOVEMSG, ptrRookMv:DWORD, rMvDiff:BOARDCOORD
+	copyLocal SIZEOF MOVEMSG, eax, rookMv
+	MOV ptrRookMv, eax
+
+	valid:
+		MOV al, TRUE
+		JMP done
+
+	invalid:
+		MOV al, FALSE
+		JMP done
+
+	PUSHM < edx, ecx, ebx >
+
+	done:
+	POPM < ebx, ecx, edx >
+	RET
 BishopMove ENDP
 END
