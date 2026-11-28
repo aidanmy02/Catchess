@@ -6,6 +6,21 @@ jmpIfBlack MACRO pc, lbl
 	JNB lbl
 ENDM
 
+; @ Desc:		Determines if two pieces are different colors
+isDiffColor MACRO pc1, pc2
+; @ Params:		BYTE:	pc1		-	piece code
+;				BYTE:	pc1		-	piece code
+; @ Result:		BYTE:	al		-	TRUE if different colors, else FALSE
+	LOCAL same, diff, done
+
+	same:
+		MOV al, FALSE
+		JMP done
+	diff:
+		MOV al, TRUE
+		JMP done
+done:
+ENDM
 ; @ Desc:		Gets the correct increment based on the rook movement and diff coord
 getRInc MACRO dCoord
 ; @ Params:		WORD:	dCoord		-	diff between destination and source square

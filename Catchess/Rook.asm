@@ -24,7 +24,7 @@ RookMove PROC
 	copyLocal SIZEOF MOVEMSG, eax, rookMv
 	MOV ptrRookMv, eax
 
-	PUSHM < ecx, ebx >
+	PUSHM < edx, ecx, ebx >
 
 	mathDiff rookMv.curCoord.x, rookMv.prevCoord.x
 	MOV rMvDiff.x, al
