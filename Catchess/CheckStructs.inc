@@ -1,7 +1,7 @@
 CHECKMSG STRUCT
 	uMsg DWORD ?
-	curCoord	BOARDCOORD	<>
 	prevCoord	BOARDCOORD	<>
+	curCoord	BOARDCOORD	<>
 	pc			BYTE		?	; piece that moved
 	cStatus		BYTE		?	; check code
 	isWhiteMv	BYTE		?	; check code

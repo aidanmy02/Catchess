@@ -5,9 +5,9 @@ BOARDCOORD ENDS
 
 MOVEMSG STRUCT
 	uMsg		DWORD		?
-	curCoord	BOARDCOORD	<>
 	prevCoord	BOARDCOORD	<>
-	curPc		BYTE		?
+	curCoord	BOARDCOORD	<>
 	prevPc		BYTE		?
+	curPc		BYTE		?
 	isWhiteMv	BYTE		?		; Boolean
 MOVEMSG ENDS
