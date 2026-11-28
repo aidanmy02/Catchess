@@ -27,6 +27,21 @@ RookMove PROC
 	mathDiff rookMv.curCoord.y, rookMv.prevCoord.y
 	MOV rMvDiff.y, al
 
+	CMP rMvDiff.x, NULL		; If no vertical change, check vertical move
+	JZ setVertical			;
+	CMP rMvDiff.y, NULL		; If vertical and horizonal movement, then invalid
+	JNZ invalid				;
+
+	setVertical:
+
+	startRookLoop:
+		LOOP rookLoop
+		JMP valid
+		rookLoop:
+
+	JMP startRookLoop
+		
+
 	valid:
 		MOV al, TRUE
 		JMP done
