@@ -132,14 +132,29 @@ ENDM
 
 ; @ Desc:		Determines if a sqr is a valid based on coord and params
 isValidDest MACRO bc:REQ, sqrCont:REQ, pc:REQ, mCmp:REQ, lbl:REQ
-; @ Params:		DWORD:	bc			-	board coord
+; @ Params:		WORD:	bc			-	board coord
 ;				PROC:	sqrCont		-	a procedure to call to get square content
 ;				BYTE:	pc			-	piece code to compare to
 ;				MACRO:	mCmp		-	comparison macro for pieces
-;				LABEL:	lbl			-	label to jump to if mCmp returns false
+;				LABEL:	lbl			-	label to jump to if isValidSquare or mCmp returns false
 ; @ Result:		If invalid, jumps to label
-; @ Comments:	mCmp must be a macro that takes two pieces and returns true or false
-
+; @ Comments:	Overwrites eax
+;				mCmp must be a macro that takes two pieces and returns true or false
+	LOCAL cleanStack
+	PUSHM < bc, bc >	
+	POP ax
+	isValidSquare ax
+	CMP ax, FALSE
+	JZ cleanStack
+		POP ax
+		CALL sqrCont
+		mCmp al, pc
+		CMP al, TRUE
+		JNZ lbl
+		JMP done
+	cleanStack:
+		POP ax
+		JMP lbl
 ENDM
 
 ; @ Desc:		Determines if a board coord is a valid square
