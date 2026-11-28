@@ -24,6 +24,7 @@ getRInc MACRO dCoord
 	JMP done
 		
 	setV:
+		MOV al, ah
 		CMP al, NULL
 		JG setVI
 			MOV dCoord, VNEG
@@ -32,7 +33,6 @@ getRInc MACRO dCoord
 			MOV dCoord, VPOS
 			JMP done
 	setH:
-		MOV al, ah
 		CMP al, NULL
 		JG setHI
 			MOV dCoord, HNEG

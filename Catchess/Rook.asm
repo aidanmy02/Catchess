@@ -3,6 +3,7 @@ INCLUDE Chess.inc
 INCLUDE ChessDef.inc
 INCLUDE ChessMacros.inc
 INCLUDE ChessStructs.inc
+INCLUDE BoardDef.inc
 INCLUDE MoveDef.inc
 INCLUDE MoveMacros.inc
 INCLUDE MoveStructs.inc
@@ -36,15 +37,22 @@ RookMove PROC
 
 	MOVZX ebx, rMvDiff	; Increment to use
 	MOVZX ecx, al		; Diff in movement from getRInc
+	MOVZX edx, rookMv.prevCoord
 
 	startRookLoop:
 		LOOP rookLoop
 		JMP valid
-		rookLoop:
-			mathAddCoords ax, bx
-			MOV dx, ax
+	rookLoop:
+		mathAddCoords dx, bx
+		MOV ax, dx
+		isValidSquare ax		; If not valid square, then not valid curCoord, so invalid
+		CMP ax, FALSE			; 
+		JZ invalid				;
+		MOV ax, dx
+		CALL GetSquareContentMv	; If square not empty along path, then invalid
+		CMP al, NULL			;
+		JNZ invalid				;
 	JMP startRookLoop
-		
 
 	valid:
 		MOV al, TRUE
@@ -55,7 +63,7 @@ RookMove PROC
 		JMP done
 
 	done:
-	POPM < ebx, ecx >
+	POPM < ebx, ecx, edx >
 	RET
 RookMove ENDP
 
