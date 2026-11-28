@@ -1,7 +1,24 @@
 ; @ Desc:		Jumps to the label specified by the parameter if a piece is black
 jmpIfBlack MACRO pc, lbl
 ; @ Params:		BYTE | WORD | DWORD:	pc	-	a register or memory location containing a piece code
-; @ Restult:	Jumps to label if piece is black
+; @ Result:	Jumps to label if piece is black
 	CMP pc, 'a'
 	JNB lbl
+ENDM
+
+; @ Desc:		Gets the correct increment based on the rook movement and diff coord
+getRInc MACRO dCoord
+; @ Params:		WORD:	dCoord			-	diff between destination and source square
+; @ Result:		WORD:	dCoord			-	correct increment or FALSE if not valid
+; @ Comments:	dCoord is overwritten
+	LOCAL setV, setVI, setHI
+	PUSH dCoord
+	POP ax
+
+	CMP al, NULL
+	JZ setV
+
+
+	setV:
+
 ENDM
