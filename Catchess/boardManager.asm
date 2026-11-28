@@ -480,6 +480,26 @@ SetSqrContent PROC
 	RET
 SetSqrContent ENDP
 
+; @ Desc:		Returns info about a tracked move
+TrackedMoveHandler PROC
+; @ Params:		DWORD:	eax		-	ptr to a BOARDMSG with passed info
+; @ Return:		BYTE:	al		-	tracked move code
+	LOCAL getTrackedCode:BOARDMSG, ptrGetTrackedCode:DWORD
+	copyLocal SIZEOF BOARDMSG, eax, getTrackedCode
+	MOV ptrGetTrackedCode, eax
+
+	MOV al, getTrackedCode.prevPc
+	charToLower al
+	CMP al, 'p'
+	JZ fwd2
+
+	fwd2:
+		copyStruct SIZEOF BOARDMSG, OFFSET lastFwd2, OFFSET boardPass
+		JMP done
+
+	done:
+	RET
+TrackedMoveHandler ENDP
 ; @ Desc:		Updates tracked move variables that are updated after each move
 UpdateTrackedMove PROC
 ; @ Params:		NONE
