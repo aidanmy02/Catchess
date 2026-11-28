@@ -85,12 +85,23 @@ PawnMove PROC
 		MOV esi, eax
 		copyStruct SIZEOF MOVEMSG, OFFSET moveRet, esi	; Copy fwd2 tracked info into local variable
 		
-		MOV ax, (MOVEMSG PTR [esi]).curCoord			; Get coord of fwd2Move
+		CMP (MOVEMSG PTR [esi]).curCoord, FALSE			; If last was not fwd2, invalid
+		JZ invalid										;
+		
+		MOV ax, (MOVEMSG PTR [esi]).curCoord	; Get coord of fwd2 move
+		CMP ah, pawnMv.prevCoord.y				; If prevCoord rank not same as fwd2 move, then invalid
+		JNZ invalid								;
+		CMP al, pawnMv.curCoord.x				; If not moving into file of fwd2 move, then invalid
+		JNZ invalid								;
+		mathAbsDiff al, pawnMv.prevCoord.x		; If prevMove and fwd2 not in adjacent files, then invalid
+		CMP al, 1								;
+		JNZ invalid								;
 
 		deallocLocalStruct MOVEMSG
+		JMP valid
 
 	valid:
-		MOV ah, FALSE
+		MOV ah, FALSE		; Not fwd2 move
 	validFwd2:
 		MOV al, TRUE
 		JMP done
