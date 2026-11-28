@@ -47,15 +47,19 @@ PawnMove PROC
 	fwd2:
 		CMP pMvDiff.y, 2		; If not fwd2, then invalid
 		JNZ invalid				;
+		CMP pMvDiff.x, NULL		; If move goes outside of column of prev, invalid
+		JNZ invalid				;
+		CMP pawnMv.curPc, NULL	; If dest square not empty, invalid
+		JNZ invalid				;
 		jmpIfBlack pawnMv.prevPc, blackFwd2
 			CMP pawnMv.prevCoord.y, 2	; If not on 2nd rank, then invalid
 			JNZ invalid					;
-			MOV ax, pawnMv.curCoord		; Use curCoord to check if piece is in between prev and cur coords
+			MOV ax, pawnMv.prevCoord	; Use curCoord to check if piece is in between prev and cur coords
 			JMP pathClear
 		blackFwd2:
 			CMP pawnMv.prevCoord.y, 7	; If not on 7th rank, then invalid
 			JNZ invalid					;
-			MOV ax, pawnMv.prevCoord	; Use prevCoord to check if piece is in between prev and cur coords
+			MOV ax, pawnMv.curCoord		; Use prevCoord to check if piece is in between prev and cur coords
 		pathClear:
 			INC ah						; Check coord above the one placed in ax
 			CALL GetSquareContentMv
