@@ -17,6 +17,7 @@ BBISHOP EQU 'b'
 BQUEEN EQU 'q'
 BKING EQU 'k'
 
+CP_CHECKSTATUS	EQU		0
 ; Move result types
 MV_OFF			EQU 0		; Piece moves onto square, Highlight			
 MV_ON			EQU 1		; Piece moves off square,  Unhighlight

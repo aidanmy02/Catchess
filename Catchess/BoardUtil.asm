@@ -25,6 +25,7 @@ PUBLIC UpdateTrackedMove
 
 EXTERN boardPass:BOARDMSG
 
+EXTERN CheckAdapter:PROTO
 EXTERN MoveProc:PROTO
 EXTERN MoveAdapter:PROTO
 
@@ -241,7 +242,25 @@ OldBoardProc ENDP
 GetCheck PROC
 ; @ Params:		DWORD:	eax		-	ptr to a BOARDMSG
 ; @ Return:		BYTE:	al		-	true if king is in check
-	
+	LOCAL bMsgCheck:BOARDMSG, ptrBMsgCheck:DWORD
+	copyLocal SIZEOF BOARDMSG, eax, bMsgCheck
+	MOV ptrBMsgCheck, eax
+
+	MOV bMsgCheck.uMsg, CP_CHECKSTATUS
+	MOVZX eax, bMsgCheck.curCoord
+	PUSH OFFSET board
+	CALL GetSqrContent
+	MOV bMsgCheck.curPc, al
+	MOVZX eax, bMsgCheck.prevCoord
+	PUSH OFFSET board
+	CALL GetSqrContent
+	MOV bMsgCheck.prevPc, al
+	MOV al, isWhiteMove
+	MOV bMsgCheck.mv, al			; Pass whether it is white move or black move
+	copyStruct SIZEOF BOARDMSG, ptrBMsgCheck, OFFSET boardPass
+	MOV al, ADAPT_BOARDMSG
+	CALL CheckAdapter				; Get check status
+
 	RET
 GetCheck ENDP
 
