@@ -130,6 +130,18 @@ getRInc MACRO dCoord
 done:
 ENDM
 
+; @ Desc:		Determines if a sqr is a valid based on coord and params
+isValidDest MACRO bc:REQ, sqrCont:REQ, pc:REQ, mCmp:REQ, lbl:REQ
+; @ Params:		DWORD:	bc			-	board coord
+;				PROC:	sqrCont		-	a procedure to call to get square content
+;				BYTE:	pc			-	piece code to compare to
+;				MACRO:	mCmp		-	comparison macro for pieces
+;				LABEL:	lbl			-	label to jump to if mCmp returns false
+; @ Result:		If invalid, jumps to label
+; @ Comments:	mCmp must be a macro that takes two pieces and returns true or false
+
+ENDM
+
 ; @ Desc:		Determines if a board coord is a valid square
 isValidSquare MACRO bc
 ; @ Param:		DWORD:	bc	-	board coord
