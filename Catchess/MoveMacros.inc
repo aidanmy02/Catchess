@@ -46,17 +46,19 @@ ENDM
 isValidSquare bc
 ; @ Param:		DWORD:	bc	-	board coord
 ; @ Result:		DOWRD:	bc	-	BOOL - TRUE if valid square, else false
-	LOCAL valid, invalid, done
+	LOCAL invalid, done
 	CMP al, NULL
 	JNA invalid
-
-	invalid:
-		MOV bc, FALSE
-		JMP done
-
-	valid:
+	CMP al, NUM_COLS
+	JA invalid
+	CMP ah, NULL
+	JNA invalid
+	CMP ah, NUM_ROWS
+	JA invalid
 		MOV bc, TRUE
 		JMP done
+	invalid:
+		MOV bc, FALSE
 
 done:
 ENDM
