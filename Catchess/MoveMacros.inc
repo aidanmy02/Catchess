@@ -11,14 +11,26 @@ getRInc MACRO dCoord
 ; @ Params:		WORD:	dCoord			-	diff between destination and source square
 ; @ Result:		WORD:	dCoord			-	correct increment or FALSE if not valid
 ; @ Comments:	dCoord is overwritten
-	LOCAL setV, setVI, setHI
+	LOCAL setV, setH, setVI, setHI, done
 	PUSH dCoord
 	POP ax
 
 	CMP al, NULL
 	JZ setV
-
-
+	CMP ah, NULL
+	JZ setH
+	MOV dCoord, NULL
+	JMP done
+		
 	setV:
-
+		CMP al, NULL
+		JG setVI
+			MOV dCoord, VNEG
+			JMP done
+		setVI:
+			MOV dCoord, VPOS
+			JMP done
+	setH:
+		setHI:
+done:
 ENDM
