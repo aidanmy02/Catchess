@@ -419,14 +419,12 @@ SetTrackedMove PROC
 ;								TM_KSROOK	-	tracked move code
 ;				DWORD:	[ebp + 8]	-	ptr to a BOARDMSG
 ; @ Return:		VOID
-	LOCAL setTrackMv:BOARDMSG, ptrSetTrackMv
 	PUSH ebp
 	MOV ebp, esp
-	copyLocal SIZEOF BOARDMSG, eax, setTrackMv
-	MOV ptrSetTrackMv, eax
-	PUSH esi
+	PUSHM < edi, esi >
+	MOV esi, [ebp + 8]
 
-	MOV al, setTrackMv.prevPc
+	MOV al, (BOARDMSG PTR [esi]).prevPc
 	charToLower al
 	
 	CMP al, 'r'
@@ -437,7 +435,7 @@ SetTrackedMove PROC
 	JZ setFwd2
 
 	setFwd2:
-		copyStruct SIZEOF BOARDMSG, ptrSetTrackMv, OFFSET lastFwd2
+		copyStruct SIZEOF BOARDMSG, esi, OFFSET lastFwd2
 		MOV lastFwd2.uMsg, TRUE
 		MOV al, lastFwd2.prevPc		; Set update curPiece to match board
 		MOV lastFwd2.curPc, al		;
@@ -446,18 +444,18 @@ SetTrackedMove PROC
 	setCastle:
 		CMP ah, NULL
 		JZ done
-		jmpIfBlack setTrackMv.prevPc, blackRook
-			MOV esi, OFFSET wCastle
+		jmpIfBlack (BOARDMSG PTR [esi]).prevPc, blackRook
+			MOV edi, OFFSET wCastle
 			JMP setCastleField
 		blackRook:
-			MOV esi, OFFSET bCastle
+			MOV edi, OFFSET bCastle
 		setCastleField:
 			CMP al, 'r'
 			JNZ kingMove
 
 			kingMove:
 	done:
-	POPM < esi, ebp >
+	POPM < esi, edi, ebp >
 	RET 4
 SetTrackedMove ENDP
 
