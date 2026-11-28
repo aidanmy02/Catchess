@@ -9,8 +9,12 @@ INCLUDE Macros.inc
 INCLUDE MoveStructs.inc
 
 PUBLIC QueenMove
+
 EXTERN GetSquareContentMv:PROTO
 EXTERN MoveProc:PROTO
+
+EXTERN BishopMove:PROTO
+EXTERN RookMove:PROTO
 
 EXTERN moveBoard:BOARDSTRUCT
 EXTERN moveRet:MOVEMSG
@@ -23,6 +27,19 @@ QueenMove PROC
 	LOCAL queenMv:MOVEMSG, ptrQueenMv:DWORD, qMvDiff:BOARDCOORD
 	copyLocal SIZEOF MOVEMSG, eax, queenMv
 	MOV ptrQueenMv, eax
+
+	MOV queenMv.prevPc, 'r'	; Call RookMove through MoveProc
+	MOV eax, ptrQueenMv		;
+	CALL MoveProc			;
+	TEST al, TRUE			; If rook move valid, the queen move valid
+	JNZ valid				;
+
+	MOV queenMv.prevPc, 'b'	; Call BishopMove through MoveProc
+	MOV eax, ptrQueenMv		;
+	CALL MoveProc			;
+	TEST al, TRUE			; If bishop move valid, the queen move valid
+	JNZ valid				;
+	JMP invalid				; If neither rook nor bishop moves are valid, invalid move
 
 	valid:
 		MOV al, TRUE
