@@ -16,6 +16,7 @@ PUBLIC SetTrackedMove
 PUBLIC isWhitePiece
 PUBLIC OldBoardProc
 PUBLIC GetMove
+PUBLIC UpdateTrackedMove
 
 EXTERN boardPass:BOARDMSG
 
@@ -460,8 +461,10 @@ SetSqrContent ENDP
 UpdateTrackedMove PROC
 ; @ Params:		NONE
 ; @ Return:		VOID
+	PUSHAD
 	MOV lastFwd2, FALSE		; Set fwd2 to false; updated to again if was fwd2
 
+	POPAD
 	RET
 UpdateTrackedMove ENDP
 

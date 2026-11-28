@@ -19,6 +19,7 @@ EXTERN GetSqrContent:PROTO
 EXTERN MoveAdapter:PROTO
 EXTERN SetMove:PROTO
 EXTERN SetTrackedMove:PROTO
+EXTERN UpdateTrackedMove:PROTO
 EXTERN WndAdapter:PROTO
 EXTERN board:BOARDSTRUCT
 .data
@@ -47,6 +48,7 @@ BoardProc PROC
 		CALL GetMove
 		TEST al, TRUE				; If not move, no update to board
 		JZ done						;
+		CALL UpdateTrackedMove		; Update tracking variables that are updated after each move
 		TEST ah, TRUE				; If tracked move, call SetTrackedMove
 		JZ setMv					;
 			MOV eax, ptrBpMsg		; 

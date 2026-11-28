@@ -66,7 +66,7 @@ PawnMove PROC
 			CMP al, NULL				; If square not empty, invalid
 			JNZ invalid					;
 			MOV ah, TRUE
-			JMP valid
+			JMP validFwd2
 
 	capture:
 		CMP pMvDiff.x, 1			; If moves further than 1 file, invalid
