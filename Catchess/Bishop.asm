@@ -37,6 +37,23 @@ BishopMove PROC
 	MOVZX ecx, al		; Diff in movement from getRInc
 	MOVZX edx, bishopMv.prevCoord
 
+	startBishopLoop:
+		LOOP bishopLoop
+		JMP bishopDest
+	bishopLoop:
+		mathAddCoords dx, bx
+		MOV dx, ax
+		isValidSquare ax		; If not valid square, then not valid curCoord, so invalid
+		CMP ax, FALSE			; 
+		JZ invalid				;
+		MOV ax, dx
+		CALL GetSquareContentMv	; If square not empty along path, then invalid
+		CMP al, NULL			;
+		JNZ invalid				;
+	JMP startBishopLoop
+
+	bishopDest:
+		
 	valid:
 		MOV al, TRUE
 		JMP done
