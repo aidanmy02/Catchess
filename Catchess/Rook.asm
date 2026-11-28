@@ -23,6 +23,8 @@ RookMove PROC
 	copyLocal SIZEOF MOVEMSG, eax, rookMv
 	MOV ptrRookMv, eax
 
+	PUSHM < ecx, ebx >
+
 	mathDiff rookMv.curCoord.x, rookMv.prevCoord.x
 	MOV rMvDiff.x, al
 	mathDiff rookMv.curCoord.y, rookMv.prevCoord.y
@@ -32,11 +34,14 @@ RookMove PROC
 	CMP rMvDiff, NULL
 	JZ invalid
 
+	MOVZX ebx, rMvDiff	; Increment to use
+	MOVZX ecx, al		; Diff in movement from getRInc
+
 	startRookLoop:
 		LOOP rookLoop
 		JMP valid
 		rookLoop:
-
+			
 	JMP startRookLoop
 		
 
@@ -49,6 +54,7 @@ RookMove PROC
 		JMP done
 
 	done:
+	POPM < ebx, ecx >
 	RET
 RookMove ENDP
 

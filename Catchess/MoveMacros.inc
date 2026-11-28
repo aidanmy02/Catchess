@@ -8,9 +8,10 @@ ENDM
 
 ; @ Desc:		Gets the correct increment based on the rook movement and diff coord
 getRInc MACRO dCoord
-; @ Params:		WORD:	dCoord			-	diff between destination and source square
-; @ Result:		WORD:	dCoord			-	correct increment or FALSE if not valid
-; @ Comments:	dCoord is overwritten
+; @ Params:		WORD:	dCoord		-	diff between destination and source square
+; @ Result:		BYTE:	al			-	FALSE if not valid, else vertical or horizontal diff
+;				WORD:	dCoord		-	correct increment or FALSE if not valid
+; @ Comments:	eax and dCoord are overwritten
 	LOCAL setV, setH, setVI, setHI, done
 	PUSH dCoord
 	POP ax
@@ -31,6 +32,7 @@ getRInc MACRO dCoord
 			MOV dCoord, VPOS
 			JMP done
 	setH:
+		MOV al, ah
 		CMP al, NULL
 		JG setHI
 			MOV dCoord, HNEG
