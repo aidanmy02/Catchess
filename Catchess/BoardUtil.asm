@@ -413,9 +413,15 @@ SetMove ENDP
 
 ; @ Desc:		Determines which tracked move needs to be set and performs track
 SetTrackedMove PROC
-; @ Params:		DWORD:	eax		-	ptr to a BOARDMSG
+; @ Params:		BYTE:	ah		-	tracked move code or BOOL depending on case
+;					@ Cases:	TM_FWD2		-	BOOL
+;								TM_QSROOK	-	tracked move code
+;								TM_KSROOK	-	tracked move code
+;				DWORD:	[ebp + 8]	-	ptr to a BOARDMSG
 ; @ Return:		VOID
 	LOCAL setTrackMv:BOARDMSG, ptrSetTrackMv
+	PUSH ebp
+	MOV ebp, esp
 	copyLocal SIZEOF BOARDMSG, eax, setTrackMv
 	MOV ptrSetTrackMv, eax
 	PUSH esi
@@ -446,10 +452,13 @@ SetTrackedMove PROC
 		blackRook:
 			MOV esi, OFFSET bCastle
 		setCastleField:
+			CMP al, 'r'
+			JNZ kingMove
 
+			kingMove:
 	done:
-	POP esi
-	RET
+	POPM < esi, ebp >
+	RET 4
 SetTrackedMove ENDP
 
 ; @ Desc:		Sets the value at the specified board coordinate to the provided piece code

@@ -62,7 +62,7 @@ BoardProc PROC
 		CALL UpdateTrackedMove		; Update tracking variables that are updated after each move
 		TEST ah, TRUE				; If tracked move, call SetTrackedMove
 		JZ setMv					;
-			MOV eax, ptrBpMsg		; 
+			PUSH ptrBpMsg			; 
 			CALL SetTrackedMove		;
 		setMv:
 			MOV eax, ptrBpMsg		; Set move
