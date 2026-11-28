@@ -11,12 +11,12 @@ PUBLIC curHL
 PUBLIC prevHL
 PUBLIC isWhiteMove
 PUBLIC GetSqrContent
-PUBLIC GetTrackedMoveCode
 PUBLIC SetMove
 PUBLIC SetTrackedMove
 PUBLIC isWhitePiece
 PUBLIC OldBoardProc
 PUBLIC GetMove
+PUBLIC TrackedMoveHandler
 PUBLIC UpdateTrackedMove
 
 EXTERN boardPass:BOARDMSG
@@ -259,22 +259,7 @@ GetMove PROC
 	RET
 GetMove ENDP
 
-; @ Desc:		Returns info about a tracked move
 GetTrackedMoveCode PROC
-; @ Params:		DWORD:	eax		-	ptr to a BOARDMSG with passed info
-; @ Return:		BYTE:	al		-	tracked move code
-	LOCAL getTrackedCode:BOARDMSG, ptrGetTrackedCode:DWORD
-	copyLocal SIZEOF BOARDMSG, eax, getTrackedCode
-	MOV ptrGetTrackedCode, eax
-
-	MOV al, getTrackedCode.prevPc
-	charToLower al
-	CMP al, 'p'
-	JZ fwd2
-
-	fwd2:
-		MOV al, TM_FWD2
-		JMP done
 
 	done:
 	RET
@@ -500,6 +485,7 @@ TrackedMoveHandler PROC
 	done:
 	RET
 TrackedMoveHandler ENDP
+
 ; @ Desc:		Updates tracked move variables that are updated after each move
 UpdateTrackedMove PROC
 ; @ Params:		NONE

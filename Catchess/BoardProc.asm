@@ -17,10 +17,10 @@ PUBLIC boardPass
 EXTERN OldBoardProc:PROTO
 EXTERN GetMove:PROTO
 EXTERN GetSqrContent:PROTO
-EXTERN GetTrackedMoveCode:PROTO
 EXTERN MoveAdapter:PROTO
 EXTERN SetMove:PROTO
 EXTERN SetTrackedMove:PROTO
+EXTERN TrackedMoveHandler:PROTO
 EXTERN UpdateTrackedMove:PROTO
 EXTERN WndAdapter:PROTO
 EXTERN board:BOARDSTRUCT
@@ -66,8 +66,7 @@ BoardProc PROC
 	
 	trackedMv:
 		MOV eax, ptrBpMsg
-		CALL GetTrackedMoveCode
-		
+		CALL TrackedMoveHandler
 		JMP done
 
 	updateSqr:
