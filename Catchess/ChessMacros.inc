@@ -50,8 +50,7 @@ ENDM
 ; @ Desc:		Gets the correct increment based on the rook movement and diff coord
 getBInc MACRO dCoord
 ; @ Params:		WORD:	dCoord		-	diff between destination and source square
-; @ Result:		BYTE:	al			-	FALSE if not valid, else forward or backward diff
-;				WORD:	dCoord		-	correct increment or FALSE if not valid
+; @ Result:		WORD:	dCoord		-	correct increment or FALSE if not valid
 ; @ Comments:	eax and dCoord are overwritten
 	LOCAL setInc, setFW, setBW, setFWP, setBWP, done
 	PUSHM < dCoord, dCoord >	; one push for move, one for save
@@ -65,7 +64,7 @@ getBInc MACRO dCoord
 		JZ setInc		;
 	invalid:
 		POP ax				; Pop dCoord to realign stack
-		MOV al, FALSE		; Invalid move
+		MOV dCoord, FALSE		; Invalid move
 		JMP done
 
 	setInc:
@@ -74,18 +73,18 @@ getBInc MACRO dCoord
 		JNL setFW		;
 			CMP ah, NULL
 			JNG setBWP
-				MOV ax, BNEG
+				MOV dCoord, BNEG
 				JMP done
 			setBWP:
-				MOV ax, BPOS
+				MOV dCoord, BPOS
 				JMP done
 		setFW:
 			CMP ah, NULL
 			JNL setFWP
-				MOV ax, FNEG
+				MOV dCoord, FNEG
 				JMP done
 			setFWP:
-				MOV ax, FPOS
+				MOV dCoord, FPOS
 				JMP done
 
 done:
@@ -94,8 +93,7 @@ ENDM
 ; @ Desc:		Gets the correct increment based on the rook movement and diff coord
 getRInc MACRO dCoord
 ; @ Params:		WORD:	dCoord		-	diff between destination and source square
-; @ Result:		BYTE:	al			-	FALSE if not valid, else vertical or horizontal diff
-;				WORD:	dCoord		-	correct increment or FALSE if not valid
+; @ Result:		WORD:	dCoord		-	correct increment or FALSE if not valid
 ; @ Comments:	eax and dCoord are overwritten
 	LOCAL setV, setH, setVI, setHI, done
 	PUSH dCoord
@@ -105,7 +103,7 @@ getRInc MACRO dCoord
 	JZ setV
 	CMP ah, NULL
 	JZ setH
-	MOV al, FALSE
+	MOV dCoord, FALSE
 	JMP done
 		
 	setV:

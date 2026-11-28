@@ -32,7 +32,7 @@ RookMove PROC
 	MOV rMvDiff.y, al
 
 	getRInc rMvDiff
-	CMP al, NULL
+	CMP rMvDiff, NULL
 	JZ invalid
 
 	MOVZX ebx, rMvDiff	; Increment to use
