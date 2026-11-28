@@ -51,8 +51,9 @@ ENDM
 getBInc MACRO dCoord
 ; @ Params:		WORD:	dCoord		-	diff between destination and source square
 ; @ Result:		WORD:	dCoord		-	correct increment or FALSE if not valid
+;				WORD:	al			-	abs x diff
 ; @ Comments:	eax and dCoord are overwritten
-	LOCAL setInc, setFW, setBW, setFWP, setBWP, done
+	LOCAL setInc, setFW, setFWP, setBWP, invalid, done
 	PUSHM < dCoord, dCoord >	; one push for move, one for save
 	POP ax
 
@@ -88,12 +89,14 @@ getBInc MACRO dCoord
 				JMP done
 
 done:
+	mathAbs al		; Set al to abs diff
 ENDM
 
 ; @ Desc:		Gets the correct increment based on the rook movement and diff coord
 getRInc MACRO dCoord
 ; @ Params:		WORD:	dCoord		-	diff between destination and source square
 ; @ Result:		WORD:	dCoord		-	correct increment or FALSE if not valid
+;				WORD:	al			-	abs diff of changing coord
 ; @ Comments:	eax and dCoord are overwritten
 	LOCAL setV, setH, setVI, setHI, done
 	PUSH dCoord

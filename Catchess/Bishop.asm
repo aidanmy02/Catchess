@@ -28,6 +28,14 @@ BishopMove PROC
 	mathDiff bishopMv.curCoord.y, bishopMv.prevCoord.y
 	MOV bMvDiff.y, al
 
+	getBInc bMvDiff
+	CMP bMvDiff, NULL	; If diff of abs vals of x diff and y diff not equal, invalid
+	JZ invalid			;
+
+	MOVZX ebx, bMvDiff	; Increment to use
+	mathAbs al			; Make diff positive
+	MOVZX ecx, al		; Diff in movement from getRInc
+	MOVZX edx, bishopMv.prevCoord
 
 	valid:
 		MOV al, TRUE
