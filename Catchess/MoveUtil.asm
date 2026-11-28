@@ -8,6 +8,7 @@ INCLUDE MoveStructs.inc
 PUBLIC GetSquareContentMv
 PUBLIC MoveCheck
 
+EXTERN BishopMove:PROTO
 EXTERN PawnMove:PROTO
 EXTERN RookMove:PROTO
 
@@ -28,12 +29,19 @@ MoveCheck PROC
 	MOV al, mvCheck.prevPc	; Set to lower case for switch cases below
 	charToLower al			;
 	
+	CMP al, 'b'
+	JZ bishopMv
 	CMP al, 'p'
 	JZ pawnMv
 	CMP al, 'r'
 	JZ rookMv
 	MOV al, FALSE
 	JMP done
+
+	bishopMv:
+		MOV eax, ptrMvCheck
+		CALL BishopMove
+		JMP done
 
 	pawnMv:
 		MOV eax, ptrMvCheck

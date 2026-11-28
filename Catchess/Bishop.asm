@@ -19,9 +19,15 @@ EXTERN moveRet:MOVEMSG
 BishopMove PROC
 ; @ Params:		DWORD:	eax		-	ptr to a MOVEMSG
 ; @ Return:		BYTE:	al		-	true if valid move, else false
-	LOCAL rookMv:MOVEMSG, ptrRookMv:DWORD, rMvDiff:BOARDCOORD
-	copyLocal SIZEOF MOVEMSG, eax, rookMv
-	MOV ptrRookMv, eax
+	LOCAL bishopMv:MOVEMSG, ptrBishopMv:DWORD, bMvDiff:BOARDCOORD
+	copyLocal SIZEOF MOVEMSG, eax, bishopMv
+	MOV ptrBishopMv, eax
+
+	mathDiff bishopMv.curCoord.x, bishopMv.prevCoord.x
+	MOV bMvDiff.x, al
+	mathDiff bishopMv.curCoord.y, bishopMv.prevCoord.y
+	MOV bMvDiff.y, al
+
 
 	valid:
 		MOV al, TRUE
