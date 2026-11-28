@@ -149,6 +149,7 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <MASM Include="Bishop.asm" />
     <MASM Include="BoardAdapter.asm" />
     <MASM Include="BoardUtil.asm" />
     <MASM Include="BoardProc.asm" />
