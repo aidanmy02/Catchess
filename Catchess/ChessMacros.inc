@@ -162,6 +162,26 @@ mathDiff MACRO val1, val2
 ;				BYTE | WORD | DWORD		val2	-	a register or memory location
 ; @ Result:		eax contains abs diff
 ; @ Comments:	params must be same size
+	PUSH ebx
+	IF TYPE val1 EQ TYPE DWORD
+		PUSHM < val2, val1 >
+		POPM < eax, ebx >
+	ELSEIF TYPE val1 EQ TYPE WORD
+		PUSHM < val2, val1 >
+		XOR eax, eax
+		XOR ebx, ebx
+		POPM < ax, bx >
+	ELSE
+		IFIDNI <val2>, <al>
+			MOV ah, val1
+			MOVZX ebx, val2
+			MOVZX eax, ah
+		ELSE
+			MOV al, val1
+			MOVZX ebx, val2
+			AND eax, 0FFh
+		ENDIF
+	ENDIF
 
 ENDM
 
