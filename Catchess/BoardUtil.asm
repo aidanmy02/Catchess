@@ -1,6 +1,7 @@
 INCLUDE Chess.inc
 INCLUDE ChessDef.inc
 INCLUDE ChessMacros.inc
+INCLUDE ChessStructs.inc
 INCLUDE Macros.inc
 INCLUDE Board.inc
 INCLUDE BoardStructs.inc
@@ -43,6 +44,8 @@ prevHL MOVESTRUCT <,<NULL,NULL>,,>
 isWhiteMove BYTE		TRUE		; BOOL: Game starts with white move
 lastFwd2	BOARDMSG	<FALSE>		; If last move was fwd2, uMsg is TRUE 
 
+wCastle		CASTLESTRUCT	<>
+bCastle		CASTLESTRUCT	<>
 .code
 OldBoardProc PROC
 	PUSH ebp
@@ -434,6 +437,9 @@ SetTrackedMove PROC
 	setRookMv:
 		CMP ah, NULL
 		JZ done
+		jmpIfBlack setTrackMv.prevPc, blackRook
+
+		blackRook:
 
 	done:
 	RET

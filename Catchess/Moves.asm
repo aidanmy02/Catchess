@@ -17,7 +17,7 @@ prevMove MOVESTRUCT <>
 checkMove MOVESTRUCT <>
 isFwd2 BYTE FALSE
 
-;castle BYTE 8 DUP(0)		; 4 Bools each king:	1. True if king has moved
+castle BYTE 8 DUP(0)		; 4 Bools each king:	1. True if king has moved
 							;						2. True if a file rook has moved
 							;						3. True if h file rook has moved
 							;						4. Used return side of castle:

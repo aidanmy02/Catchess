@@ -9,9 +9,9 @@ BOARDSTRUCT STRUCT
 	_h BYTE WROOK,	WPAWN,	0,	0,	0,	0,	BPAWN,	BROOK
 BOARDSTRUCT ENDS
 
-CASTLE STRUCT
-	hasMovedKing	BYTE	?	; BOOL: TRUE if king has moved
-	isChecked		BYTE	?	; BOOL: TRUE if king is in check (used for message passing)
-	hasMovedQSRook	BYTE	?	; BOOL:	TRUE if queenside rook has moved
-	hasMovedKSRook	BYTE	?	; BOOL: TRUE if kingside rook has moved
-CASTLE ENDS
+CASTLESTRUCT STRUCT
+	hasMovedKing	BYTE	FALSE	; BOOL: TRUE if king has moved
+	isChecked		BYTE	FALSE	; BOOL: TRUE if king is in check (used for message passing)
+	hasMovedQSRook	BYTE	FALSE	; BOOL:	TRUE if queenside rook has moved
+	hasMovedKSRook	BYTE	FALSE	; BOOL: TRUE if kingside rook has moved
+CASTLESTRUCT ENDS
