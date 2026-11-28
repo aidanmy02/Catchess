@@ -29,3 +29,13 @@ MP_MOVE			EQU 0
 TM_FWD2			EQU		0	; Pawn moved forward 2
 TM_QSROOK		EQU		1	; Queenside rook moved
 TM_KSROOK		EQU		2	; Kingside rook moved
+
+; Increments for movement
+HPOS	EQU		0001h		; horizontal inc
+HNEG	EQU		00FFh		; horizontal dec
+VPOS	EQU		0100h		; vertical inc
+VNEG	EQU		0FF00h		; vertical dec
+FPOS	EQU		0101h		; diagonal positive slope forward (along increasing x)
+FNEG	EQU		0FF01h		; diagonal negative slope forward (along increasing x)
+BPOS	EQU		0FFFFh		; diagonal positive slope backward (along decreasing x)
+BNEG	EQU		01FFh		; diagonal negative slope backward (along decreasing x)
