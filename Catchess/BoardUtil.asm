@@ -525,11 +525,20 @@ TrackedMoveHandler PROC
 	charToLower al
 	CMP al, 'p'
 	JZ fwd2
+	CMP al, 'k'
+	JZ kMove
 
 	fwd2:
 		copyStruct SIZEOF BOARDMSG, OFFSET lastFwd2, OFFSET boardPass
 		MOV al, TM_FWD2
 		JMP done
+
+	kMove:
+		copyStruct SIZEOF BOARDMSG, ptrGetTrackedCode, OFFSET boardPass
+		MOV boardPass.uMsg, CP_TRACKEDMOVE
+		MOV al, ADAPT_BOARDMSG
+		MOV ah, TM_KMOVE
+		CALL CheckAdapter
 
 	done:
 	RET

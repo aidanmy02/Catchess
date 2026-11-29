@@ -17,7 +17,10 @@ BBISHOP EQU 'b'
 BQUEEN EQU 'q'
 BKING EQU 'k'
 
+; CheckProc Codes
 CP_CHECKSTATUS	EQU		0
+CP_TRACKEDMOVE	EQU		1
+
 ; Move result types
 MV_OFF			EQU 0		; Piece moves onto square, Highlight			
 MV_ON			EQU 1		; Piece moves off square,  Unhighlight
@@ -30,6 +33,7 @@ MP_MOVE			EQU 0
 TM_FWD2			EQU		0	; Pawn moved forward 2
 TM_QSROOK		EQU		1	; Queenside rook moved
 TM_KSROOK		EQU		2	; Kingside rook moved
+TM_KMOVE		EQU		3	; King moved
 
 ; Increments for movement
 HPOS	EQU		0001h		; horizontal inc
