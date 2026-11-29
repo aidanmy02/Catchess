@@ -45,12 +45,9 @@ CheckAdapter PROC
 		deallocLocalStruct BOARDMSG
 	JMP sendMsg
 
-	adaptCheckMsg:
-		copyStruct OFFSET CHECKMSG, esi, ptrCheckBuf
-	JMP sendMsg
-
 	sendMsg:
 		copyStruct SIZEOF CHECKMSG, ptrCheckBuf, OFFSET checkPass
+	adaptCheckMsg:
 		MOV eax, OFFSET checkPass
 		CALL CheckProc
 		CALL ReturnHandler

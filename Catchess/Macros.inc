@@ -248,7 +248,7 @@ stackAlign MACRO val
 		TEST al, 3h		; If already aligned on DWORD boardary, don't change
 		JZ done			;
 		AND al, 0FCh	; Clear bits 1 and 0
-		ADD eax, 100h	; Add 4
+		ADD eax, 4		; Add 4
 done:
 ENDM
 
