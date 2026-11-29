@@ -8,9 +8,11 @@ INCLUDE Macros.inc
 ;PUBLIC GetSquareContentCheck
 PUBLIC CheckCheck
 
+PUBLIC checkBoard
 EXTERN GetSqrContent:PROTO
 
-;EXTERN checkBoard:BOARDSTRUCT
+.data
+checkBoard	BOARDSTRUCT		<>
 
 .code
 ; @ Desc:		Calls the check checking procedure for a piece

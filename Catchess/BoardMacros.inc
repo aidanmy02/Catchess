@@ -9,3 +9,16 @@ tmLocalAlloc MACRO tmCode
 	fwd2:
 		allocLocalStruct BOARDMSG
 ENDM
+
+; @ Desc:		Updates the specified position with the input pc
+updateBoard MACRO bc, pc, ptrBoard
+; @ Params:		WORD:	bc			-	board coord
+;				BYTE:	pc			-	a piece code
+;				PTR:	ptrBoard	-	ptr to a BOARDSTRUCT
+	PUSHM < esi, ebx, eax, ptrBoard, bc >	; Move args into registers
+	MOVZX ax, pc							;
+	POPM < bx, esi >						;
+	PUSHM < ax, bx, esi >
+	CALL SetSqrContent
+	POPM < eax, ebx, esi >
+ENDM
