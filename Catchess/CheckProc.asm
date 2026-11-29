@@ -10,6 +10,7 @@ PUBLIC CheckProc
 
 PUBLIC checkPass
 
+EXTERN CheckCheck:PROTO
 EXTERN GetKingPos:PROTO
 EXTERN UpdateKingPos:PROTO
 
@@ -37,6 +38,8 @@ CheckProc PROC
 	JZ trackedMove
 
 	checkStatus:
+		LEA eax, cMsg
+		CALL CheckCheck
 	JMP done
 
 	kingPos:

@@ -53,6 +53,7 @@ CheckAdapter PROC
 		copyStruct SIZEOF CHECKMSG, ptrCheckBuf, OFFSET checkPass
 		MOV eax, OFFSET checkPass
 		CALL CheckProc
+		CALL ReturnHandler
 		JMP done
 
 	done:
@@ -81,21 +82,22 @@ BoardToCheck ENDP
 
 ; @ Desc:		Handles returns
 ReturnHandler PROC
-; @ Params:		PTR:	eax		-	ptr to a CHECKMSG
+; @ Params:		DWORD:	eax			-	a case dependent return val
+;				PTR:	[ebp + 8]	-	ptr to a CHECKMSG
 ; @ Return:		Returns values in passed CHECKMSG
-	PUSH esi
-	MOV esi, eax
-	cMsg TEXTEQU <(CHECKMSG PTR [esi])>
+	PUSH ebp
+	MOV ebp, esp
+	cMsg TEXTEQU <(CHECKMSG PTR [ebp + 8])>
 
 	CMP cMsg.uMsg, CP_KINGPOS
 	JZ sendKingPos
 
 	sendKingPos:
-		MOV al, cMsg.pc
+		MOV cMsg.curCoord, ax
 	JMP done
 
 	done:
-	POP esi
+	POP ebp
 	RET
 ReturnHandler ENDP
 
