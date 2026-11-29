@@ -55,9 +55,16 @@ MoveProc PROC
 		JMP done
 
 	mv:
-		CALL IsTurn
-		MOV eax, ptrMvMsg
-		CALL MoveCheck
+		MOV al, mvMsg.isWhiteMv		; If not turn, then not move
+		MOV ah, mvMsg.prevPc		;
+		CALL IsTurn					;
+		TEST al, TRUE				;
+		JNZ mvCheck					;
+			MOV al, FALSE			;
+			JMP done				;
+		mvCheck:
+			MOV eax, ptrMvMsg
+			CALL MoveCheck
 		JMP done
 
 	trackedMv:

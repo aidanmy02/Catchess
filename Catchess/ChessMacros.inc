@@ -227,7 +227,7 @@ isBlackPiece MACRO pc
 ; @ Comments:	Assumes pc is a valid piece
 	LOCAL wp, done
 	CMP pc, 'a'
-	JNZ wp
+	JNG wp
 		MOV pc, TRUE
 		JMP done
 	wp:

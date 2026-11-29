@@ -21,7 +21,14 @@ EXTERN GetSqrContent:PROTO
 EXTERN moveBoard:BOARDSTRUCT
 
 .code
+; @ Desc:		Determines if it is a player's turn
 IsTurn PROC
+; @ Params:		BYTE:	al		-	BOOL: TRUE if white turn, FALSE if black turn
+;				BYTE:	ah		-	piece code of moving piece
+; @ Return:		BYTE:	al		-	BOOL: TRUE if input corresponds with moving piec
+	isBlackPiece ah
+	XOR al, ah			; isBlackPiece and isWhite move must be opposite
+	RET
 IsTurn ENDP
 
 ; @ Desc:		Calls the move checking procedure for a piece
