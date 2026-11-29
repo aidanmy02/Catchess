@@ -171,6 +171,7 @@
     <MASM Include="Rook.asm" />
     <MASM Include="WndProc.asm" />
     <None Include="BoardMacros.inc" />
+    <None Include="CheckMacros.inc" />
     <None Include="CheckStructs.inc" />
     <None Include="Macros.inc">
       <FileType>Document</FileType>
