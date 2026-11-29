@@ -139,11 +139,22 @@ PawnCheck PROC
 	copyLocal SIZEOF CHECKMSG, eax, cMsg
 	MOV ptrCMsg, eax
 
+	PUSH ebx
+
 	MOV al, cMsg.pc
 	MOV kPc, al
 	getOpColorKingCoord kPc, ptrCMsg
 	MOV kPos, ax
 
+	jmpIfBlack kPc, blackKing
+		MOV bl, 1		; Check rank above if white king
+		JMP testPCheck
+	blackKing:
+		MOV bl, -1		; Check rank below if black king
+
+	testPCheck:
+
+	POP ebx
 	RET
 PawnCheck ENDP
 END
