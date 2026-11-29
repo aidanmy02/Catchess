@@ -19,7 +19,8 @@ BKING EQU 'k'
 
 ; CheckProc Codes
 CP_CHECKSTATUS	EQU		0
-CP_TRACKEDMOVE	EQU		1
+CP_KINGPOS		EQU		1
+CP_TRACKEDMOVE	EQU		2
 
 ; Move result types
 MV_OFF			EQU 0		; Piece moves onto square, Highlight			

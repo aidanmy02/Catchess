@@ -130,9 +130,10 @@ PawnMove ENDP
 PawnCheck PROC
 ; @ Params:		PTR:	eax		-	ptr to a CHECKMSG
 ; @ Return:		BYTE:	al		-	check code
-	LOCAL cMsg:CHECKMSG, ptrCMsg:DWORD
+	LOCAL cMsg:CHECKMSG, ptrCMsg:DWORD, kPos:BOARDCOORD
 	copyLocal SIZEOF CHECKMSG, eax, cMsg
 	MOV ptrCMsg, eax
+
 
 	RET
 PawnCheck ENDP

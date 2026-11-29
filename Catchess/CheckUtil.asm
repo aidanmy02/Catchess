@@ -15,8 +15,8 @@ EXTERN GetSqrContent:PROTO
 .data
 checkBoard	BOARDSTRUCT		<>
 
-wKingPos	BOARDCOORD		<>
-bKingPos	BOARDCOORD		<>
+wKingPos	BOARDCOORD		<5,1>	; Initial pos for white king
+bKingPos	BOARDCOORD		<5,8>	; Initial pos for black king
 
 .code
 ; @ Desc:		Calls the check checking procedure for a piece

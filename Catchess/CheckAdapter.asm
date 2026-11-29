@@ -28,6 +28,8 @@ CheckAdapter PROC
 
 	CMP al, ADAPT_BOARDMSG
 	JZ adaptBoardMsg
+	CMP al, ADAPT_CHECKMSG
+	JZ adaptCheckMsg
 	JMP done
 	
 	adaptBoardMsg:
@@ -41,6 +43,10 @@ CheckAdapter PROC
 		PUSH esi					; Push BOARDMSG param
 		CALL BoardToCheck
 		deallocLocalStruct BOARDMSG
+	JMP sendMsg
+
+	adaptCheckMsg:
+		copyStruct OFFSET CHECKMSG, esi, ptrCheckBuf
 	JMP sendMsg
 
 	sendMsg:
