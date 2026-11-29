@@ -4,6 +4,7 @@ INCLUDE ChessMacros.inc
 INCLUDE ChessStructs.inc
 INCLUDE Macros.inc
 INCLUDE Board.inc
+INCLUDE BoardMacros.inc
 INCLUDE BoardStructs.inc
 INCLUDE BoardDef.inc
 INCLUDE AdapterDef.inc
@@ -29,6 +30,7 @@ EXTERN CheckAdapter:PROTO
 EXTERN MoveProc:PROTO
 EXTERN MoveAdapter:PROTO
 
+EXTERN checkBoard:BOARDSTRUCT
 EXTERN moveBoard:BOARDSTRUCT
 
 numCols EQU 8
@@ -412,12 +414,15 @@ SetMove PROC
 	copyLocal SIZEOF BOARDMSG, eax, setMv
 	MOV ptrSetMv, eax
 
-	MOVZX ax, setMv.prevPc
-	PUSH ax
-	PUSH setMv.curCoord
-	PUSH OFFSET board
-	CALL SetSqrContent
+	updateBoard setMv.curCoord, setMv.prevPc, OFFSET board
+	updateBoard setMv.curCoord, setMv.prevPc, OFFSET moveBoard
+	updateBoard setMv.curCoord, setMv.prevPc, OFFSET checkBoard
 
+	MOV setMv.prevPc, NULL
+	updateBoard setMv.prevCoord, setMv.prevPc, OFFSET board
+	updateBoard setMv.prevCoord, setMv.prevPc, OFFSET moveBoard
+	updateBoard setMv.prevCoord, setMv.prevPc, OFFSET checkBoard
+	comment @
 	MOV ax, NULL
 	PUSH ax
 	PUSH setMv.prevCoord
@@ -435,7 +440,7 @@ SetMove PROC
 	PUSH setMv.prevCoord
 	PUSH OFFSET moveBoard
 	CALL SetSqrContent
-
+	@
 	RET
 SetMove ENDP
 
