@@ -17,8 +17,27 @@ checkPass		CHECKMSG		<>		; For passing info to CheckAdapter
 checkRet		CHECKMSG		<>		; For passing info back to check checking procedures
 
 .code
+; @ Desc:		Entry point for board related operations and calls
 CheckProc PROC
+; @ Params:		DWORD:	eax		-	ptr to a BOARDMSG struct
+; @ Return:		DWORD:	eax		-	varies based on uMsg; if not listed below, VOID
+; @ Cases:		
+	LOCAL cMsg:CHECKMSG, ptrCMsg:DWORD
+	copyLocal SIZEOF CHECKMSG, eax, cMsg
+	MOV ptrCMsg, eax
 
+	CMP cMsg.uMsg, CP_CHECKSTATUS
+	JZ checkStatus
+	CMP cMsg.uMsg, CP_TRACKEDMOVE
+	JZ trackedMove
+
+	checkStatus:
+		JMP done
+
+	trackedMove:
+		JMP done
+
+	done:
 	RET
 CheckProc ENDP
 END

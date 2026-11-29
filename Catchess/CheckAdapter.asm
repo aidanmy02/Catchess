@@ -45,6 +45,7 @@ CheckAdapter PROC
 
 	sendMsg:
 		copyStruct SIZEOF CHECKMSG, ptrCheckBuf, OFFSET checkPass
+		MOV eax, OFFSET checkPass
 		CALL CheckProc
 		JMP done
 
