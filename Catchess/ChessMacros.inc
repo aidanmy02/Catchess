@@ -219,3 +219,18 @@ isValidSquare MACRO bc
 
 done:
 ENDM
+
+; @ Desc:		Determines if a piece is black
+isBlackPiece MACRO pc
+; @ Params:		BYTE:	pc	-	piece code
+; @ Result:		BYTE:	pc	-	BOOL - TRUE if pc is black, else FALSE
+; @ Comments:	Assumes pc is a valid piece
+	LOCAL wp, done
+	CMP pc, 'a'
+	JNZ wp
+		MOV pc, TRUE
+		JMP done
+	wp:
+		MOV pc, FALSE
+done:
+ENDM

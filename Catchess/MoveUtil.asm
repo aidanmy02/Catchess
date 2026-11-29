@@ -6,6 +6,7 @@ INCLUDE Macros.inc
 INCLUDE MoveStructs.inc
 
 PUBLIC GetSquareContentMv
+PUBLIC IsTurn
 PUBLIC MoveCheck
 
 EXTERN BishopMove:PROTO
@@ -20,6 +21,8 @@ EXTERN GetSqrContent:PROTO
 EXTERN moveBoard:BOARDSTRUCT
 
 .code
+IsTurn PROC
+IsTurn ENDP
 
 ; @ Desc:		Calls the move checking procedure for a piece
 MoveCheck PROC

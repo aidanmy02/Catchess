@@ -13,6 +13,7 @@ PUBLIC MoveProc
 PUBLIC moveBoard
 PUBLIC moveRet
 
+EXTERN IsTurn:PROTO
 EXTERN MoveCheck:PROTO
 
 EXTERN BoardAdapter:PROTO
@@ -54,6 +55,7 @@ MoveProc PROC
 		JMP done
 
 	mv:
+		CALL IsTurn
 		MOV eax, ptrMvMsg
 		CALL MoveCheck
 		JMP done
