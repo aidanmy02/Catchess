@@ -62,6 +62,7 @@ BoardProc PROC
 		CALL GetMove
 		TEST al, TRUE				; If not move, no update to board
 		JZ done						;
+		MOV eax, ptrBpMsg
 		CALL UpdateTrackedMove		; Update tracking variables that are updated after each move
 		CMP ah, FALSE				; If tracked move, call SetTrackedMove
 		JZ setMv					;

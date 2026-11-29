@@ -546,12 +546,23 @@ TrackedMoveHandler ENDP
 
 ; @ Desc:		Updates tracked move variables that are updated after each move
 UpdateTrackedMove PROC
-; @ Params:		NONE
+; @ Params:		DWORD:	eax		-	ptr to a BOARDMSG
 ; @ Return:		VOID
-	PUSHAD
+	PUSHM < esi, eax >
+	MOV esi, eax
+
 	MOV lastFwd2.uMsg, FALSE		; Set fwd2 to false; updated to again if was fwd2
-	XOR isWhiteMove, TRUE				; Set to opposite color's move
-	POPAD
+	XOR isWhiteMove, TRUE			; Set to opposite color's move
+	
+	MOV al, (BOARDMSG PTR [esi]).prevPc
+	charToLower al
+	CMP al, 'k'
+	JNZ done
+		MOV eax, esi
+		CALL TrackedMoveHandler
+
+	done:
+	POPM < eax, esi >
 	RET
 UpdateTrackedMove ENDP
 
