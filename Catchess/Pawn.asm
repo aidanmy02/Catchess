@@ -1,16 +1,21 @@
+INCLUDE AdapterDef.inc
 INCLUDE Config.inc
 INCLUDE Chess.inc
 INCLUDE ChessDef.inc
 INCLUDE ChessMacros.inc
 INCLUDE ChessStructs.inc
+INCLUDE CheckMacros.inc
 INCLUDE CheckStructs.inc
 INCLUDE Macros.inc
 INCLUDE MoveStructs.inc
 
+EXTERN CheckAdapter:PROTO
 EXTERN GetSquareContentMv:PROTO
 EXTERN MoveProc:PROTO
 
+EXTERN checkBoard:BOARDSTRUCT
 EXTERN moveBoard:BOARDSTRUCT
+EXTERN checkPass:CHECKMSG
 EXTERN moveRet:MOVEMSG
 
 PUBLIC PawnCheck
