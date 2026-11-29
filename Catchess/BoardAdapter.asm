@@ -2,6 +2,7 @@ INCLUDE Chess.inc
 INCLUDE ChessDef.inc
 INCLUDE ChessStructs.inc
 INCLUDE ChessMacros.inc
+INCLUDE CheckStructs.inc
 INCLUDE Macros.inc
 INCLUDE MoveStructs.inc
 INCLUDE WndStructs.inc
@@ -19,12 +20,14 @@ PUBLIC pcImgAdapt
 EXTERN wndPass:WNDMSG
 EXTERN boardPass:BOARDMSG
 EXTERN movePass:MOVEMSG
+EXTERN checkPass:CHECKMSG
 
 EXTERN moveBoard:BOARDSTRUCT
 
 .data
 boardBuf BOARDMSG <>		; Buffers for info that needs to be transfered. All mutations happen to these.
 wndBuf WNDMSG <>			;	Copying to external adapt structs don at the end
+checkBuf CHECKMSG <>
 moveBuf		MOVEMSG		<>
 
 ; Array that holds the char representation of each piece on the board at the offset of the wnd image codes
@@ -57,7 +60,11 @@ BoardAdapter PROC
 		JMP passBoardMsg
 
 	adaptCheckMsg:
-		JMP done
+		copyStruct SIZEOF CHECKMSG, OFFSET checkPass, OFFSET moveBuf
+		CALL MoveToBoard
+		copyStruct SIZEOF BOARDMSG, OFFSET boardBuf, OFFSET boardPass
+		JMP passBoardMsg
+
 	passBoardMsg:
 		MOV eax, OFFSET boardPass
 		CALL BoardProc
@@ -91,6 +98,11 @@ MoveToBoard PROC
 	copyStruct SIZEOF MOVEMSG, OFFSET moveBuf, OFFSET boardBuf
 	RET
 MoveToBoard ENDP
+
+CheckToBoard PROC
+	copyStruct SIZEOF CHECKMSG, OFFSET checkBuf, OFFSET boardBuf
+	RET
+CheckToBoard ENDP
 
 ; @ Desc:		Handles return values for select BP codes
 ReturnHandler PROC
