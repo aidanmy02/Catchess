@@ -10,3 +10,23 @@ getOpColorKing MACRO pc
 		MOV pc, WKING
 done:
 ENDM
+
+; @ Desc:		Gets the opposite colored king's coord
+getOpColorKingCoord MACRO pc, ptrCMsg
+; @ Params:		BYTE:	pc			-	a piece code
+;				PTR:	ptrCMsg		-	ptr to a CHECKMSG
+; @ Result:		cMsg pc is op color king and curCoord is the king's position
+	PUSHM < esi, eax, ptrCMsg >
+	MOV al, pc
+	POP esi, ptrCMsg
+	cMsg TEXTEQU <(CHECKMSG PTR [esi])>
+
+	MOV cMsg.uMsg, CP_KINGPOS
+	MOV al, cMsg.pc
+	getOpColorKing al
+	MOV cMsg.pc, al
+	copyStruct SIZEOF CHECKMSG, cMsg, OFFSET checkPass
+	MOV al, ADAPT_CHECKMSG
+	CALL CheckAdapter
+
+ENDM
