@@ -3,6 +3,10 @@ NULL EQU 0
 FALSE EQU 0
 TRUE EQU 1
 
+; Dimensions of board
+NUM_ROWS EQU 8
+NUM_COLS EQU 8
+
 ; Piece Codes
 WPAWN EQU 'P'
 WROOK EQU 'R'

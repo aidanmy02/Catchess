@@ -5,7 +5,7 @@ INCLUDE ChessMacros.inc
 INCLUDE CheckStructs.inc
 INCLUDE Macros.inc
 
-;PUBLIC GetSquareContentCheck
+PUBLIC GetSquareContentCheck
 PUBLIC CheckCheck
 PUBLIC GetKingPos
 PUBLIC UpdateKingPos
@@ -76,6 +76,15 @@ GetKingPos PROC
 	done:
 	RET
 GetKingPos ENDP
+
+; @ Desc:		Gets the content of a square specified by a board coord from checkBoard
+GetSquareContentCheck PROC
+; @ Params:		WORD:	ax		-	a board coord
+; @ Return:		BYTE:	al		-	a piece code
+	PUSH OFFSET checkBoard
+	CALL GetSqrContent
+	RET
+GetSquareContentCheck ENDP
 
 ; @ Desc:		Updates a king's position after a king move
 UpdateKingPos PROC

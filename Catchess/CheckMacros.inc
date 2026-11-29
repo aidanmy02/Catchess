@@ -38,11 +38,11 @@ testCheck MACRO bc, piece
 ;				BYTE:	pc	-	a piece code
 ; @ Result:		BYTE:	al	-	BOOL: TRUE if check, else FALSE
 	LOCAL isCheck, isNotCheck, done
-	PUSH < edx, ebx, bc >
+	PUSHM < edx, ebx, bc >
 	MOV bl, piece		; Save piece
 	POP dx				; Save bc
 	MOV ax, dx
-	isValidCoord ax
+	isValidSquare ax
 	TEST al, TRUE
 	JZ isNotCheck
 	MOV ax, dx
