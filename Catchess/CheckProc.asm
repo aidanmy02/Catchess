@@ -42,6 +42,7 @@ CheckProc PROC
 		JZ kMove
 
 		kMove:
+			LEA eax, cMsg
 			CALL UpdateKingPos
 	JMP done
 

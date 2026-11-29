@@ -15,6 +15,9 @@ EXTERN GetSqrContent:PROTO
 .data
 checkBoard	BOARDSTRUCT		<>
 
+wKingPos	BOARDCOORD		<>
+bKingPos	BOARDCOORD		<>
+
 .code
 ; @ Desc:		Calls the check checking procedure for a piece
 CheckCheck PROC
@@ -57,15 +60,20 @@ CheckCheck ENDP
 UpdateKingPos PROC
 ; @ Params:		PTR:	eax		-	ptr to a CHECKMSG
 ; @ Returns:	VOID
-	PUSH esi
+	PUSHM < edi, esi >
 	MOV esi, eax
 
 	MOV al, (CHECKMSG PTR [esi]).pc
 	jmpIfBlack al, blackKing
-
+		LEA edi, wKingPos
+		JMP setNewPos
 	blackKing:
+		LEA edi, bKingPos
+	setNewPos:
+		MOV ax, (CHECKMSG PTR [esi]).curCoord
+		MOV (BOARDCOORD PTR [edi]), ax
 
-	POP esi
+	POPM < esi, edi >
 	RET
 UpdateKingPos ENDP
 
