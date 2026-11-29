@@ -554,7 +554,7 @@ UpdateTrackedMove PROC
 ; @ Return:		VOID
 	PUSHAD
 	MOV lastFwd2.uMsg, FALSE		; Set fwd2 to false; updated to again if was fwd2
-
+	XOR isWhiteMove, TRUE				; Set to opposite color's move
 	POPAD
 	RET
 UpdateTrackedMove ENDP
