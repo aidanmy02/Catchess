@@ -31,3 +31,23 @@ getOpColorKingCoord MACRO piece, ptrCMsg
 	MOV ax, checkPass.curCoord
 	POP esi
 ENDM
+testCheck MACRO bc, piece
+	LOCAL isCheck, isNotCheck, done
+	PUSH < edx, ebx, bc >
+	MOV bl, piece		; Save piece
+	POP dx				; Save bc
+	MOV ax, dx
+	isValidCoord ax
+	TEST al, TRUE
+	JZ isNotCheck
+	MOV ax, dx
+	CALL GetSquareContentCheck
+	CMP al, bl
+	JNZ isNotCheck
+		MOV al, TRUE
+		JMP done
+	isNotCheck:
+		MOV al, FALSE
+done:
+POPM < ebx, edx >
+ENDM
