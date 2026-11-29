@@ -55,11 +55,14 @@ MoveProc PROC
 		JMP done
 
 	mv:
+		MOV ah, mvMsg.prevPc		; If source square is empty, then not move
+		CMP ah, NULL				;
+		JZ invalid					;
 		MOV al, mvMsg.isWhiteMv		; If not turn, then not move
-		MOV ah, mvMsg.prevPc		;
 		CALL IsTurn					;
 		TEST al, TRUE				;
 		JNZ mvCheck					;
+		invalid:
 			MOV al, FALSE			;
 			JMP done				;
 		mvCheck:
