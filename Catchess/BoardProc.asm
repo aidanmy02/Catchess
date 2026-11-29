@@ -53,6 +53,8 @@ BoardProc PROC
 	JZ trackedMv
 	CMP bpMsg.uMsg, BP_CHECKSTATUS
 	JZ checkStatus
+	CMP bpMsg.uMsg, BP_CHECK
+	JZ check
 	CMP bpMsg.uMsg, BP_ENPASSANT
 	JZ enPassant
 	JMP done
@@ -77,6 +79,10 @@ BoardProc PROC
 		MOV eax, ptrBpMsg
 		CALL GetCheck
 	JMP done
+
+	check:
+		MOV bpMsg.mv, MV_CHECK
+		JMP updateSqr
 
 	enPassant:
 		XOR eax, eax			; Set square content on board to null
