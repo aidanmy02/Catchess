@@ -11,6 +11,9 @@ PUBLIC GetKingPos
 PUBLIC UpdateKingPos
 
 PUBLIC checkBoard
+
+EXTERN PawnCheck:PROTO
+
 EXTERN GetSqrContent:PROTO
 
 .data
@@ -50,6 +53,9 @@ CheckCheck PROC
 	kCheck:
 	nCheck:
 	pCheck:
+		LEA eax, cMsg
+		CALL PawnCheck
+	JMP done
 	rCheck:
 	qCheck:
 

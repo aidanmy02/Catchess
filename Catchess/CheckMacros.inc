@@ -15,7 +15,7 @@ ENDM
 getOpColorKingCoord MACRO piece, ptrCMsg
 ; @ Params:		BYTE:	pc			-	a piece code
 ;				PTR:	ptrCMsg		-	ptr to a CHECKMSG
-; @ Result:		cMsg pc is op color king and curCoord is the king's position
+; @ Result:		pc contains op color king and ax contains king coord
 ; @ Comments:	Overwrites eax
 	PUSHM < esi, ptrCMsg >
 	MOV al, piece

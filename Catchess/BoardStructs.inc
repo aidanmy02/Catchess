@@ -20,10 +20,10 @@ BOARDCOORD ENDS
 ; For passing messages
 BOARDMSG STRUCT
 	uMsg DWORD ?
-	prevCoord	BOARDCOORD <>
 	curCoord	BOARDCOORD <>
-	prevPc		BYTE		?	; pieces
-	curPc		BYTE		?	;
+	prevCoord	BOARDCOORD <>
+	curPc		BYTE		?	; pieces
+	prevPc		BYTE		?	;
 	mv BYTE ?					; kind of move
 BOARDMSG ENDS
 
