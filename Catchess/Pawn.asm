@@ -160,18 +160,15 @@ PawnCheck PROC
 		DEC al				; Check left
 		testCheck ax, pPc
 		TEST al, TRUE
-		JNZ isCheck
+		JNZ done
 
 		MOV ax, kPos
 		ADD ah, bl
 		INC al
 		testCheck ax, pPc
-		TEST al, TRUE
-		JNZ isCheck
-		JMP isNotCheck
-	isCheck:
-	isNotCheck:
+		JMP done
 
+	done:
 	POP ebx
 	RET
 PawnCheck ENDP
