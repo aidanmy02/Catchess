@@ -1,13 +1,13 @@
 ; @ Desc:		Gets the opposite colored king of a piece
-getOpColorKing MACRO pc
+getOpColorKing MACRO piece
 ; @ Params:		BYTE:	pc	-	a piece code
 ; @ Result:		BYTE:	pc	-	piece code of the opposite color king
 	LOCAL blackPc, done
-	jmpIfBlack pc, blackPc
-		MOV pc, BKING
+	jmpIfBlack piece, blackPc
+		MOV piece, BKING
 		JMP done
 	blackPc:
-		MOV pc, WKING
+		MOV piece, WKING
 done:
 ENDM
 
@@ -31,7 +31,12 @@ getOpColorKingCoord MACRO piece, ptrCMsg
 	MOV ax, checkPass.curCoord
 	POP esi
 ENDM
+
+; @ Desc:		Tests if a square contains the input pieces
 testCheck MACRO bc, piece
+; @ Param:		WORD:	bc	-	board coord
+;				BYTE:	pc	-	a piece code
+; @ Result:		BYTE:	al	-	BOOL: TRUE if check, else FALSE
 	LOCAL isCheck, isNotCheck, done
 	PUSH < edx, ebx, bc >
 	MOV bl, piece		; Save piece
@@ -48,6 +53,7 @@ testCheck MACRO bc, piece
 		JMP done
 	isNotCheck:
 		MOV al, FALSE
+
 done:
 POPM < ebx, edx >
 ENDM
