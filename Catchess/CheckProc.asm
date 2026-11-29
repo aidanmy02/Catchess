@@ -10,6 +10,8 @@ PUBLIC CheckProc
 
 PUBLIC checkPass
 
+EXTERN UpdateKingPos:PROTO
+
 .data
 checkBoard		BOARDSTRUCT		<>		; Mirrors the board in BoardProc
 
@@ -32,10 +34,16 @@ CheckProc PROC
 	JZ trackedMove
 
 	checkStatus:
-		JMP done
+	JMP done
 
 	trackedMove:
-		JMP done
+		MOV al, cMsg.cStatus
+		CMP al, TM_KMOVE
+		JZ kMove
+
+		kMove:
+			CALL UpdateKingPos
+	JMP done
 
 	done:
 	RET

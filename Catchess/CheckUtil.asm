@@ -7,6 +7,7 @@ INCLUDE Macros.inc
 
 ;PUBLIC GetSquareContentCheck
 PUBLIC CheckCheck
+PUBLIC UpdateKingPos
 
 PUBLIC checkBoard
 EXTERN GetSqrContent:PROTO
@@ -51,5 +52,9 @@ CheckCheck PROC
 	done:
 	RET
 CheckCheck ENDP
+
+UpdateKingPos PROC
+	RET
+UpdateKingPos ENDP
 
 END
