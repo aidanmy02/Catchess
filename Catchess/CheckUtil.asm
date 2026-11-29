@@ -21,6 +21,8 @@ EXTERN PawnCheck:PROTO
 EXTERN BoardAdapter:PROTO
 EXTERN GetSqrContent:PROTO
 
+EXTERN checkPass:CHECKMSG
+
 .data
 checkBoard	BOARDSTRUCT		<>
 
@@ -101,6 +103,8 @@ SendCheck PROC
 	MOV cMsg.pc, al
 	CALL GetKingPos
 	MOV cMsg.curCoord, ax
+	LEA eax, cMsg
+	copyStruct SIZEOF CHECKMSG, eax, OFFSET checkPass
 	MOV al, ADAPT_CHECKMSG
 	CALL BoardAdapter
 	RET

@@ -12,6 +12,7 @@ PUBLIC checkPass
 
 EXTERN CheckCheck:PROTO
 EXTERN GetKingPos:PROTO
+EXTERN SendCheck:PROTO
 EXTERN UpdateKingPos:PROTO
 
 .data
@@ -40,6 +41,10 @@ CheckProc PROC
 	checkStatus:
 		LEA eax, cMsg
 		CALL CheckCheck
+		TEST al, TRUE
+		JZ done
+		MOV al, cMsg.pc
+		CALL SendCheck
 	JMP done
 
 	kingPos:

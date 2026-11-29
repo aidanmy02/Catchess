@@ -40,6 +40,9 @@ BoardAdapter PROC
 	JZ adaptWndMsg
 	CMP al, ADAPT_MOVEMSG
 	JZ adaptMoveMsg
+	CMP al, ADAPT_CHECKMSG
+	JZ adaptCheckMsg
+	JMP done
 
 	adaptWndMsg:
 		copyStruct SIZEOF WNDMSG, OFFSET wndPass, OFFSET wndBuf
@@ -53,6 +56,8 @@ BoardAdapter PROC
 		copyStruct SIZEOF BOARDMSG, OFFSET boardBuf, OFFSET boardPass
 		JMP passBoardMsg
 
+	adaptCheckMsg:
+		JMP done
 	passBoardMsg:
 		MOV eax, OFFSET boardPass
 		CALL BoardProc
