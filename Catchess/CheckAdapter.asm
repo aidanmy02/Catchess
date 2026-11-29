@@ -79,4 +79,24 @@ BoardToCheck PROC
 	RET 8
 BoardToCheck ENDP
 
+; @ Desc:		Handles returns
+ReturnHandler PROC
+; @ Params:		PTR:	eax		-	ptr to a CHECKMSG
+; @ Return:		Returns values in passed CHECKMSG
+	PUSH esi
+	MOV esi, eax
+	cMsg TEXTEQU <(CHECKMSG PTR [esi])>
+
+	CMP cMsg.uMsg, CP_KINGPOS
+	JZ sendKingPos
+
+	sendKingPos:
+		MOV al, cMsg.pc
+	JMP done
+
+	done:
+	POP esi
+	RET
+ReturnHandler ENDP
+
 END
