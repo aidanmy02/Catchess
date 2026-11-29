@@ -7,6 +7,7 @@ INCLUDE Macros.inc
 
 ;PUBLIC GetSquareContentCheck
 PUBLIC CheckCheck
+PUBLIC GetKingPos
 PUBLIC UpdateKingPos
 
 PUBLIC checkBoard
@@ -55,6 +56,20 @@ CheckCheck PROC
 	done:
 	RET
 CheckCheck ENDP
+
+; @ Desc:		Gets the specified king's position
+GetKingPos PROC
+; @ Params:		BYTE:	al	-	WKING or BKING
+; @ Return:		WORD:	ax	-	corresponding king pos
+	jmpIfBlack al, blackKing
+		MOV ax, wKingPos
+		JMP done
+	blackKing:
+		MOV ax, bKingPos
+
+	done:
+	RET
+GetKingPos ENDP
 
 ; @ Desc:		Updates a king's position after a king move
 UpdateKingPos PROC

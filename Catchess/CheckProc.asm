@@ -10,6 +10,7 @@ PUBLIC CheckProc
 
 PUBLIC checkPass
 
+EXTERN GetKingPos:PROTO
 EXTERN UpdateKingPos:PROTO
 
 .data
@@ -30,10 +31,17 @@ CheckProc PROC
 
 	CMP cMsg.uMsg, CP_CHECKSTATUS
 	JZ checkStatus
+	CMP cMsg.uMsg, CP_KINGPOS
+	JZ kingPos
 	CMP cMsg.uMsg, CP_TRACKEDMOVE
 	JZ trackedMove
 
 	checkStatus:
+	JMP done
+
+	kingPos:
+		MOV al, cMsg.pc
+		CALL GetKingPos
 	JMP done
 
 	trackedMove:
