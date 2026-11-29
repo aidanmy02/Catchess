@@ -422,25 +422,7 @@ SetMove PROC
 	updateBoard setMv.prevCoord, setMv.prevPc, OFFSET board
 	updateBoard setMv.prevCoord, setMv.prevPc, OFFSET moveBoard
 	updateBoard setMv.prevCoord, setMv.prevPc, OFFSET checkBoard
-	comment @
-	MOV ax, NULL
-	PUSH ax
-	PUSH setMv.prevCoord
-	PUSH OFFSET board
-	CALL SetSqrContent
 
-	MOVZX ax, setMv.prevPc
-	PUSH ax
-	PUSH setMv.curCoord
-	PUSH OFFSET moveBoard
-	CALL SetSqrContent
-
-	MOV ax, NULL
-	PUSH ax
-	PUSH setMv.prevCoord
-	PUSH OFFSET moveBoard
-	CALL SetSqrContent
-	@
 	RET
 SetMove ENDP
 
