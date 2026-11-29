@@ -53,7 +53,19 @@ CheckCheck PROC
 	RET
 CheckCheck ENDP
 
+; @ Desc:		Updates a king's position after a king move
 UpdateKingPos PROC
+; @ Params:		PTR:	eax		-	ptr to a CHECKMSG
+; @ Returns:	VOID
+	PUSH esi
+	MOV esi, eax
+
+	MOV al, (CHECKMSG PTR [esi]).pc
+	jmpIfBlack al, blackKing
+
+	blackKing:
+
+	POP esi
 	RET
 UpdateKingPos ENDP
 
