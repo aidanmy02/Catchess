@@ -201,9 +201,11 @@ ENDM
 
 ; @ Desc:		Determines if a board coord is a valid square
 isValidSquare MACRO bc
-; @ Param:		DWORD:	bc	-	board coord
-; @ Result:		DOWRD:	bc	-	BOOL - TRUE if valid square, else false
+; @ Param:		WORD:	bc	-	board coord
+; @ Result:		WORD:	bc	-	BOOL - TRUE if valid square, else false
 	LOCAL invalid, done
+	PUSH bc
+	POP ax
 	CMP al, NULL		; If x less than 1, invalid
 	JNA invalid			;
 	CMP al, NUM_COLS	; If x greater than num cols, then invalid
