@@ -1,19 +1,24 @@
 INCLUDE Config.inc
+INCLUDE AdapterDef.inc
+INCLUDE Chess.inc
 INCLUDE ChessDef.inc
 INCLUDE ChessStructs.inc
 INCLUDE ChessMacros.inc
+INCLUDE CheckMacros.inc
 INCLUDE CheckStructs.inc
 INCLUDE Macros.inc
 
 PUBLIC GetSquareContentCheck
 PUBLIC CheckCheck
 PUBLIC GetKingPos
+PUBLIC SendCheck
 PUBLIC UpdateKingPos
 
 PUBLIC checkBoard
 
 EXTERN PawnCheck:PROTO
 
+EXTERN BoardAdapter:PROTO
 EXTERN GetSqrContent:PROTO
 
 .data
@@ -85,6 +90,21 @@ GetSquareContentCheck PROC
 	CALL GetSqrContent
 	RET
 GetSquareContentCheck ENDP
+
+; @ Desc:		Sends message to BoardProc that king is in check
+SendCheck PROC
+; @ Params:		BYTE:	al	-	piece code
+; @ Return:		VOID
+	LOCAL cMsg:CHECKMSG
+	MOV cMsg.uMsg, BP_CHECK
+	getOpColorKing al
+	MOV cMsg.pc, al
+	CALL GetKingPos
+	MOV cMsg.curCoord, ax
+	MOV al, ADAPT_CHECKMSG
+	CALL BoardAdapter
+	RET
+SendCheck ENDP
 
 ; @ Desc:		Updates a king's position after a king move
 UpdateKingPos PROC
