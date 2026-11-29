@@ -11,6 +11,7 @@ INCLUDE MoveStructs.inc
 
 EXTERN CheckAdapter:PROTO
 EXTERN GetSquareContentMv:PROTO
+EXTERN GetSquareContentCheck:PROTO
 EXTERN MoveProc:PROTO
 
 EXTERN checkBoard:BOARDSTRUCT
@@ -135,7 +136,7 @@ PawnMove ENDP
 PawnCheck PROC
 ; @ Params:		PTR:	eax		-	ptr to a CHECKMSG
 ; @ Return:		BYTE:	al		-	check code
-	LOCAL cMsg:CHECKMSG, ptrCMsg:DWORD, kPos:BOARDCOORD, kPc:BYTE
+	LOCAL cMsg:CHECKMSG, ptrCMsg:DWORD, kPos:BOARDCOORD, kPc:BYTE, pPc:BYTE
 	copyLocal SIZEOF CHECKMSG, eax, cMsg
 	MOV ptrCMsg, eax
 
@@ -148,11 +149,28 @@ PawnCheck PROC
 
 	jmpIfBlack kPc, blackKing
 		MOV bl, 1		; Check rank above if white king
+		MOV pPc, BPAWN
 		JMP testPCheck
 	blackKing:
 		MOV bl, -1		; Check rank below if black king
+		MOV pPc, WPAWN
 
 	testPCheck:
+		ADD ah, bl
+		DEC al				; Check left
+		testCheck ax, pPc
+		TEST al, TRUE
+		JNZ isCheck
+
+		MOV ax, kPos
+		ADD ah, bl
+		INC al
+		testCheck ax, pPc
+		TEST al, TRUE
+		JNZ isCheck
+		JMP isNotCheck
+	isCheck:
+	isNotCheck:
 
 	POP ebx
 	RET
