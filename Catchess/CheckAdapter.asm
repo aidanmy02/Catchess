@@ -50,6 +50,7 @@ CheckAdapter PROC
 	adaptCheckMsg:
 		MOV eax, OFFSET checkPass
 		CALL CheckProc
+		PUSH OFFSET checkPass
 		CALL ReturnHandler
 		JMP done
 
@@ -84,18 +85,21 @@ ReturnHandler PROC
 ; @ Return:		Returns values in passed CHECKMSG
 	PUSH ebp
 	MOV ebp, esp
-	cMsg TEXTEQU <(CHECKMSG PTR [ebp + 8])>
+	PUSH esi
+	MOV esi, [ebp + 8]
+	cMsg TEXTEQU <(CHECKMSG PTR [esi])>
 
 	CMP cMsg.uMsg, CP_KINGPOS
 	JZ sendKingPos
+	JMP done
 
 	sendKingPos:
 		MOV cMsg.curCoord, ax
 	JMP done
 
 	done:
-	POP ebp
-	RET
+	POPM < esi, ebp >
+	RET 4
 ReturnHandler ENDP
 
 END

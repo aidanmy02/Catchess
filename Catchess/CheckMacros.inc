@@ -28,5 +28,6 @@ getOpColorKingCoord MACRO piece, ptrCMsg
 	MOV checkPass.pc, al
 	MOV al, ADAPT_CHECKMSG
 	CALL CheckAdapter
+	MOV ax, checkPass.curCoord
 	POP esi
 ENDM
