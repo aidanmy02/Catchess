@@ -1,3 +1,50 @@
+; @ Desc:		Allocates local variable on stack for a getMoves macro
+allocMoves MACRO numMoves:REQ, name:REQ, regs
+; @ Params:		DWORD:	numMoves	-	the number of moves that was passed back by getMoves
+; @ Result:		Local variable deallocated
+; @ Comments:	esi and eax are overwritten
+;				esi cannot be one for the regs values
+	MOVZX eax, numMoves
+	PUSH eax
+	SHL eax, 1					; Multiply by two since moves are WORDs
+	ADD eax, TYPE DWORD			; For eax pushed on stack
+	ADD esp, eax				; Go to where pushad push occured
+	XOR esi, esi				; esi to hold size of all regs added up
+	FOR reg, <regs>
+		POP reg
+		ADD esi, TYPE reg		; To ensure stack returns to correct position
+	ENDM
+	ADD eax, esi
+	SUB esp, eax
+	MOV eax, esi				; Move size of regs into eax, always less than a byte
+	SHL ax, 8					; Save reg sizes in ah
+	POP esi						; Restore numMoves, always less than a byte (max 63)
+	ADD eax, esi				; Save numMoves in al
+	MOV esi, esp
+	name EQU WORD PTR [esi]
+ENDM
+
+; @ Desc:		Deallocates local variable on stack after a getMoves macro
+deallocMoves MACRO numMoves, regBytes
+; @ Params:		BYTE:	numMoves	-	the number of moves that was passed back by getMoves
+; @ Result:		Local variable deallocated
+; @ Comments:	Overwrites eax
+	IFIDNI <regBytes>,<al>
+		PUSH ebx			; If regBytes in al, save and then move vals
+		PUSH ax				;
+		MOV al, numMoves	;
+		POP bx				;
+		MOV ah, bl			;
+		POP ebx				;
+	ENDIF
+	MOV al, numMoves
+	MOV ah, regBytes
+	SHL al, 1	; Multiply by two since moves are WORDs
+	ADD al, ah
+	AND eax, 0FFh
+	ADD esp, eax
+ENDM
+
 ; @ Desc:		Jumps to the label specified by the parameter if a piece is black
 jmpIfBlack MACRO pc, lbl
 ; @ Params:		BYTE | WORD | DWORD:	pc	-	a register or memory location containing a piece code
@@ -128,6 +175,83 @@ getRInc MACRO dCoord
 			JMP done
 
 done:
+ENDM
+
+; @ Desc:		Allocates a local variable with possible valid pawn moves for capturing
+getPawnMovesCapt MACRO bc:REQ, p:REQ, name:REQ
+; @ Params:		WORD:	bc		-	a board coord
+;				BYTE:	p		-	WPAWN or BPAWN
+;				LABEL:	name	-	name for local variable
+; @ Result:		esi contains ptr to local variable with name
+;				eax contains the number of board coords at name
+;				esi is overwritten
+	LOCAL blackPawn, getMoves, done
+	PUSHM < esi, bc >
+	jmpIfBlack p, blackPawn
+		POP ax
+		ADD ah, 1
+		JMP getMoves
+	blackPawn:
+		POP ax
+		SUB ah, 1
+	getMoves:
+		SUB esp, 4
+		MOV esi, ebp
+		name EQU WORD PTR [esi]
+		DEC al
+		MOV name, ax
+		ADD al, 2
+		MOV name[2], ax
+		MOV eax, 2
+done:
+ENDM
+
+; @ Desc:		Allocates a local variable with possible valid non-capture pawn moves 
+getPawnMovesNotCapt MACRO bc:REQ, p:REQ, name:REQ
+; @ Params:		WORD:	bc		-	a board coord
+;				BYTE:	p		-	WPAWN or BPAWN
+;				LABEL:	name	-	name for local variable
+; @ Result:		Does not include forward 2 if it is not 
+;				eax contains the number of board coords at name
+;				if there were valid squares, esi contains ptr to local variable with name
+;				if no valid squares, esi is not allocated; still need to use deallocMoves
+;				eax, esi is overwritten
+	LOCAL blackPawn, getMoves, done
+	PUSHM < edx, ecx, ebx, bc >
+	MOV ecx, NULL		; counter for valid moves
+	jmpIfBlack p, blackPawn
+		POP dx
+		MOV bl, 1
+		MOV bh, FALSE	; Initialized to false for isFwd2
+		CMP dh, 2		; If second rank, fwd2 valid
+		JNZ getMoves
+		MOV bh, TRUE
+		JMP getMoves
+	blackPawn:
+		POP dx
+		MOV bl, -1
+		MOV bh, FALSE	; Initialized to false for isFwd2
+		CMP dh, 7
+		JNZ getMoves
+		MOV bh, TRUE
+	getMoves:
+		ADD dh, bl
+		MOV ax, dx
+		isValidSquare ax
+		TEST ax, TRUE
+		JZ done
+		PUSH dx
+		INC ecx
+		CMP bh, TRUE
+		JNZ done
+			; fwd2 does not require isValidSquare because the initial condition
+			;	tested above ensures that the square is always on the board
+			ADD dh, bl
+			PUSH dx
+			INC ecx
+			JMP done
+done:
+allocMoves cl, name, < ebx, ecx, edx >
 ENDM
 
 ; @ Desc:		Returns a local variable with possible knight moves
