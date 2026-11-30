@@ -130,6 +130,25 @@ getRInc MACRO dCoord
 done:
 ENDM
 
+; @ Desc:		Allocates a local variable with possible valid pawn moves for capturing
+getPawnMovesCapt MACRO bc:REQ, p:REQ, name:REQ
+; @ Params:		WORD:	bc		-	a board coord
+;				BYTE:	p		-	WPAWN or BPAWN
+;				LABEL:	name	-	name for local variable
+; @ Result:		esi contains ptr to local variable with name
+;				esi is overwritten
+	LOCAL blackPawn, getMoves, done
+	PUSHM < esi, ebx, bc >
+	jmpIfBlack p, blackPawn
+		MOV bl, 1
+		JMP getMoves
+	blackPawn:
+		MOV bl, -1
+	getMoves:
+	POP ebx
+done:
+ENDM
+
 ; @ Desc:		Determines if a pc signifies an empty square (is NULL)
 isEmptySqr MACRO pc:REQ
 ; @ Params:		BYTE:	pc			-	a piece code
