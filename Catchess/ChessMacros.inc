@@ -171,6 +171,26 @@ getPawnMovesCapt MACRO bc:REQ, p:REQ, name:REQ
 done:
 ENDM
 
+; @ Desc:		Allocates a local variable with possible valid non-capture pawn moves 
+getPawnMovesNotCapt MACRO bc:REQ, p:REQ, name:REQ
+; @ Params:		WORD:	bc		-	a board coord
+;				BYTE:	p		-	WPAWN or BPAWN
+;				LABEL:	name	-	name for local variable
+; @ Result:		Does not include forward 2 if it is not valid
+;				esi contains ptr to local variable with name
+;				eax contains the number of board coords at name
+;				eax, esi is overwritten
+	LOCAL blackPawn, getMoves, done
+	PUSHM < esi, ebx, bc >
+	jmpIfBlack p, blackPawn
+		POP ax
+	blackPawn:
+		POP ax
+	getMoves:
+	POP ebx
+done:
+ENDM
+
 ; @ Desc:		Determines if a pc signifies an empty square (is NULL)
 isEmptySqr MACRO pc:REQ
 ; @ Params:		BYTE:	pc			-	a piece code
