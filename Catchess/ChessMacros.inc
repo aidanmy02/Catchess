@@ -181,18 +181,19 @@ getPawnMovesNotCapt MACRO bc:REQ, p:REQ, name:REQ
 ;				eax contains the number of board coords at name
 ;				eax, esi is overwritten
 	LOCAL blackPawn, getMoves, fwd1Only, done
-	PUSHM < esi, ebx, bc >
+	PUSHM < esi, edx, ebx, bc >
 	jmpIfBlack p, blackPawn
-		POP ax
-		MOV bx, 1
-		CMP ah, 2		; If second rank, fwd2 valid
+		POP dx
+		MOV bx, 1		; bh holds cur num valid
+		CMP dh, 2		; If second rank, fwd2 valid
 		JNZ getMoves
 		MOV bh, TRUE
 		JMP getMoves
 	blackPawn:
-		POP ax
-		MOV bx, -1
-		CMP ah, 7
+		POP dx
+		MOV bl, -1
+		MOV bh, 0		; bh holds cur num valid
+		CMP dh, 7
 		JNZ getMoves
 		MOV bh, TRUE
 	getMoves:
@@ -224,7 +225,7 @@ getPawnMovesNotCapt MACRO bc:REQ, p:REQ, name:REQ
 	cleanStack:
 		POP bx	; discard coord
 done:
-POP ebx
+POPM < ebx, edx >
 ENDM
 
 ; @ Desc:		Determines if a pc signifies an empty square (is NULL)
