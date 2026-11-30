@@ -3,6 +3,8 @@ INCLUDE Chess.inc
 INCLUDE ChessDef.inc
 INCLUDE ChessMacros.inc
 INCLUDE ChessStructs.inc
+INCLUDE CheckMacros.inc
+INCLUDE CheckStructs.inc
 INCLUDE BoardDef.inc
 INCLUDE MoveDef.inc
 INCLUDE Macros.inc
@@ -64,4 +66,17 @@ KnightMove PROC
 	POPM < ebx, ecx, edx >
 	RET
 KnightMove ENDP
+
+; Desc:		Checks if a pawn move resulted in check
+KnightCheck PROC
+; @ Params:		PTR:	eax		-	ptr to a CHECKMSG
+; @ Return:		BYTE:	al		-	check code
+	LOCAL cMsg:CHECKMSG, ptrCMsg:DWORD, kPos:BOARDCOORD, kPc:BYTE, nPc:BYTE
+	copyLocal SIZEOF CHECKMSG, eax, cMsg
+	MOV ptrCMsg, eax
+	PUSH ebx
+
+	POP ebx
+	RET
+KnightCheck ENDP
 END
