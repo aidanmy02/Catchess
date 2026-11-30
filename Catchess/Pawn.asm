@@ -147,6 +147,9 @@ PawnCheck PROC
 	getOpColorKingCoord kPc, ptrCMsg
 	MOV kPos, ax
 
+	getPawnMovesCapt cMsg.curCoord, cMsg.pc, pMoves
+	MOV eax, DWORD PTR pMoves
+
 	jmpIfBlack kPc, blackKing
 		MOV bl, 1		; Check rank above if white king
 		JMP testPCheck

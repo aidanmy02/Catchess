@@ -186,10 +186,11 @@ getPawnMovesCapt MACRO bc:REQ, p:REQ, name:REQ
 ;				eax contains the number of board coords at name
 ;				esi is overwritten
 	LOCAL blackPawn, getMoves, done
-	PUSHM < esi, bc >
+	PUSHM < edx, ecx, bc >
+	XOR ecx, ecx
 	jmpIfBlack p, blackPawn
-		POP ax
-		ADD ah, 1
+		POP dx
+		ADD dh, 1
 		JMP getMoves
 	blackPawn:
 		POP ax
@@ -343,10 +344,11 @@ isValidSquareMv MACRO bc, ctr, jmpHereIfFalse
 ;				LABEL:	jmpIfFalse			-	label to jump to if FALSE
 ; @ Result:		Jumps to lable if isValidSquare returns false
 ;				If TRUE, pushes bc on stack
-; @ Comments:	bc is overwritten, so make sure the value doesn't need to be saved
-	isValidMove bc
-	TEST bc, TRUE
-	JZ jmpHereIfFalse
+; @ Comments:	eax cannot be an argument and is overwritten
+	MOV ax, bc
+	isValidMove ax
+	TEST ax, TRUE
+	JMP jmpHereIfFalse
 	PUSH bc
 	INC ctr
 ENDM
