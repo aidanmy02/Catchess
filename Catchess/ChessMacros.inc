@@ -204,6 +204,7 @@ getPawnMovesCapt MACRO bc:REQ, p:REQ, name:REQ
 		MOV name[2], ax
 		MOV eax, 2
 done:
+allocMoves cl, name, < ecx, edx >
 ENDM
 
 ; @ Desc:		Allocates a local variable with possible valid non-capture pawn moves 
@@ -267,7 +268,7 @@ getKnightMoves MACRO bc, name
 ENDM
 
 ; @ Desc:		Deallocates the local variable of knight moves after getKnightMoves
-deallocKnightMoves
+deallocKnightMoves MACRO
 ; @ Params:		NONE
 ; @ Result:		local variable deallocated
 	ADD esp, 16
@@ -341,6 +342,21 @@ isValidDest MACRO bc:REQ, sqrCont, pc1, pc2, mCmp:REQ, lbl:REQ
 		POP ax
 		JMP lbl
 done:
+ENDM
+
+; @ Desc:		Basically, is valid square, but for getMove macros just because it's repetitive
+isValidSquareMv MACRO bc, ctr, jmpHereIfFalse
+; @ Params:		WORD:	bc					-	a board coord
+;				BYTE | WORD | DWORD: ctr	-	a counter variable for number of bcs pushed on stack
+;				LABEL:	jmpIfFalse			-	label to jump to if FALSE
+; @ Result:		Jumps to lable if isValidSquare returns false
+;				If TRUE, pushes bc on stack
+; @ Comments:	bc is overwritten, so make sure the value doesn't need to be saved
+	isValidMove bc
+	TEST bc, TRUE
+	JZ jmpHereIfFalse
+	PUSH bc
+	INC ctr
 ENDM
 
 ; @ Desc:		Determines if a board coord is a valid square
