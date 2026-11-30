@@ -213,14 +213,8 @@ getPawnMovesNotCapt MACRO bc:REQ, p:REQ, name:REQ
 			PUSH ax
 			INC ecx
 			JMP done
-		fwd1Only:
-			MOV name, ax
-			MOV eax, 1
-			JMP done
-	cleanStack:
-		POP bx	; discard coord
 done:
-MOVZX eax, bh		; Save num coords that were valid
+MOVZX eax, ecx
 POPM < ebx, ecx, edx >
 ENDM
 
