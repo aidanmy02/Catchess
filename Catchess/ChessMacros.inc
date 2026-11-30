@@ -1,3 +1,15 @@
+; @ Desc:		Allocates local variable on stack for a getMoves macro
+allocMoves MACRO numMoves
+; @ Params:		DWORD:	numMoves	-	the number of moves that was passed back by getMoves
+; @ Result:		Local variable deallocated
+; @ Comments:	Preserves eax
+	PUSHM < eax, numMoves >
+	POP eax
+	SHL eax, 1	; Multiply by two since moves are WORDs
+	 SUB esp, eax
+	POP eax
+ENDM
+
 ; @ Desc:		Deallocates local variable on stack after a getMoves macro
 deallocMoves MACRO numMoves
 ; @ Params:		DWORD:	numMoves	-	the number of moves that was passed back by getMoves
