@@ -2,18 +2,24 @@
 allocMoves MACRO numMoves:REQ, name:REQ, regs
 ; @ Params:		DWORD:	numMoves	-	the number of moves that was passed back by getMoves
 ; @ Result:		Local variable deallocated
-; @ Comments:	Preserves eax
-	PUSHM < eax, numMoves >
-	POP eax
+; @ Comments:	esi and eax are overwritten
+;				esi cannot be one for the regs values
+	MOVZX eax, numMoves
+	PUSH eax
 	SHL eax, 1					; Multiply by two since moves are WORDs
 	ADD eax, TYPE DWORD			; For eax pushed on stack
 	ADD esp, eax				; Go to where pushad push occured
+	XOR esi, esi				; esi to hold size of all regs added up
 	FOR reg, <regs>
 		POP reg
-		ADD eax, TYPE reg		; To ensure stack returns to correct position
+		ADD esi, TYPE reg		; To ensure stack returns to correct position
 	ENDM
+	ADD eax, esi
 	SUB esp, eax
-	POP eax
+	MOV eax, esi				; Move size of regs into eax, always less than a byte
+	SHL ax, 8					; Save reg sizes in ah
+	POP esi						; Restore numMoves, always less than a byte (max 63)
+	ADD eax, esi				; Save numMoves in al
 	MOV esi, esp
 	name EQU WORD PTR [esi]
 ENDM
@@ -202,7 +208,7 @@ getPawnMovesNotCapt MACRO bc:REQ, p:REQ, name:REQ
 ;				if no valid squares, esi is not allocated; still need to use deallocMoves
 ;				eax, esi is overwritten
 	LOCAL blackPawn, getMoves, done
-	PUSHM < edi, edx, ecx, ebx >
+	PUSHM < edx, ecx, ebx >
 	MOV ecx, NULL		; counter for valid moves
 	jmpIfBlack p, blackPawn
 		POP dx
@@ -236,7 +242,7 @@ getPawnMovesNotCapt MACRO bc:REQ, p:REQ, name:REQ
 			INC ecx
 			JMP done
 done:
-allocMoves ecx
+allocMoves cl, name, < ebx, ecx, edx >
 ENDM
 
 ; @ Desc:		Determines if a pc signifies an empty square (is NULL)
