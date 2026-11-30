@@ -1,3 +1,15 @@
+; @ Desc:		Deallocates local variable on stack after a getMoves macro
+deallocMoves MACRO numMoves
+; @ Params:		DWORD:	numMoves	-	the number of moves that was passed back by getMoves
+; @ Result:		Local variable deallocated
+; @ Comments:	Preserves eax
+	PUSHM < eax, numMoves >
+	POP eax
+	SHL eax, 1	; Multiply by two since moves are WORDs
+	ADD esp, eax
+	POPM < eax, esi >
+ENDM
+
 ; @ Desc:		Jumps to the label specified by the parameter if a piece is black
 jmpIfBlack MACRO pc, lbl
 ; @ Params:		BYTE | WORD | DWORD:	pc	-	a register or memory location containing a piece code
