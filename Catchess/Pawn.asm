@@ -149,23 +149,21 @@ PawnCheck PROC
 
 	jmpIfBlack kPc, blackKing
 		MOV bl, 1		; Check rank above if white king
-		MOV pPc, BPAWN
 		JMP testPCheck
 	blackKing:
 		MOV bl, -1		; Check rank below if black king
-		MOV pPc, WPAWN
 
 	testPCheck:
 		ADD ah, bl
 		DEC al				; Check left
-		testCheck ax, pPc
+		testCheck ax, cMsg.pc
 		TEST al, TRUE
 		JNZ done
 
 		MOV ax, kPos
 		ADD ah, bl
 		INC al
-		testCheck ax, pPc
+		testCheck ax, cMsg.pc
 		JMP done
 
 	done:

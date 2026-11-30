@@ -4,6 +4,7 @@ INCLUDE ChessDef.inc
 INCLUDE ChessMacros.inc
 INCLUDE ChessStructs.inc
 INCLUDE CheckMacros.inc
+INCLUDE AdapterDef.inc
 INCLUDE CheckStructs.inc
 INCLUDE BoardDef.inc
 INCLUDE MoveDef.inc
@@ -12,9 +13,12 @@ INCLUDE MoveStructs.inc
 
 PUBLIC KnightCheck
 PUBLIC KnightMove
+
+EXTERN CheckAdapter:PROTO
 EXTERN GetSquareContentMv:PROTO
 EXTERN MoveProc:PROTO
 
+EXTERN checkPass:CHECKMSG
 EXTERN moveBoard:BOARDSTRUCT
 EXTERN moveRet:MOVEMSG
 
@@ -76,6 +80,11 @@ KnightCheck PROC
 	copyLocal SIZEOF CHECKMSG, eax, cMsg
 	MOV ptrCMsg, eax
 	PUSH ebx
+
+	MOV al, cMsg.pc
+	MOV kPc, al
+	getOpColorKingCoord kPc, ptrCMsg
+	MOV kPos, ax
 
 	POP ebx
 	RET
