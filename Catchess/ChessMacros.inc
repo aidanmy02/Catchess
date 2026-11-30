@@ -182,10 +182,11 @@ getPawnMovesNotCapt MACRO bc:REQ, p:REQ, name:REQ
 ;				if no valid squares, esi is not allocated; still need to use deallocMoves
 ;				eax, esi is overwritten
 	LOCAL blackPawn, getMoves, fwd1Only, done
-	PUSHM < esi, edx, ebx, bc >
+	PUSHM < esi, edx, ecx, ebx, bc >
+	MOV ecx, NULL		; counter for valid moves
 	jmpIfBlack p, blackPawn
 		POP dx
-		MOV bx, 1		; bh holds cur num valid
+		MOV bl, 1		
 		CMP dh, 2		; If second rank, fwd2 valid
 		JNZ getMoves
 		MOV bh, TRUE
@@ -193,7 +194,6 @@ getPawnMovesNotCapt MACRO bc:REQ, p:REQ, name:REQ
 	blackPawn:
 		POP dx
 		MOV bl, -1
-		MOV bh, 0		; bh holds cur num valid
 		CMP dh, 7
 		JNZ getMoves
 		MOV bh, TRUE
@@ -203,14 +203,15 @@ getPawnMovesNotCapt MACRO bc:REQ, p:REQ, name:REQ
 		isValidSquare ax
 		TEST ax, TRUE
 		JZ done
+		PUSH ax
+		INC ecx
 		CMP bh, TRUE
-		JNZ fwd1Only
+		JNZ done
 			; fwd2 does not require isValidSquare because the initial condition
 			;	tested above ensures that the square is always on the board
-			MOV name, ax
 			ADD ah, bl
-			MOV name[2], ax
-			MOV eax, 2
+			PUSH ax
+			INC ecx
 			JMP done
 		fwd1Only:
 			MOV name, ax
@@ -220,7 +221,7 @@ getPawnMovesNotCapt MACRO bc:REQ, p:REQ, name:REQ
 		POP bx	; discard coord
 done:
 MOVZX eax, bh		; Save num coords that were valid
-POPM < ebx, edx >
+POPM < ebx, ecx, edx >
 ENDM
 
 ; @ Desc:		Determines if a pc signifies an empty square (is NULL)
