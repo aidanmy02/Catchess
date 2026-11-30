@@ -26,9 +26,9 @@ ENDM
 
 ; @ Desc:		Deallocates local variable on stack after a getMoves macro
 deallocMoves MACRO numMoves, regBytes
-; @ Params:		DWORD:	numMoves	-	the number of moves that was passed back by getMoves
+; @ Params:		BYTE:	numMoves	-	the number of moves that was passed back by getMoves
 ; @ Result:		Local variable deallocated
-; @ Comments:	Preserves eax
+; @ Comments:	Overwrites eax
 	IFIDNI <regBytes>,<al>
 		PUSH ebx			; If regBytes in al, save and then move vals
 		PUSH ax				;
@@ -42,12 +42,7 @@ deallocMoves MACRO numMoves, regBytes
 	SHL al, 1	; Multiply by two since moves are WORDs
 	ADD al, ah
 	AND eax, 0FFh
-COMMENT @
-	PUSHM < eax, numMoves >
-	POP eax
-	SHL eax, 1	; Multiply by two since moves are WORDs
 	ADD esp, eax
-@
 ENDM
 
 ; @ Desc:		Jumps to the label specified by the parameter if a piece is black
