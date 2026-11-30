@@ -193,13 +193,11 @@ getPawnMovesCapt MACRO bc:REQ, p:REQ, name:REQ
 		ADD dh, 1
 		JMP getMoves
 	blackPawn:
-		POP ax
-		SUB ah, 1
+		POP dx
+		SUB dh, 1
 	getMoves:
-		SUB esp, 4
-		MOV esi, ebp
-		name EQU WORD PTR [esi]
-		DEC al
+		DEC dl
+		isValidSquareMv dx, ctr
 		MOV name, ax
 		ADD al, 2
 		MOV name[2], ax
@@ -338,7 +336,7 @@ done:
 ENDM
 
 ; @ Desc:		Basically, is valid square, but for getMove macros just because it's repetitive
-isValidSquareMv MACRO bc, ctr, jmpHereIfFalse
+isValidSquareMv MACRO bc:REQ, ctr:REQ, jmpHereIfFalse
 ; @ Params:		WORD:	bc					-	a board coord
 ;				BYTE | WORD | DWORD: ctr	-	a counter variable for number of bcs pushed on stack
 ;				LABEL:	jmpIfFalse			-	label to jump to if FALSE
@@ -348,9 +346,13 @@ isValidSquareMv MACRO bc, ctr, jmpHereIfFalse
 	MOV ax, bc
 	isValidMove ax
 	TEST ax, TRUE
-	JMP jmpHereIfFalse
-	PUSH bc
-	INC ctr
+	IFNB <jmpHereIfFalse>
+
+	ELSE
+		JZ jmpHerIfFalse
+		PUSH bc
+		INC ctr
+	ENDIF
 ENDM
 
 ; @ Desc:		Determines if a board coord is a valid square
