@@ -136,16 +136,26 @@ getPawnMovesCapt MACRO bc:REQ, p:REQ, name:REQ
 ;				BYTE:	p		-	WPAWN or BPAWN
 ;				LABEL:	name	-	name for local variable
 ; @ Result:		esi contains ptr to local variable with name
+;				eax contains the number of board coords at name
 ;				esi is overwritten
 	LOCAL blackPawn, getMoves, done
-	PUSHM < esi, ebx, bc >
+	PUSHM < esi, bc >
 	jmpIfBlack p, blackPawn
-		MOV bl, 1
+		POP ax
+		ADD ah, 1
 		JMP getMoves
 	blackPawn:
-		MOV bl, -1
+		POP ax
+		SUB ah, 1
 	getMoves:
-	POP ebx
+		SUB esp, 4
+		MOV esi, ebp
+		name EQU WORD PTR [esi]
+		DEC al
+		MOV name, ax
+		ADD al, 2
+		MOV name[2], ax
+		MOV eax, 2
 done:
 ENDM
 
