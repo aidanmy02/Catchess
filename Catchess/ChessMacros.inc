@@ -267,14 +267,6 @@ getKnightMoves MACRO bc, name
 	MOV esi, esp
 ENDM
 
-; @ Desc:		Deallocates the local variable of knight moves after getKnightMoves
-deallocKnightMoves MACRO
-; @ Params:		NONE
-; @ Result:		local variable deallocated
-	ADD esp, 16
-	POP esi
-ENDM
-
 ; @ Desc:		Determines if a pc signifies an empty square (is NULL)
 isEmptySqr MACRO pc:REQ
 ; @ Params:		BYTE:	pc			-	a piece code
