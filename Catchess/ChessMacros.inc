@@ -180,15 +180,31 @@ getPawnMovesNotCapt MACRO bc:REQ, p:REQ, name:REQ
 ;				esi contains ptr to local variable with name
 ;				eax contains the number of board coords at name
 ;				eax, esi is overwritten
-	LOCAL blackPawn, getMoves, done
+	LOCAL blackPawn, getMoves, fwd1, done
 	PUSHM < esi, ebx, bc >
 	jmpIfBlack p, blackPawn
 		POP ax
+		MOV bx, 1
+		CMP ah, 2		; If second rank, fwd2 valid
+		JZ getMoves
+		MOV bh, TRUE
+		JMP getMoves
 	blackPawn:
 		POP ax
+		MOV bx, -1
+		CMP ah, 7
+		JZ getMoves
+		MOV bh, TRUE
 	getMoves:
-	POP ebx
+		ADD ah, bl
+		CMP bh, TRUE
+			SUB esp, 2
+			MOV esi, esp
+			name EQU WORD PTR [esi]
+			MOV name, ax
+			JMP done
 done:
+POP ebx
 ENDM
 
 ; @ Desc:		Determines if a pc signifies an empty square (is NULL)
