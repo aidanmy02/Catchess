@@ -197,8 +197,15 @@ getPawnMovesNotCapt MACRO bc:REQ, p:REQ, name:REQ
 		MOV bh, TRUE
 	getMoves:
 		ADD ah, bl
+		PUSH ax
+		isValidSquare ax
+		TEST ax, TRUE
+		JZ cleanStack
+		POP ax
 		CMP bh, TRUE
 		JNZ fwd1Only
+			; fwd2 does not require isValidSquare because the initial condition
+			;	tested above ensures that the square is always on the board
 			SUB esp, 4
 			MOV esi, esp
 			name EQU WORD PTR [esi]
@@ -214,6 +221,8 @@ getPawnMovesNotCapt MACRO bc:REQ, p:REQ, name:REQ
 			MOV name, ax
 			MOV eax, 1
 			JMP done
+	cleanStack:
+		POP bx	; discard coord
 done:
 POP ebx
 ENDM
