@@ -10,6 +10,7 @@ INCLUDE MoveDef.inc
 INCLUDE Macros.inc
 INCLUDE MoveStructs.inc
 
+PUBLIC KnightCheck
 PUBLIC KnightMove
 EXTERN GetSquareContentMv:PROTO
 EXTERN MoveProc:PROTO

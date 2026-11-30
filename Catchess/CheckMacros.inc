@@ -21,7 +21,9 @@ getOpColorPiece MACRO pc1, pc2
 		JMP done
 	blackPc:
 		charToUpper pc2
+done:
 ENDM
+
 ; @ Desc:		Gets the opposite colored king's coord
 getOpColorKingCoord MACRO piece, ptrCMsg
 ; @ Params:		BYTE:	pc			-	a piece code
@@ -34,9 +36,10 @@ getOpColorKingCoord MACRO piece, ptrCMsg
 
 	copyStruct SIZEOF CHECKMSG, esi, OFFSET checkPass
 	MOV checkPass.uMsg, CP_KINGPOS
-	getOpColorKing al
-	MOV piece, al
-	MOV checkPass.pc, al
+	MOV ah, WKING
+	getOpColorPiece al, ah
+	MOV piece, ah
+	MOV checkPass.pc, ah
 	MOV al, ADAPT_CHECKMSG
 	CALL CheckAdapter
 	MOV ax, checkPass.curCoord
