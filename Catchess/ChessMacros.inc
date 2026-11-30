@@ -1,13 +1,21 @@
 ; @ Desc:		Allocates local variable on stack for a getMoves macro
-allocMoves MACRO numMoves
+allocMoves MACRO numMoves:REQ, name:REQ, regs
 ; @ Params:		DWORD:	numMoves	-	the number of moves that was passed back by getMoves
 ; @ Result:		Local variable deallocated
 ; @ Comments:	Preserves eax
 	PUSHM < eax, numMoves >
-	PUSH eax
-	SHL eax, 1	; Multiply by two since moves are WORDs
+	POP eax
+	SHL eax, 1					; Multiply by two since moves are WORDs
+	ADD eax, TYPE DWORD			; For eax pushed on stack
+	ADD esp, eax				; Go to where pushad push occured
+	FOR reg, <regs>
+		POP reg
+		ADD eax, TYPE reg		; To ensure stack returns to correct position
+	ENDM
 	SUB esp, eax
 	POP eax
+	MOV esi, esp
+	name EQU WORD PTR [esi]
 ENDM
 
 ; @ Desc:		Deallocates local variable on stack after a getMoves macro
@@ -194,7 +202,7 @@ getPawnMovesNotCapt MACRO bc:REQ, p:REQ, name:REQ
 ;				if no valid squares, esi is not allocated; still need to use deallocMoves
 ;				eax, esi is overwritten
 	LOCAL blackPawn, getMoves, done
-	PUSHM < esi, edx, ecx, ebx, bc >
+	PUSHM < edi, edx, ecx, ebx >
 	MOV ecx, NULL		; counter for valid moves
 	jmpIfBlack p, blackPawn
 		POP dx
