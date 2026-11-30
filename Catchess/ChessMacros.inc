@@ -180,28 +180,39 @@ getPawnMovesNotCapt MACRO bc:REQ, p:REQ, name:REQ
 ;				esi contains ptr to local variable with name
 ;				eax contains the number of board coords at name
 ;				eax, esi is overwritten
-	LOCAL blackPawn, getMoves, fwd1, done
+	LOCAL blackPawn, getMoves, fwd1Only, done
 	PUSHM < esi, ebx, bc >
 	jmpIfBlack p, blackPawn
 		POP ax
 		MOV bx, 1
 		CMP ah, 2		; If second rank, fwd2 valid
-		JZ getMoves
+		JNZ getMoves
 		MOV bh, TRUE
 		JMP getMoves
 	blackPawn:
 		POP ax
 		MOV bx, -1
 		CMP ah, 7
-		JZ getMoves
+		JNZ getMoves
 		MOV bh, TRUE
 	getMoves:
 		ADD ah, bl
 		CMP bh, TRUE
+		JNZ fwd1Only
+			SUB esp, 4
+			MOV esi, esp
+			name EQU WORD PTR [esi]
+			MOV name, ax
+			ADD ah, bl
+			MOV name[2], ax
+			MOV eax, 2
+			JMP done
+		fwd1Only:
 			SUB esp, 2
 			MOV esi, esp
 			name EQU WORD PTR [esi]
 			MOV name, ax
+			MOV eax, 1
 			JMP done
 done:
 POP ebx
