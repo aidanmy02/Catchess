@@ -130,6 +130,26 @@ getRInc MACRO dCoord
 done:
 ENDM
 
+; @ Desc:		Returns a local variable with possible knight moves
+getKnightMoves MACRO bc, name
+; @ Params:		WORD:	bc		-	a board coord
+;				LABEL:	name	-	what to call the local variable
+; @ Result:		name refers to a local variable and esi contains the ptr
+; @ Comments:	esi is restored when dealloc knight moves is called,
+;					so no need to save before calling
+	PUSHM < esi, eax
+	SUB esp, 16
+	MOV esi, esp
+ENDM
+
+; @ Desc:		Deallocates the local variable of knight moves after getKnightMoves
+deallocKnightMoves
+; @ Params:		NONE
+; @ Result:		local variable deallocated
+	ADD esp, 16
+	POP esi
+ENDM
+
 ; @ Desc:		Determines if a pc signifies an empty square (is NULL)
 isEmptySqr MACRO pc:REQ
 ; @ Params:		BYTE:	pc			-	a piece code
