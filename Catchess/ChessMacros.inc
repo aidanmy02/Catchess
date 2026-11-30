@@ -176,9 +176,10 @@ getPawnMovesNotCapt MACRO bc:REQ, p:REQ, name:REQ
 ; @ Params:		WORD:	bc		-	a board coord
 ;				BYTE:	p		-	WPAWN or BPAWN
 ;				LABEL:	name	-	name for local variable
-; @ Result:		Does not include forward 2 if it is not valid
-;				esi contains ptr to local variable with name
+; @ Result:		Does not include forward 2 if it is not 
 ;				eax contains the number of board coords at name
+;				if there were valid squares, esi contains ptr to local variable with name
+;				if no valid squares, esi is not allocated; still need to use deallocMoves
 ;				eax, esi is overwritten
 	LOCAL blackPawn, getMoves, fwd1Only, done
 	PUSHM < esi, edx, ebx, bc >
@@ -197,34 +198,28 @@ getPawnMovesNotCapt MACRO bc:REQ, p:REQ, name:REQ
 		JNZ getMoves
 		MOV bh, TRUE
 	getMoves:
+		MOV ax, dx
 		ADD ah, bl
-		PUSH ax
 		isValidSquare ax
 		TEST ax, TRUE
-		JZ cleanStack
-		POP ax
+		JZ done
 		CMP bh, TRUE
 		JNZ fwd1Only
 			; fwd2 does not require isValidSquare because the initial condition
 			;	tested above ensures that the square is always on the board
-			SUB esp, 4
-			MOV esi, esp
-			name EQU WORD PTR [esi]
 			MOV name, ax
 			ADD ah, bl
 			MOV name[2], ax
 			MOV eax, 2
 			JMP done
 		fwd1Only:
-			SUB esp, 2
-			MOV esi, esp
-			name EQU WORD PTR [esi]
 			MOV name, ax
 			MOV eax, 1
 			JMP done
 	cleanStack:
 		POP bx	; discard coord
 done:
+MOVZX eax, bh		; Save num coords that were valid
 POPM < ebx, edx >
 ENDM
 
