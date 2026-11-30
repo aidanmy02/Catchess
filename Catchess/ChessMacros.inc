@@ -4,9 +4,9 @@ allocMoves MACRO numMoves
 ; @ Result:		Local variable deallocated
 ; @ Comments:	Preserves eax
 	PUSHM < eax, numMoves >
-	POP eax
+	PUSH eax
 	SHL eax, 1	; Multiply by two since moves are WORDs
-	 SUB esp, eax
+	SUB esp, eax
 	POP eax
 ENDM
 
@@ -19,7 +19,7 @@ deallocMoves MACRO numMoves
 	POP eax
 	SHL eax, 1	; Multiply by two since moves are WORDs
 	ADD esp, eax
-	POPM < eax, esi >
+	POPM < eax, ebx, ecx, edx, esi >
 ENDM
 
 ; @ Desc:		Jumps to the label specified by the parameter if a piece is black
@@ -193,12 +193,13 @@ getPawnMovesNotCapt MACRO bc:REQ, p:REQ, name:REQ
 ;				if there were valid squares, esi contains ptr to local variable with name
 ;				if no valid squares, esi is not allocated; still need to use deallocMoves
 ;				eax, esi is overwritten
-	LOCAL blackPawn, getMoves, fwd1Only, done
+	LOCAL blackPawn, getMoves, done
 	PUSHM < esi, edx, ecx, ebx, bc >
 	MOV ecx, NULL		; counter for valid moves
 	jmpIfBlack p, blackPawn
 		POP dx
-		MOV bl, 1		
+		MOV bl, 1
+		MOV bh, FALSE	; Initialized to false for isFwd2
 		CMP dh, 2		; If second rank, fwd2 valid
 		JNZ getMoves
 		MOV bh, TRUE
@@ -206,28 +207,28 @@ getPawnMovesNotCapt MACRO bc:REQ, p:REQ, name:REQ
 	blackPawn:
 		POP dx
 		MOV bl, -1
+		MOV bh, FALSE	; Initialized to false for isFwd2
 		CMP dh, 7
 		JNZ getMoves
 		MOV bh, TRUE
 	getMoves:
+		ADD dh, bl
 		MOV ax, dx
-		ADD ah, bl
 		isValidSquare ax
 		TEST ax, TRUE
 		JZ done
-		PUSH ax
+		PUSH dx
 		INC ecx
 		CMP bh, TRUE
 		JNZ done
 			; fwd2 does not require isValidSquare because the initial condition
 			;	tested above ensures that the square is always on the board
-			ADD ah, bl
-			PUSH ax
+			ADD dh, bl
+			PUSH dx
 			INC ecx
 			JMP done
 done:
-MOVZX eax, ecx
-POPM < ebx, ecx, edx >
+allocMoves ecx
 ENDM
 
 ; @ Desc:		Determines if a pc signifies an empty square (is NULL)
