@@ -147,7 +147,7 @@ PawnCheck PROC
 	getOpColorKingCoord kPc, ptrCMsg
 	MOV kPos, ax
 
-	getPawnMovesCapt cMsg.curCoord, cMsg.pc, pMoves
+	getPawnMovesNotCapt cMsg.curCoord, cMsg.pc, pMoves
 	MOV eax, DWORD PTR pMoves
 
 	jmpIfBlack kPc, blackKing

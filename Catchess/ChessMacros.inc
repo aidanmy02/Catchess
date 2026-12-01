@@ -234,13 +234,7 @@ getPawnMovesNotCapt MACRO bc:REQ, p:REQ, name:REQ
 	getMoves:
 		ADD dh, bl
 		MOV ax, dx
-		isValidSquare ax
-		TEST ax, TRUE
-		JZ done
-		PUSH dx
-		INC ecx
-		CMP bh, TRUE
-		JNZ done
+		isValidSquareMv ax, ecx, done
 			; fwd2 does not require isValidSquare because the initial condition
 			;	tested above ensures that the square is always on the board
 			ADD dh, bl
@@ -355,8 +349,6 @@ LOCAL valid, done
 		POP bc		; Restore bc value
 		PUSH bc
 done:
-ENDM
-
 ENDM
 
 ; @ Desc:		Determines if a board coord is a valid square
