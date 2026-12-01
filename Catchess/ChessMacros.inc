@@ -339,7 +339,23 @@ isValidSquareMv MACRO bc:REQ, ctr:REQ, jmpHereIfFalse
 ;				LABEL:	jmpIfFalse			-	label to jump to if FALSE
 ; @ Result:		Jumps to lable if isValidSquare returns false
 ;				If TRUE, pushes bc on stack
-; @ Comments:	eax cannot be an argument and is overwritten
+LOCAL valid, done
+	PUSH bc
+	isValidSquare bc
+	TEST bc, TRUE
+	IFB <jmpHereIfFalse>
+		JNZ valid
+	ELSE
+		JNZ valid
+	ENDIF
+	POP bc
+	JMP done
+	valid:
+		INC ctr
+		POP bc		; Restore bc value
+		PUSH bc
+done:
+ENDM
 
 ENDM
 
