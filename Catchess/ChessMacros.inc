@@ -185,7 +185,7 @@ getPawnMovesCapt MACRO bc:REQ, p:REQ, name:REQ
 ; @ Result:		esi contains ptr to local variable with name
 ;				eax contains the number of board coords at name
 ;				esi is overwritten
-	LOCAL blackPawn, getMoves, done
+	LOCAL blackPawn, getMoves
 	PUSHM < edx, ecx, bc >
 	XOR ecx, ecx
 	jmpIfBlack p, blackPawn
@@ -197,13 +197,10 @@ getPawnMovesCapt MACRO bc:REQ, p:REQ, name:REQ
 		SUB dh, 1
 	getMoves:
 		DEC dl
-		isValidSquareMv dx, ctr
-		MOV name, ax
-		ADD al, 2
-		MOV name[2], ax
-		MOV eax, 2
-done:
-allocMoves cl, name, < ecx, edx >
+		isValidSquareMv dx, cl
+		ADD dl, 2
+		isValidSquareMv dx, cl
+	allocMoves cl, name, < ecx, edx >
 ENDM
 
 ; @ Desc:		Allocates a local variable with possible valid non-capture pawn moves 
@@ -343,16 +340,7 @@ isValidSquareMv MACRO bc:REQ, ctr:REQ, jmpHereIfFalse
 ; @ Result:		Jumps to lable if isValidSquare returns false
 ;				If TRUE, pushes bc on stack
 ; @ Comments:	eax cannot be an argument and is overwritten
-	MOV ax, bc
-	isValidMove ax
-	TEST ax, TRUE
-	IFNB <jmpHereIfFalse>
 
-	ELSE
-		JZ jmpHerIfFalse
-		PUSH bc
-		INC ctr
-	ENDIF
 ENDM
 
 ; @ Desc:		Determines if a board coord is a valid square
