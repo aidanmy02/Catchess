@@ -136,7 +136,6 @@ getBInc MACRO dCoord
 				JMP done
 
 done:
-	mathAbs al		; Set al to abs diff
 ENDM
 
 ; @ Desc:		Gets the correct increment based on the rook movement and diff coord

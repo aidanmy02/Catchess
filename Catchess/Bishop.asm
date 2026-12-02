@@ -30,19 +30,21 @@ BishopMove PROC
 	LOCAL bishopMv:MOVEMSG, ptrBishopMv:DWORD, bMvDiff:BOARDCOORD
 	copyLocal SIZEOF MOVEMSG, eax, bishopMv
 	MOV ptrBishopMv, eax
+	PUSHM < edx, ecx, ebx >
 
 	mathDiff bishopMv.curCoord.x, bishopMv.prevCoord.x
 	MOV bMvDiff.x, al
 	mathDiff bishopMv.curCoord.y, bishopMv.prevCoord.y
 	MOV bMvDiff.y, al
 
+	MOV dx, bMvDiff
 	getBInc bMvDiff
 	CMP bMvDiff, NULL	; If diff of abs vals of x diff and y diff not equal, invalid
 	JZ invalid			;
 
 	MOVZX ebx, bMvDiff	; Increment to use
-	mathAbs al			; Make diff positive
-	MOVZX ecx, al		; Diff in movement from getRInc
+	mathAbs dl			; Make diff positive
+	MOVZX ecx, dl		; Diff in movement from getRInc
 	MOVZX edx, bishopMv.prevCoord
 
 	startBishopLoop:
@@ -69,8 +71,6 @@ BishopMove PROC
 	invalid:
 		MOV al, FALSE
 		JMP done
-
-	PUSHM < edx, ecx, ebx >
 
 	done:
 	POPM < ebx, ecx, edx >
