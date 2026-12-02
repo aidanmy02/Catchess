@@ -77,7 +77,7 @@ KnightMove ENDP
 KnightCheck PROC
 ; @ Params:		PTR:	eax		-	ptr to a CHECKMSG
 ; @ Return:		BYTE:	al		-	check code
-	LOCAL cMsg:CHECKMSG, ptrCMsg:DWORD, kPos:BOARDCOORD, kPc:BYTE, nPc:BYTE
+	LOCAL cMsg:CHECKMSG, ptrCMsg:DWORD, kPc:BYTE
 	copyLocal SIZEOF CHECKMSG, eax, cMsg
 	MOV ptrCMsg, eax
 

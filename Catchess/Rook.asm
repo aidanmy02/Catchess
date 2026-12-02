@@ -96,7 +96,16 @@ RookCheck PROC
 	MOV checkPass.pc, al			;
 	MOV al, ADAPT_CHECKMSG			;
 	CALL CheckAdapter				;
+	MOV kPos, ax
 
+	SUB ax, cMsg.curCoord
+	getRInc ax
+	CMP ax, FALSE
+	JZ notCheck
+	
+
+
+	notCheck:
 	RET
 RookCheck ENDP
 
