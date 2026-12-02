@@ -47,7 +47,7 @@ getOpColorKingCoord MACRO piece, ptrCMsg
 ENDM
 
 ; @ Desc:		Tests if a square contains the input pieces
-testCheck MACRO moves, numMoves, kPc, GetSqrContProc
+testCheckNoBlock MACRO moves, numMoves, kPc, GetSqrContProc
 ; @ Param:		LABEL:					moves			-	label for an array of board coords to test for check
 ;				BYTE | WORD | DWORD:	numMoves		-	number of moves to check
 ;				BYTE:					kPc				-	the king to test for check

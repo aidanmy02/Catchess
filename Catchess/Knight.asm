@@ -86,7 +86,7 @@ KnightCheck PROC
 
 	getKnightMoves cMsg.curCoord, nMoves
 	PUSHM < ebx, eax >
-	testCheck nMoves, al, kPc, GetSquareContentCheck
+	testCheckNoBlock nMoves, al, kPc, GetSquareContentCheck
 
 	MOV ebx, eax			; Save result before deallocMoves
 	POP eax					; deallocate pMoves from stack

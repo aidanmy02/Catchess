@@ -145,7 +145,7 @@ PawnCheck PROC
 
 	getPawnMovesCapt cMsg.curCoord, cMsg.pc, pMoves
 	PUSHM < ebx, eax >
-	testCheck pMoves, al, kPc, GetSquareContentCheck
+	testCheckNoBlock pMoves, al, kPc, GetSquareContentCheck
 
 	MOV ebx, eax			; Save result before deallocMoves
 	POP eax					; deallocate pMoves from stack
