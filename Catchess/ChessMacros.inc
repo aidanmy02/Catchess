@@ -253,14 +253,23 @@ getKingMoves MACRO bc:REQ, name:REQ
 	POP ax
 	XOR ecx, ecx
 
-	INC ah						; Check square above
+	INC al						; Check square to right
 	isValidSquareMv ax, ecx
-	DEC	al						; Check upper right square
+	INC ah						; Check upper right square
 	isValidSquareMv ax, ecx
-	ADD al, 2					; Check upper left square
+	DEC	al						; Check square above
+	isValidSquareMv ax, ecx
+	DEC al						; Check upper left square
 	isValidSquareMv ax, ecx
 	DEC ah						; Check square to left
 	isValidSquareMv ax, ecx
+	DEC ah						; Check bottom left corner
+	isValidSquareMv ax, ecx
+	INC al						; Check square below
+	isValidSquareMv ax, ecx
+	INC al						; Check bottom right corner
+	isValidSquareMv ax, ecx
+	allocMoves ecx, name, <ecx>
 ENDM
 
 ; @ Desc:		Allocates a local variable with possible valid pawn moves for capturing

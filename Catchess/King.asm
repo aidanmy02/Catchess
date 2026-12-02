@@ -65,6 +65,11 @@ KingMove ENDP
 KingChecked PROC
 ; @ Params:		PTR:	eax		-	ptr to a CHECKMSG
 ; @ Return:		BYTE:	al		-	check code
+	LOCAL cMsg:CHECKMSG, ptrCMsg:DWORD, cPc
+	copyLocal SIZEOF CHECKMSG, eax, cMsg
+	MOV ptrCMsg, eax
+	getKingMoves cMsg.curCoord, kMoves
+	deallocMoves al, ah
 
 	RET
 KingChecked ENDP
