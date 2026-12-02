@@ -100,7 +100,7 @@ CheckDiscovery PROC
 	getOpColorPiece cMsg.pc, al
 	MOV cMsg.Pc, al
 	LEA eax, cMsg
-	CALL CheckDiscovery
+	CALL Discovery
 	RET
 CheckDiscovery ENDP
 

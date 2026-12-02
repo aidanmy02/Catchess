@@ -48,15 +48,8 @@ CheckProc PROC
 		CALL CheckCheck
 		TEST al, TRUE
 		JNZ isCheck
-			SUB esp, SIZEOF CHECKMSG
-			MOV esi, esp
-			copyStruct SIZEOF CHECKMSG, ptrCMsg, esi
-			MOV al, WKING
-			getOpColorPiece cMsg.pc, al
-			MOV (CHECKMSG PTR [esi]).pc, al
-			MOV eax, esi
+			LEA eax, cMsg
 			CALL CheckDiscovery
-			ADD esp, SIZEOF CHECKMSG
 			TEST al, TRUE
 			JZ done
 		isCheck:
