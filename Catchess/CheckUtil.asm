@@ -17,6 +17,7 @@ PUBLIC UpdateKingPos
 PUBLIC checkBoard
 
 EXTERN KnightCheck:PROTO
+EXTERN RookCheck:PROTO
 EXTERN PawnCheck:PROTO
 
 EXTERN BoardAdapter:PROTO
@@ -68,6 +69,8 @@ CheckCheck PROC
 		CALL PawnCheck
 	JMP done
 	rCheck:
+		LEA eax, cMsg
+		CALL RookCheck
 	qCheck:
 
 	done:

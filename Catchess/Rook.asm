@@ -3,12 +3,18 @@ INCLUDE Chess.inc
 INCLUDE ChessDef.inc
 INCLUDE ChessMacros.inc
 INCLUDE ChessStructs.inc
+INCLUDE CheckMacros.inc
+INCLUDE CheckStructs.inc
 INCLUDE BoardDef.inc
 INCLUDE MoveDef.inc
 INCLUDE Macros.inc
 INCLUDE MoveStructs.inc
 
+PUBLIC RookCheck
 PUBLIC RookMove
+
+EXTERN CheckAdapter:PROTO
+EXTERN GetSquareContentCheck:PROTO
 EXTERN GetSquareContentMv:PROTO
 EXTERN MoveProc:PROTO
 
@@ -71,6 +77,17 @@ RookMove PROC
 	POPM < ebx, ecx, edx >
 	RET
 RookMove ENDP
+
+; @ Desc:		Checks if a rook move resulted in check
+RookCheck PROC
+; @ Params:		PTR:	eax		-	ptr to a CHECKMSG
+; @ Return:		BYTE:	al		-	check code
+	LOCAL cMsg:CHECKMSG, ptrCMsg:DWORD, kPos:BOARDCOORD, kPc:BYTE
+	copyLocal SIZEOF CHECKMSG, eax, cMsg
+	MOV ptrCMsg, eax
+
+	RET
+RookCheck ENDP
 
 ; @ Desc:		Sets the value of ah to target code for rook move if relevant
 SetRookTargetMove PROC
