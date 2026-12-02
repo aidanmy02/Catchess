@@ -330,6 +330,19 @@ getOpColorPiece MACRO pc1, pc2
 done:
 ENDM
 
+; @Desc:		Gets the same colored piece compared to the first argument
+getSameColorPiece MACRO pc1, pc2
+; @ Params:		BYTE:	pc	-	a piece code
+; @ Result:		BYTE:	pc	-	piece code of the same color
+	LOCAL blackPc, done
+	jmpIfBlack pc1, blackPc
+		charToUpper pc2
+		JMP done
+	blackPc:
+		charToLower pc2
+done:
+ENDM
+
 ; @ Desc:		Determines if a pc signifies an empty square (is NULL)
 isEmptySqr MACRO pc:REQ
 ; @ Params:		BYTE:	pc			-	a piece code
