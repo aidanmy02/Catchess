@@ -252,9 +252,21 @@ getKnightMoves MACRO bc, name
 ; @ Result:		name refers to a local variable and esi contains the ptr
 ; @ Comments:	esi is restored when dealloc knight moves is called,
 ;					so no need to save before calling
-	PUSHM < esi, eax
-	SUB esp, 16
-	MOV esi, esp
+	PUSH ecx
+	PUSH bc
+	POP ax
+	ADD ah, 2		; Check knight moves 2 ranks above
+	DEC al			; Check left
+	isValidSquareMv ax, ecx
+	ADD al, 2		; Check right
+	isValidSquareMv ax, ecx
+	SUB ah, 4		; Check knight moves 2 ranks below
+	isValidSquareMv ax, ecx
+	SUB al, 2		; Check left
+	isValidSquareMv ax, ecx
+	ADD ah, 1		; Check knight moves 1 rank below
+	DEC al			; Check left
+	isValidSquareMv ax, ecx
 ENDM
 
 ; @ Desc:		Determines if a pc signifies an empty square (is NULL)
