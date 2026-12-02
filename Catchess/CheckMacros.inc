@@ -47,25 +47,32 @@ getOpColorKingCoord MACRO piece, ptrCMsg
 ENDM
 
 ; @ Desc:		Tests if a square contains the input pieces
-testCheck MACRO moves, numMoves, kPc, jmpIfCheck, GetSqrContProc
-; @ Param:		WORD:					moves			-	an array of board coords to test for check
+testCheck MACRO moves, numMoves, kPc, GetSqrContProc
+; @ Param:		LABEL:					moves			-	label for an array of board coords to test for check
 ;				BYTE | WORD | DWORD:	numMoves		-	number of moves to check
 ;				BYTE:					kPc				-	the king to test for check
 ;				LABEL:					jmpIfCheck		-	label to jump to if check
 ;				PROC:					GetSqrContProc	-	procedure to call to get square content
 ; @ Result:		BYTE:					al				-	BOOL: TRUE if check, else FALSE
 	LOCAL isCheck, isNotCheck, done
-	PUSHM < ebx, bc >
+	PUSHM < ecx, ebx >
 	MOV bl, piece		; Save piece
-	POP ax				; Save bc
+	MOV ecx, numMoves
+	DEC ecx
+	testCheckLoop:
 	CALL GetSqrContProc
 	CMP al, bl
-	JNZ isNotCheck
+	JZ isCheck
+	DEC ecx
+	CMP ecx, NULL
+	JNL isNotCheck
+
+	isCheck:
 		MOV al, TRUE
 		JMP done
 	isNotCheck:
 		MOV al, FALSE
 
 done:
-POPM < ebx, edx >
+POPM < ebx, ecx >
 ENDM
