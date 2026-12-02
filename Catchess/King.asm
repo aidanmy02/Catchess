@@ -42,11 +42,28 @@ KingMove PROC
 	MOV ax, kMvDiff
 	OR ax, 0101h		; Set bit 0 of x and y coords
 	XOR ax, 0101h		; If any other bit than bit 0 is set, then invalid
-	JNZ invalid			;
+	JNZ castle			;
 
 	isValidDest kingMv.curCoord, <>,\
 				kingMv.prevPc, kingMv.curPc,\
 				<isDiffColor>, invalid
+	
+	castle:
+		jmpIfBlack kingMv.prevPc, blackKing
+			CMP kingMv.prevCoord.y, 1
+			JNZ invalid
+			CMP kingMv.curCoord.y, 1
+			JNZ invalid
+			JMP xCastle
+		blackKing:
+			CMP kingMv.prevCoord.y, 8
+			JNZ invalid
+			CMP kingMv.curCoord.y, 8
+			JNZ invalid
+		xCastle:
+			CMP kingMv.prevCoord.x, 5
+			JNZ invalid
+			
 
 	valid:
 		MOV al, TRUE
