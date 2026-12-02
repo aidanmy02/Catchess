@@ -373,6 +373,24 @@ LOCAL hPosLoop, hNegLoop, vPosLoop, vNegLoop,\
 	MOV bx, HPOS
 	XOR ecx, ecx
 
+	hPosLoop:
+		ADD ax, bx
+		isValidSquareMv ax, ecx, initHNegLoop	; If square is not valid, then next inc
+	JMP hPosLoop
+	initHNegLoop:
+		MOV ax, dx
+		MOV bx, HNEG
+	hNegLoop:
+		ADD ax, bx
+		isValidSquareMv ax, ecx, initVPosLoop	; If square is not valid, then next inc
+	JMP hNegLoop
+	initVPosLoop:
+		MOV ax, dx
+		MOV bx, VPOS
+	vPosLoop:
+		ADD ax, bx
+		isValidSquareMv ax, ecx, initVNegLoop	; If square is not valid, then next inc
+	JMP vPosLoop
 
 done:
 allocMoves ecx, name, < ebx, ecx, edx >
