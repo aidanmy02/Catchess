@@ -281,6 +281,22 @@ getKnightMoves MACRO bc, name
 	allocMoves ecx, nMoves, <ecx>
 ENDM
 
+; @ Desc:		Gets rook moves in the direction of the increment provided
+getRookMovesDirected MACRO bc:REQ, incr:REQ, name:REQ
+; @ Params:		WORD:	bc			-	a board coord
+;				WORD:	incr		-	increment for rook moves
+;				LABEL:	name		-	name for local variable
+; @ Result:		name refers to a local variable and esi contains the ptr
+	LOCAL rMoveLoop, done
+	PUSHM < ebx, bc >
+	MOVM ebx, incr
+	POP ax
+
+	rMoveLoop:
+
+done:
+ENDM
+
 ; @ Desc:		Determines if a pc signifies an empty square (is NULL)
 isEmptySqr MACRO pc:REQ
 ; @ Params:		BYTE:	pc			-	a piece code
