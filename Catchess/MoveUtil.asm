@@ -64,45 +64,47 @@ MoveCheck PROC
 	bishopMv:
 		MOV eax, ptrMvCheck
 		CALL BishopMove
-		JMP done
+		JMP checkDiscovery
 
 	kingMv:
 		MOV eax, ptrMvCheck
 		CALL KingMove
 		TEST al, TRUE	; If king move invalid, done
-		JZ done
+		JZ checkDiscovery
 		MOV mvCheck.uMsg, BP_KINGCHECKED
 		MOV al, mvCheck.prevPc
 		MOV mvCheck.curPc, al
 		copyStruct SIZEOF MOVEMSG, ptrMvCheck, OFFSET movePass
 		MOV al, ADAPT_MOVEMSG
 		CALL BoardAdapter
-		JMP done
+		JMP checkDiscovery
 
 	knightMv:
 		MOV eax, ptrMvCheck
 		CALL KnightMove
-		JMP done
+		JMP checkDiscovery
 
 	pawnMv:
 		MOV eax, ptrMvCheck
 		CALL PawnMove
-		JMP done
+		JMP checkDiscovery
 
 	rookMv:
 		MOV eax, ptrMvCheck
 		CALL RookMove
-		TEST al, TRUE	; If rook move invalid, jump
-		JZ done			;
+		TEST al, TRUE		; If rook move invalid, jump
+		JZ done				;
 		MOV eax, ptrMvCheck
 		CALL SetRookTargetMove
 		MOV al, TRUE
-		JMP done
+		JMP checkDiscovery
 
 	queenMv:
 		MOV eax, ptrMvCheck
 		CALL QueenMove
-		JMP done
+		JMP checkDiscovery
+
+	checkDiscovery:
 
 	done:
 	RET
