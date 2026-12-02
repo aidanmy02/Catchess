@@ -89,6 +89,13 @@ ENDM
 
 ; @ Desc:		Tests if a square contains the input pieces
 testCheckWithBlock MACRO moves, numMoves, kPc, GetSqrContProc
+; @ Param:		LABEL:					moves			-	label for an array of board coords to test for check
+;				BYTE | WORD | DWORD:	numMoves		-	number of moves to check
+;				BYTE:					kPc				-	the king to test for check
+;				LABEL:					jmpIfCheck		-	label to jump to if check
+;				PROC:					GetSqrContProc	-	procedure to call to get square content
+; @ Result:		BYTE:					al				-	BOOL: TRUE if check, else FALSE
+; @ Comments:	The array of values must be in order the should be checked for a blocking piece
 	LOCAL testCheckLoop, isCheck, isNotCheck, done
 	PUSHM < ecx, ebx >
 	IFIDNI <numMoves>, <bl>
@@ -107,6 +114,8 @@ testCheckWithBlock MACRO moves, numMoves, kPc, GetSqrContProc
 	CALL GetSqrContProc
 	CMP al, bl
 	JZ isCheck
+	CMP al, NULL
+	JNZ isNotCheck
 	DEC ecx
 	CMP ecx, NULL
 	JNL testCheckLoop
