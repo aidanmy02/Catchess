@@ -65,22 +65,32 @@ KingMove ENDP
 KingChecked PROC
 ; @ Params:		PTR:	eax		-	ptr to a CHECKMSG
 ; @ Return:		BYTE:	al		-	check code
-	LOCAL cMsg:CHECKMSG, ptrCMsg:DWORD, cPc:BYTE
+	LOCAL cMsg:CHECKMSG, ptrCMsg:DWORD, cPc:BYTE, qPc:BYTE
 	copyLocal SIZEOF CHECKMSG, eax, cMsg
 	MOV ptrCMsg, eax
 	PUSH edi			; To be used as offset for queen moves
 
 	MOV cPc, WBISHOP
-	getOpcolorPiece cMsg.pc, cPc
+	getOpColorPiece cMsg.pc, cPc
+	MOV qPc, WQUEEN
+	getOpColorPiece cMsg.pc, qPc
 
-	getBishopMovesUndirected cMsg.curCoord, bMoves
+	getBishopMovesDirected cMsg.curCoord, FPOS, bMoves
 	MOV edi, esi		; Save offset for queen test
 	PUSHM < ebx, eax >
 	testCheckWithBlock bMoves, al, cPc, GetSquareContentCheck
 	TEST al, TRUE
-	JMP done
+	JNZ done
+	testCheckWithBlock bMoves, al, qPc, GetSquareContentCheck
+	TEST al, TRUE
+	JNZ done
 	
 	done:
+	MOV ebx, eax			; Save result before deallocMoves
+	POP eax					; deallocate pMoves from stack
+	deallocMoves al, ah		;
+	MOV eax, ebx			; Restore result
+	POP ebx					; Restore ecx
 	RET
 KingChecked ENDP
 END

@@ -72,6 +72,8 @@ MoveCheck PROC
 		TEST al, TRUE	; If king move invalid, done
 		JZ done
 		MOV mvCheck.uMsg, BP_KINGCHECKED
+		MOV al, mvCheck.prevPc
+		MOV mvCheck.curPc, al
 		copyStruct SIZEOF MOVEMSG, ptrMvCheck, OFFSET movePass
 		MOV al, ADAPT_MOVEMSG
 		CALL BoardAdapter
