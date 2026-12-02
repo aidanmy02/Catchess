@@ -15,6 +15,7 @@ PUBLIC KnightCheck
 PUBLIC KnightMove
 
 EXTERN CheckAdapter:PROTO
+EXTERN GetSquareContentCheck:PROTO
 EXTERN GetSquareContentMv:PROTO
 EXTERN MoveProc:PROTO
 
@@ -79,16 +80,19 @@ KnightCheck PROC
 	LOCAL cMsg:CHECKMSG, ptrCMsg:DWORD, kPos:BOARDCOORD, kPc:BYTE, nPc:BYTE
 	copyLocal SIZEOF CHECKMSG, eax, cMsg
 	MOV ptrCMsg, eax
-	PUSH ebx
 
-	MOV al, cMsg.pc
-	MOV kPc, al
-	getOpColorKingCoord kPc, ptrCMsg
-	MOV kPos, ax
+	MOV kPc, WKING					; Get the opposite color king
+	getOpColorPiece cMsg.pc, kPc	;
 
 	getKnightMoves cMsg.curCoord, nMoves
-	
-	POP ebx
+	PUSHM < ebx, eax >
+	testCheck nMoves, al, kPc, GetSquareContentCheck
+
+	MOV ebx, eax			; Save result before deallocMoves
+	POP eax					; deallocate pMoves from stack
+	deallocMoves al, ah		;
+	MOV eax, ebx			; Restore result
+	POP ebx					; Restore ecx
 	RET
 KnightCheck ENDP
 END
