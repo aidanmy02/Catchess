@@ -113,8 +113,19 @@ CheckDiscovery PROC
 	SUB dh, kPos.y
 	MOV ax, dx
 	GetRInc ax
-	CMP ax, FALSE
-	JZ bqCheckDiscovery
+	CMP ax, FALSE			; If not on a rook path, check bishop/queen discovery
+	JZ bqCheckDiscovery		;
+		CMP al, NULL			; If piece started in same file as king, check if it moved out of file
+		JZ vertDiscovery		;
+			MOV al, cMsg.prevCoord.y
+			CMP al, cMsg.curCoord.y
+			JZ done				; If didn't move off rank, no discovery
+			JMP getCheckStatus
+		vertDiscovery:
+			MOV al, cMsg.prevCoord.x
+			CMP al, cMsg.curCoord.x
+			JZ done				; If didn't move off file, no discovery
+			JMP getCheckStatus
 	MOV bx, ax
 	MOV dx, cMsg.curCoord
 	SUB dl, kPos.x
@@ -124,7 +135,8 @@ CheckDiscovery PROC
 	JZ rqDiscovery
 	rqDiscovery:
 	bqCheckDiscovery:
-
+	getCheckStatus:
+	done:
 	POPM < ebx, ecx, edx >
 	RET
 CheckDiscovery ENDP
