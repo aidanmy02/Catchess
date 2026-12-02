@@ -534,11 +534,7 @@ TrackedMoveHandler PROC
 		JMP done
 
 	kMove:
-		copyStruct SIZEOF BOARDMSG, ptrGetTrackedCode, OFFSET boardPass
-		MOV boardPass.uMsg, CP_TRACKEDMOVE
-		MOV al, ADAPT_BOARDMSG
-		MOV ah, TM_KMOVE
-		CALL CheckAdapter
+		
 
 	done:
 	RET
@@ -558,8 +554,11 @@ UpdateTrackedMove PROC
 	charToLower al
 	CMP al, 'k'
 	JNZ done
-		MOV eax, esi
-		CALL TrackedMoveHandler
+		copyStruct SIZEOF BOARDMSG, esi, OFFSET boardPass
+		MOV boardPass.uMsg, CP_TRACKEDMOVE
+		MOV al, ADAPT_BOARDMSG
+		MOV ah, TM_KMOVE
+		CALL CheckAdapter
 
 	done:
 	POPM < eax, esi >

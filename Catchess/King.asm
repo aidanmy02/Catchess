@@ -47,7 +47,8 @@ KingMove PROC
 	isValidDest kingMv.curCoord, <>,\
 				kingMv.prevPc, kingMv.curPc,\
 				<isDiffColor>, invalid
-	
+	JMP done
+
 	castle:
 		jmpIfBlack kingMv.prevPc, blackKing
 			CMP kingMv.prevCoord.y, 1

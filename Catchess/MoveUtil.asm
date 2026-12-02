@@ -77,6 +77,7 @@ MoveCheck PROC
 		copyStruct SIZEOF MOVEMSG, ptrMvCheck, OFFSET movePass
 		MOV al, ADAPT_MOVEMSG
 		CALL BoardAdapter
+		XOR al, TRUE		; If check, then not valid and if not check, then valid
 		JMP checkDiscovery
 
 	knightMv:
