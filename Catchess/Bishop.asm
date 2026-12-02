@@ -17,6 +17,8 @@ EXTERN CheckAdapter:PROTO
 EXTERN GetSquareContentCheck:PROTO
 EXTERN GetSquareContentMv:PROTO
 EXTERN MoveProc:PROTO
+
+EXTERN checkPass:CHECKMSG
 EXTERN moveBoard:BOARDSTRUCT
 EXTERN moveRet:MOVEMSG
 
@@ -77,6 +79,23 @@ BishopMove ENDP
 
 ; @ Desc:		Checks if a bishop move resulted in check from the moving bishop
 BishopCheck PROC
+	LOCAL cMsg:CHECKMSG, ptrCMsg:DWORD, kPos:WORD, kPc:BYTE
+	copyLocal SIZEOF CHECKMSG, eax, cMsg
+	MOV ptrCMsg, eax
+
+	MOV kPc, WKING					; Get the opposite color king
+	getOpColorPiece cMsg.pc, kPc	;
+
+	MOV checkPass.uMsg, CP_KINGPOS	; Get king position
+	MOV al, kPc						;
+	MOV checkPass.pc, al			;
+	MOV al, ADAPT_CHECKMSG			;
+	CALL CheckAdapter				;
+	MOV kPos, ax
+
+	SUB ax, cMsg.curCoord
+	getBInc ax
+	CMP ax, FALSE
 
 	RET
 BishopCheck ENDP
