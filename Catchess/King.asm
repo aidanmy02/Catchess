@@ -70,7 +70,6 @@ KingChecked PROC
 	MOV ptrCMsg, eax
 
 	PUSH edi
-	MOV edi, esp
 	SUB esp, TYPE WORD * 8
 	incs EQU WORD PTR [edi]
 	MOV incs,		FPOS
@@ -87,15 +86,26 @@ KingChecked PROC
 	MOV qPc, WQUEEN
 	getOpColorPiece cMsg.pc, qPc
 
-	getBishopMovesDirected cMsg.curCoord, FPOS, cMoves
+	MOV ecx, 3
+	XOR eax, eax
 	PUSHM < ebx, eax >
-	testCheckWithBlock cMoves, al, cPc, GetSquareContentCheck
-	TEST al, TRUE
-	JNZ done
-	POPUSH eax
-	testCheckWithBlock cMoves, al, qPc, GetSquareContentCheck
-	TEST al, TRUE
-	JNZ done
+	bqTestCheckLoop:
+		POP ebx		; restore stale register (bh) and bc count (bl) to ebx
+		getBishopMovesDirected cMsg.curCoord, incs, cMoves
+		ADD bl, al	; Add updated stale register count
+		ADD bh, ah	; Add updated num bcs pushed
+		PUSH eax
+		testCheckWithBlock cMoves, al, cPc, GetSquareContentCheck
+		TEST al, TRUE
+		JNZ done
+		POPUSH eax
+		testCheckWithBlock cMoves, al, qPc, GetSquareContentCheck
+		TEST al, TRUE
+		JNZ done
+		ADD edi, 2
+		DEC ecx
+	CMP ecx, NULL
+	JNL bqTestCheckLoop
 
 	POP ebx		; restore stale register (bh) and bc count (bl) to ebx
 	getBishopMovesDirected cMsg.curCoord, FNEG, cMoves

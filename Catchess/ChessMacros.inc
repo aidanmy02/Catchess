@@ -190,7 +190,8 @@ getBishopMovesDirected MACRO bc:REQ, incr:REQ, name:REQ
 	XOR ecx, ecx
 
 	bMoveLoop:
-		ADD ax, bx
+		ADD al, bl
+		ADD ah, bh
 		isValidSquareMv ax, ecx, done	; If square is not valid, then done
 	JMP bMoveLoop
 done:
@@ -386,7 +387,8 @@ getRookMovesDirected MACRO bc:REQ, incr:REQ, name:REQ
 	XOR ecx, ecx
 
 	rMoveLoop:
-		ADD ax, bx
+		ADD al, bl
+		ADD ah, bh
 		isValidSquareMv ax, ecx, done	; If square is not valid, then done
 	JMP rMoveLoop
 done:
