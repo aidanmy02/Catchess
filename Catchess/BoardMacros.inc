@@ -16,7 +16,7 @@ updateBoard MACRO bc, pc, ptrBoard
 ;				BYTE:	pc			-	a piece code
 ;				PTR:	ptrBoard	-	ptr to a BOARDSTRUCT
 	PUSHM < esi, ebx, eax, ptrBoard, bc >	; Move args into registers
-	MOVZX ax, pc							;
+	MOVM ax, pc								;
 	POPM < bx, esi >						;
 	PUSHM < ax, bx, esi >
 	CALL SetSqrContent
