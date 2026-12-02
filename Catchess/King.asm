@@ -129,6 +129,17 @@ KingChecked PROC
 	CMP ecx, NULL
 	JNL rqTestCheckLoop
 
+	MOV cPc, WKNIGHT
+	getOpColorPiece cMsg.pc, cPc
+	POP ebx
+	getKnightMoves cMsg.curCoord, cMoves
+	ADD bl, al
+	ADD bh, ah
+	PUSH eax
+	testCheckNoBlock cMoves, al, cPc, GetSquareContentCheck
+	TEST al, TRUE
+	JNZ done
+
 	done:
 	MOV ebx, eax			; Save result before deallocMoves
 	POP eax					; deallocate pMoves from stack
