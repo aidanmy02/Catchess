@@ -56,6 +56,12 @@ testCheck MACRO moves, numMoves, kPc, GetSqrContProc
 ; @ Result:		BYTE:					al				-	BOOL: TRUE if check, else FALSE
 	LOCAL isCheck, isNotCheck, done
 	PUSHM < ecx, ebx >
+	IFIDNI <numMoves>, <bl>
+		PUSH bx
+		MOV bl, kPc
+		POP cx
+		AND ecx, 0FFh
+	ENDIF
 	MOV bl, piece		; Save piece
 	MOV ecx, numMoves
 	DEC ecx
