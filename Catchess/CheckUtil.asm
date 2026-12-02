@@ -131,6 +131,12 @@ CheckDiscovery PROC
 		MOV al, WROOK
 		getOpColorPiece cMsg.pc, al
 		testcheckWithBlock rMoves, bl, al, GetSquareContentCheck
+		TEST al, TRUE
+		JNZ dealloc
+		POPUSH ebx
+		MOV al, WQUEEN
+		getOpColorPiece cMsg.pc, al
+		testcheckWithBlock rMoves, bl, al, GetSquareContentCheck
 	JMP dealloc
 
 	bqDiscovery:
@@ -152,6 +158,8 @@ CheckDiscovery PROC
 		MOV al, WBISHOP
 		getOpColorPiece cMsg.pc, al
 		testcheckWithBlock bMoves, bl, al, GetSquareContentCheck
+		TEST al, TRUE
+		JNZ dealloc
 		POPUSH ebx
 		MOV al, WQUEEN
 		getOpColorPiece cMsg.pc, al

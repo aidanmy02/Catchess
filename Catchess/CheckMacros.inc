@@ -43,19 +43,19 @@ testCheckNoBlock MACRO moves, numMoves, kPc, GetSqrContProc
 ; @ Result:		BYTE:					al				-	BOOL: TRUE if check, else FALSE
 	LOCAL testCheckLoop, isCheck, isNotCheck, done
 	PUSHM < ecx, ebx >
+	CMP numMoves, NULL
+	JZ isNotCheck
 	IFIDNI <numMoves>, <bl>
 		PUSH bx
 		MOV bl, kPc
 		POP cx
 		AND ecx, 0FFh
+		DEC ecx
 	ELSE
 		MOV bl, kPc			; Save piece
 		MOVM ecx, numMoves
 		DEC ecx
 	ENDIF
-
-	CMP ecx, NULL	; No moves to check case
-	JZ isNotCheck	;
 
 	testCheckLoop:
 	MOV ax, moves[ecx * TYPE BOARDCOORD]
