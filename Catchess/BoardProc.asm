@@ -59,6 +59,8 @@ BoardProc PROC
 	JZ check
 	CMP bpMsg.uMsg, BP_KINGCHECKED
 	JZ kingChecked
+	CMP bpMsg.uMsg, BP_DISCOVERY
+	JZ discovery
 	CMP bpMsg.uMsg, BP_ENPASSANT
 	JZ enPassant
 	JMP done
@@ -87,6 +89,9 @@ BoardProc PROC
 	check:
 		MOV bpMsg.mv, MV_CHECK
 		JMP updateSqr
+
+	discovery:
+	JMP done
 
 	enPassant:
 		XOR ax, ax				; Set square content on boards to null

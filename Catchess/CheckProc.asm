@@ -39,6 +39,8 @@ CheckProc PROC
 	JZ kingPos
 	CMP cMsg.uMsg, CP_KINGCHECKED
 	JZ kChecked
+	CMP cMsg.uMsg, CP_DISCOVERY
+	JZ discovery
 	CMP cMsg.uMsg, CP_TRACKEDMOVE
 	JZ trackedMove
 	JMP done
@@ -55,6 +57,9 @@ CheckProc PROC
 		isCheck:
 			MOV al, cMsg.pc
 			CALL SendCheck
+	JMP done
+
+	discovery:
 	JMP done
 
 	kChecked:
