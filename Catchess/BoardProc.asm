@@ -97,6 +97,10 @@ BoardProc PROC
 		JMP updateSqr
 		
 	kingChecked:
+		MOV bpMsg.uMsg, CP_KINGCHECKED
+		copyStruct SIZEOF BOARDMSG, ptrBpMsg, OFFSET boardPass
+		MOV al, ADAPT_BOARDMSG
+		CALL CheckAdapter
 		JMP done
 	trackedMv:
 		MOV eax, ptrBpMsg

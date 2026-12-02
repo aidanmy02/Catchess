@@ -12,6 +12,7 @@ PUBLIC checkPass
 
 EXTERN CheckCheck:PROTO
 EXTERN GetKingPos:PROTO
+EXTERN KingChecked:PROTO
 EXTERN SendCheck:PROTO
 EXTERN UpdateKingPos:PROTO
 
@@ -36,7 +37,7 @@ CheckProc PROC
 	CMP cMsg.uMsg, CP_KINGPOS
 	JZ kingPos
 	CMP cMsg.uMsg, CP_KINGCHECKED
-	JZ kingChecked
+	JZ kChecked
 	CMP cMsg.uMsg, CP_TRACKEDMOVE
 	JZ trackedMove
 	JMP done
@@ -50,8 +51,11 @@ CheckProc PROC
 		CALL SendCheck
 	JMP done
 
-	kingChecked:
+	kChecked:
+		LEA eax, cMsg
+		CALL KingChecked
 	JMP done
+
 	kingPos:
 		MOV al, cMsg.pc
 		CALL GetKingPos

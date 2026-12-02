@@ -23,7 +23,7 @@ EXTERN BoardAdapter:PROTO
 EXTERN GetSqrContent:PROTO
 
 EXTERN moveBoard:BOARDSTRUCT
-
+EXTERN movePass:MOVEMSG
 .code
 ; @ Desc:		Determines if it is a player's turn
 IsTurn PROC
@@ -69,6 +69,12 @@ MoveCheck PROC
 	kingMv:
 		MOV eax, ptrMvCheck
 		CALL KingMove
+		TEST al, TRUE	; If king move invalid, done
+		JZ done
+		MOV mvCheck.uMsg, BP_KINGCHECKED
+		copyStruct SIZEOF MOVEMSG, ptrMvCheck, OFFSET movePass
+		MOV al, ADAPT_MOVEMSG
+		CALL BoardAdapter
 		JMP done
 
 	knightMv:
