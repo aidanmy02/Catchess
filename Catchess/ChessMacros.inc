@@ -197,6 +197,26 @@ done:
 allocMoves ecx, name, < ebx, ecx >
 ENDM
 
+; @ Desc:		Gets bishop moves in all possible directions
+getBishopMovesUndirected MACRO bc:REQ, name:REQ
+; @ Params:		WORD:	bc			-	a board coord
+;				LABEL:	name		-	name for local variable
+; @ Result:		name refers to a local variable and esi contains the ptr
+	LOCAL fwdPosLoop, fwdNegLoop, bwdPosLoop, bwdNegLoop,\
+		  initFwdNegLoop, initBwdPosLoop, initBwdNegLoop, done
+	PUSHM < ecx, ebx, bc, bc >
+	POP ax
+	MOV bx, FPOS
+	XOR ecx, ecx
+
+	fwdPosLoop:
+		ADD ax, bx
+		isValidSquareMv ax, ecx, done	; If square is not valid, then done
+	JMP fwdPosLoop
+done:
+allocMoves ecx, name, < ebx, ecx >
+ENDM
+
 ; @ Desc:		Allocates a local variable with possible valid pawn moves for capturing
 getPawnMovesCapt MACRO bc:REQ, p:REQ, name:REQ
 ; @ Params:		WORD:	bc		-	a board coord
