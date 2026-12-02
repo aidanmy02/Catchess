@@ -13,7 +13,6 @@ INCLUDE MoveStructs.inc
 PUBLIC QueenCheck
 PUBLIC QueenMove
 
-EXTERN CheckAdapter:PROTO
 EXTERN GetSquareContentMv:PROTO
 EXTERN MoveProc:PROTO
 
@@ -68,9 +67,26 @@ QueenMove ENDP
 QueenCheck PROC
 ; @ Params:		PTR:	eax		-	ptr to a CHECKMSG
 ; @ Return:		BYTE:	al		-	check code
-	LOCAL cMsg:CHECKMSG, ptrCMsg:DWORD, kPos:BOARDCOORD, kPc:BYTE
+	LOCAL cMsg:CHECKMSG, ptrCMsg:DWORD
 	copyLocal SIZEOF CHECKMSG, eax, cMsg
 	MOV ptrCMsg, eax
 
+	MOV al, WROOK
+	getSameColorPiece cMsg.pc, al
+	MOV cMsg.pc, al			; Call RookMove through MoveProc
+	MOV eax, ptrCMsg		;
+	CALL RookCheck			;
+	TEST al, TRUE			; If rook move valid, the queen move valid
+	JNZ done				;
+
+	MOV al, WBISHOP
+	getSameColorPiece cMsg.pc, al
+	MOV cMsg.pc, al			; Call BishopMove through MoveProc
+	MOV eax, ptrCMsg		;
+	CALL BishopCheck		;
+	TEST al, TRUE			; If bishop move valid, the queen move valid
+
+	done:
+	RET
 QueenCheck ENDP
 END
