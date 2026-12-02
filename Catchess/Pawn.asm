@@ -142,10 +142,8 @@ PawnCheck PROC
 
 	PUSH ecx
 
-	MOV al, cMsg.pc
-	MOV kPc, al
-	getOpColorKingCoord kPc, ptrCMsg
-	MOV kPos, ax
+	MOV kPc, WKING					; Get the opposite color king
+	getOpColorPiece cMsg.pc, kPc	;
 
 	getPawnMovesCapt cMsg.curCoord, cMsg.pc, pMoves
 	PUSH eax
@@ -160,13 +158,6 @@ PawnCheck PROC
 		CMP ecx, NULL	; Loop until negative
 		JNL testPawnCheck	;
 		JMP done
-	
-	testPCheck:
-		ADD ah, bl
-		DEC al				; Check left
-		testCheck ax, cMsg.pc
-		TEST al, TRUE
-		JNZ done
 
 	done:
 	MOV ecx, eax			; Save result before deallocMoves
