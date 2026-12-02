@@ -104,10 +104,6 @@ CheckDiscovery PROC
 	CALL CheckAdapter
 	MOV kPos, ax
 
-	mathAbsDiff cMsg.prevCoord.x, kPos.x
-	MOV bl, al
-	mathAbsDiff cMsg.prevCoord.y, kPos.y
-	MOV bh, al
 	MOV dx, cMsg.prevCoord
 	SUB dl, kPos.x
 	SUB dh, kPos.y
@@ -126,12 +122,6 @@ CheckDiscovery PROC
 			CMP al, cMsg.curCoord.x
 			JZ done				; If didn't move off file, no discovery
 			JMP getCheckStatus
-	MOV bx, ax
-	MOV dx, cMsg.curCoord
-	SUB dl, kPos.x
-	SUB dh, kPos.y
-	MOV ax, dx
-	CMP ax, FALSE
 	JZ rqDiscovery
 	rqDiscovery:
 	bqCheckDiscovery:
