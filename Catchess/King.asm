@@ -108,6 +108,26 @@ KingChecked PROC
 	CMP ecx, NULL
 	JNL bqTestCheckLoop
 
+	MOV ecx, 3
+	MOV cPc, WROOK
+	getOpColorPiece cMsg.pc, cPc
+	rqTestCheckLoop:
+		POP ebx		; restore stale register (bh) and bc count (bl) to ebx
+		getRookMovesDirected cMsg.curCoord, incs, cMoves
+		ADD bl, al	; Add updated stale register count
+		ADD bh, ah	; Add updated num bcs pushed
+		PUSH eax
+		testCheckWithBlock cMoves, al, cPc, GetSquareContentCheck
+		TEST al, TRUE
+		JNZ done
+		POPUSH eax
+		testCheckWithBlock cMoves, al, qPc, GetSquareContentCheck
+		TEST al, TRUE
+		JNZ done
+		ADD edi, 2
+		DEC ecx
+	CMP ecx, NULL
+	JNL rqTestCheckLoop
 
 	done:
 	MOV ebx, eax			; Save result before deallocMoves
