@@ -101,6 +101,23 @@ testCheckWithBlock MACRO moves, numMoves, kPc, GetSqrContProc
 		MOVM ecx, numMoves
 		DEC ecx
 	ENDIF
+
+	testCheckLoop:
+	MOV ax, moves[ecx * TYPE BOARDCOORD]
+	CALL GetSqrContProc
+	CMP al, bl
+	JZ isCheck
+	DEC ecx
+	CMP ecx, NULL
+	JNL testCheckLoop
+	JMP isNotCheck
+
+	isCheck:
+		MOV al, TRUE
+		JMP done
+	isNotCheck:
+		MOV al, FALSE
+
 done:
 POPM < ebx, ecx >
 ENDM
