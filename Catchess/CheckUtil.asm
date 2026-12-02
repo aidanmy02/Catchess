@@ -88,8 +88,24 @@ CheckCheck PROC
 	RET
 CheckCheck ENDP
 
-; @ Desc:		Checks if a move causes a discovered check
+; @ Desc:		Initializes CHECKMSG and calls Discovery
 CheckDiscovery PROC
+; @ Params:		DWORD:	eax	-	ptr to a CHECKMSG
+; @ Return:		BYTE:	al	-	TRUE if discovered check, else FALSE
+	LOCAL cMsg:CHECKMSG, ptrCMsg:DWORD, kPos:BOARDCOORD
+	copyLocal SIZEOF CHECKMSG, eax, cMsg
+	MOV ptrCMsg, eax
+
+	MOV al, WKING
+	getOpColorPiece cMsg.pc, al
+	MOV cMsg.Pc, al
+	LEA eax, cMsg
+	CALL CheckDiscovery
+	RET
+CheckDiscovery ENDP
+
+; @ Desc:		Checks if a move causes a discovered check
+Discovery PROC
 ; @ Params:		DWORD:	eax	-	ptr to a CHECKMSG containing WKING or BKING
 ; @				
 ; @ Return:		BYTE:	al	-	TRUE if discovered check, else FALSE
@@ -180,7 +196,7 @@ CheckDiscovery PROC
 	done:
 	POP ebx
 	RET
-CheckDiscovery ENDP
+Discovery ENDP
 
 ; @ Desc:		Gets the specified king's position
 GetKingPos PROC
