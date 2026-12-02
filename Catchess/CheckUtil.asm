@@ -96,7 +96,7 @@ CheckDiscovery PROC
 	LOCAL cMsg:CHECKMSG, ptrCMsg:DWORD, kPos:BOARDCOORD
 	copyLocal SIZEOF CHECKMSG, eax, cMsg
 	MOV ptrCMsg, eax
-	PUSHM < edx, ecx, ebx >
+	PUSH ebx
 
 	MOV cMsg.uMsg, CP_KINGPOS
 	copyStruct SIZEOF CHECKMSG, ptrCMsg, OFFSET checkPass
@@ -104,10 +104,10 @@ CheckDiscovery PROC
 	CALL CheckAdapter
 	MOV kPos, ax
 
-	MOV dx, cMsg.prevCoord
-	SUB dl, kPos.x
-	SUB dh, kPos.y
-	MOV ax, dx
+	MOV bx, cMsg.prevCoord
+	SUB bl, kPos.x
+	SUB bh, kPos.y
+	MOV ax, bx
 	GetRInc ax
 	CMP ax, FALSE			; If not on a rook path, check bishop/queen discovery
 	JZ bqCheckDiscovery		;
@@ -116,18 +116,18 @@ CheckDiscovery PROC
 			MOV al, cMsg.prevCoord.y
 			CMP al, cMsg.curCoord.y
 			JZ done				; If didn't move off rank, no discovery
-			JMP getCheckStatus
+			JMP rqDiscovery
 		vertDiscovery:
 			MOV al, cMsg.prevCoord.x
 			CMP al, cMsg.curCoord.x
 			JZ done				; If didn't move off file, no discovery
-			JMP getCheckStatus
-	JZ rqDiscovery
+			JMP rqDiscovery
+	
 	rqDiscovery:
 	bqCheckDiscovery:
 	getCheckStatus:
 	done:
-	POPM < ebx, ecx, edx >
+	POP ebx
 	RET
 CheckDiscovery ENDP
 
