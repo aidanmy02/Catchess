@@ -68,24 +68,31 @@ KingChecked PROC
 	LOCAL cMsg:CHECKMSG, ptrCMsg:DWORD, cPc:BYTE, qPc:BYTE
 	copyLocal SIZEOF CHECKMSG, eax, cMsg
 	MOV ptrCMsg, eax
-	PUSH edi			; To be used as offset for queen moves
 
 	MOV cPc, WBISHOP
 	getOpColorPiece cMsg.pc, cPc
 	MOV qPc, WQUEEN
 	getOpColorPiece cMsg.pc, qPc
 
-	getBishopMovesDirected cMsg.curCoord, FPOS, bMoves
-	MOV edi, esi		; Save offset for queen test
+	getBishopMovesDirected cMsg.curCoord, FPOS, cMoves
 	PUSHM < ebx, eax >
-	testCheckWithBlock bMoves, al, cPc, GetSquareContentCheck
+	testCheckWithBlock cMoves, al, cPc, GetSquareContentCheck
 	TEST al, TRUE
+	JNZ done
 	POPUSH eax
-	JNZ done
-	testCheckWithBlock bMoves, al, qPc, GetSquareContentCheck
+	testCheckWithBlock cMoves, al, qPc, GetSquareContentCheck
 	TEST al, TRUE
 	JNZ done
-	
+
+	POP ebx		; restore stale register (bh) and bc count (bl) to ebx
+	getBishopMovesDirected cMsg.curCoord, FNEG, cMoves
+	ADD bl, al
+	ADD bh, ah
+	PUSH ebx
+	testCheckWithBlock cMoves, al, cPc, GetSquareContentCheck
+	TEST al, TRUE
+	JNZ done
+
 	done:
 	MOV ebx, eax			; Save result before deallocMoves
 	POP eax					; deallocate pMoves from stack
