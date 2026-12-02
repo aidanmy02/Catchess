@@ -16,6 +16,7 @@ PUBLIC UpdateKingPos
 
 PUBLIC checkBoard
 
+EXTERN BishopCheck:PROTO
 EXTERN KnightCheck:PROTO
 EXTERN RookCheck:PROTO
 EXTERN PawnCheck:PROTO
@@ -59,6 +60,9 @@ CheckCheck PROC
 	JMP done
 
 	bCheck:
+		LEA eax, cMsg
+		CALL BishopCheck
+	JMP done
 	kCheck:
 	nCheck:
 		LEA eax, cMsg
