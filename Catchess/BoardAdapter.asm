@@ -118,6 +118,7 @@ ReturnHandler PROC
 	trackedMove:
 		CMP al, TM_FWD2
 		JZ fwd2
+		JMP done
 
 		fwd2:
 			PUSH eax

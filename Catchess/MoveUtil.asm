@@ -15,6 +15,7 @@ EXTERN KnightMove:PROTO
 EXTERN PawnMove:PROTO
 EXTERN RookMove:PROTO
 EXTERN QueenMove:PROTO
+EXTERN SetRookTargetMove:PROTO
 
 EXTERN GetSqrContent:PROTO
 
@@ -80,6 +81,11 @@ MoveCheck PROC
 	rookMv:
 		MOV eax, ptrMvCheck
 		CALL RookMove
+		TEST al, TRUE	; If rook move invalid, jump
+		JZ done			;
+		MOV eax, ptrMvCheck
+		CALL SetRookTargetMove
+		MOV al, TRUE
 		JMP done
 
 	queenMv:

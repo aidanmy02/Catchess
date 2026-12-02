@@ -3,6 +3,7 @@ INCLUDE Chess.inc
 INCLUDE ChessDef.inc
 INCLUDE ChessMacros.inc
 INCLUDE ChessStructs.inc
+INCLUDE	AdapterDef.inc
 INCLUDE CheckMacros.inc
 INCLUDE CheckStructs.inc
 INCLUDE MoveDef.inc
@@ -12,6 +13,7 @@ INCLUDE MoveStructs.inc
 PUBLIC QueenCheck
 PUBLIC QueenMove
 
+EXTERN CheckAdapter:PROTO
 EXTERN GetSquareContentMv:PROTO
 EXTERN MoveProc:PROTO
 
@@ -20,6 +22,7 @@ EXTERN RookCheck:PROTO
 EXTERN BishopMove:PROTO
 EXTERN RookMove:PROTO
 
+EXTERN checkPass:CHECKMSG
 EXTERN moveBoard:BOARDSTRUCT
 EXTERN moveRet:MOVEMSG
 
@@ -36,7 +39,7 @@ QueenMove PROC
 	getSameColorPiece queenMv.prevPc, al
 	MOV queenMv.prevPc, al	; Call RookMove through MoveProc
 	MOV eax, ptrQueenMv		;
-	CALL MoveProc			;
+	CALL RookMove			;
 	TEST al, TRUE			; If rook move valid, the queen move valid
 	JNZ valid				;
 
@@ -44,7 +47,7 @@ QueenMove PROC
 	getSameColorPiece queenMv.prevPc, al
 	MOV queenMv.prevPc, al	; Call BishopMove through MoveProc
 	MOV eax, ptrQueenMv		;
-	CALL MoveProc			;
+	CALL BishopMove			;
 	TEST al, TRUE			; If bishop move valid, the queen move valid
 	JNZ valid				;
 	JMP invalid				; If neither rook nor bishop moves are valid, invalid move

@@ -13,6 +13,7 @@ INCLUDE MoveStructs.inc
 
 PUBLIC RookCheck
 PUBLIC RookMove
+PUBLIC SetRookTargetMove
 
 EXTERN CheckAdapter:PROTO
 EXTERN GetSquareContentCheck:PROTO
@@ -63,8 +64,6 @@ RookMove PROC
 		isValidDest rookMv.curCoord, <>,\
 					rookMv.prevPc, rookMv.curPc,\
 					<isDiffColor>, invalid
-		MOV eax, ptrRookMv
-		CALL SetRookTargetMove
 		JMP valid
 
 	valid:
