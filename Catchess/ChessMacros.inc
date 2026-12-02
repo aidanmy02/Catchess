@@ -235,6 +235,7 @@ getBishopMovesUndirected MACRO bc:REQ, name:REQ
 		ADD ax, bx
 		isValidSquareMv ax, ecx, done	; If square is not valid, then done
 	JMP bwdNegLoop
+
 done:
 allocMoves ecx, name, < ebx, ecx, edx >
 ENDM
@@ -357,6 +358,24 @@ getRookMovesDirected MACRO bc:REQ, incr:REQ, name:REQ
 	JMP rMoveLoop
 done:
 allocMoves ecx, name, < ebx, ecx >
+ENDM
+
+; @ Desc:		Gets rook moves in all possible directions
+getRookMovesUndirected MACRO bc:REQ, name:REQ
+; @ Params:		WORD:	bc			-	a board coord
+;				LABEL:	name		-	name for local variable
+; @ Result:		name refers to a local variable and esi contains the ptr
+LOCAL hPosLoop, hNegLoop, vPosLoop, vNegLoop,\
+		  initHPosLoop, initHNegLoop, initVPosLoop, initVNegLoop, done
+	PUSHM < edx, ecx, ebx, bc >
+	POP dx
+	MOV ax, dx
+	MOV bx, HPOS
+	XOR ecx, ecx
+
+
+done:
+allocMoves ecx, name, < ebx, ecx, edx >
 ENDM
 
 ; @Desc:		Gets the opposite colored piece compared to the first argument
