@@ -54,24 +54,28 @@ testCheck MACRO moves, numMoves, kPc, GetSqrContProc
 ;				LABEL:					jmpIfCheck		-	label to jump to if check
 ;				PROC:					GetSqrContProc	-	procedure to call to get square content
 ; @ Result:		BYTE:					al				-	BOOL: TRUE if check, else FALSE
-	LOCAL isCheck, isNotCheck, done
+	LOCAL testCheckLoop, isCheck, isNotCheck, done
 	PUSHM < ecx, ebx >
 	IFIDNI <numMoves>, <bl>
 		PUSH bx
 		MOV bl, kPc
 		POP cx
 		AND ecx, 0FFh
+	ELSE
+		MOV bl, kPc			; Save piece
+		MOVM ecx, numMoves
+		DEC ecx
 	ENDIF
-	MOV bl, piece		; Save piece
-	MOV ecx, numMoves
-	DEC ecx
+
 	testCheckLoop:
+	MOV ax, moves[ecx * TYPE BOARDCOORD]
 	CALL GetSqrContProc
 	CMP al, bl
 	JZ isCheck
 	DEC ecx
 	CMP ecx, NULL
-	JNL isNotCheck
+	JNL testCheckLoop
+	JMP isNotCheck
 
 	isCheck:
 		MOV al, TRUE

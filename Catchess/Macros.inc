@@ -220,7 +220,7 @@ MOVM MACRO reg:REQ, val:REQ
 ;				BYTE | WORD | DWORD:	val		-	a register or memory location
 ; @ Result:		reg contains val with zero extension if 8 or 16 bit register and smaller value
 ; @ Comments:	val must be less than or same size as reg
-	IF TYPE reg NEQ TYPE val
+	IF TYPE reg NE TYPE val
 		MOVZX reg, val
 	ELSE
 		MOV reg, val

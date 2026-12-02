@@ -151,7 +151,7 @@ PawnCheck PROC
 	DEC ecx			; Decrement for index
 
 	testPawnCheck:
-		testCheck pMoves[ecx * TYPE BOARDCOORD], kPc, GetSquareContentCheck
+		testCheck pMoves, al, kPc, GetSquareContentCheck
 		TEST al, TRUE
 		JNZ done
 		DEC ecx
