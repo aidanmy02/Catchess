@@ -3,6 +3,7 @@ INCLUDE Chess.inc
 INCLUDE ChessDef.inc
 INCLUDE ChessMacros.inc
 INCLUDE ChessStructs.inc
+INCLUDE	AdapterDef.inc
 INCLUDE CheckMacros.inc
 INCLUDE CheckStructs.inc
 INCLUDE BoardDef.inc
@@ -18,6 +19,7 @@ EXTERN GetSquareContentCheck:PROTO
 EXTERN GetSquareContentMv:PROTO
 EXTERN MoveProc:PROTO
 
+EXTERN checkPass:CHECKMSG
 EXTERN moveBoard:BOARDSTRUCT
 EXTERN moveRet:MOVEMSG
 
@@ -85,6 +87,15 @@ RookCheck PROC
 	LOCAL cMsg:CHECKMSG, ptrCMsg:DWORD, kPos:BOARDCOORD, kPc:BYTE
 	copyLocal SIZEOF CHECKMSG, eax, cMsg
 	MOV ptrCMsg, eax
+
+	MOV kPc, WKING					; Get the opposite color king
+	getOpColorPiece cMsg.pc, kPc	;
+
+	MOV checkPass.uMsg, CP_KINGPOS	; Get king position
+	MOV al, kPc						;
+	MOV checkPass.pc, al			;
+	MOV al, ADAPT_CHECKMSG			;
+	CALL CheckAdapter				;
 
 	RET
 RookCheck ENDP

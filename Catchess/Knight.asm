@@ -73,7 +73,7 @@ KnightMove PROC
 	RET
 KnightMove ENDP
 
-; Desc:		Checks if a pawn move resulted in check
+; Desc:		Checks if a knight move resulted in check
 KnightCheck PROC
 ; @ Params:		PTR:	eax		-	ptr to a CHECKMSG
 ; @ Return:		BYTE:	al		-	check code
