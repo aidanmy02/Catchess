@@ -102,6 +102,7 @@ BoardProc PROC
 		MOV al, ADAPT_BOARDMSG
 		CALL CheckAdapter
 		JMP done
+
 	trackedMv:
 		MOV eax, ptrBpMsg
 		CALL TrackedMoveHandler

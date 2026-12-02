@@ -244,6 +244,25 @@ done:
 allocMoves ecx, name, < ebx, ecx, edx >
 ENDM
 
+; @ Desc:		Returns a local variable with possible king moves
+getKingMoves MACRO bc:REQ, name:REQ
+; @ Params:		WORD:	bc			-	a board coord
+;				LABEL:	name		-	name for local variable
+; @ Result:		name refers to a local variable and esi contains the ptr
+	PUSHM < ecx, bc >
+	POP ax
+	XOR ecx, ecx
+
+	INC ah						; Check square above
+	isValidSquareMv ax, ecx
+	DEC	al						; Check upper right square
+	isValidSquareMv ax, ecx
+	ADD al, 2					; Check upper left square
+	isValidSquareMv ax, ecx
+	DEC ah						; Check square to left
+	isValidSquareMv ax, ecx
+ENDM
+
 ; @ Desc:		Allocates a local variable with possible valid pawn moves for capturing
 getPawnMovesCapt MACRO bc:REQ, p:REQ, name:REQ
 ; @ Params:		WORD:	bc		-	a board coord
