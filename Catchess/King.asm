@@ -69,8 +69,9 @@ KingChecked PROC
 	copyLocal SIZEOF CHECKMSG, eax, cMsg
 	MOV ptrCMsg, eax
 
-	PUSH edi
+	PUSHM < edi, ecx >
 	SUB esp, TYPE WORD * 8
+	MOV edi, esp
 	incs EQU WORD PTR [edi]
 	MOV incs,		FPOS
 	MOV incs[2],	FNEG
@@ -107,14 +108,6 @@ KingChecked PROC
 	CMP ecx, NULL
 	JNL bqTestCheckLoop
 
-	POP ebx		; restore stale register (bh) and bc count (bl) to ebx
-	getBishopMovesDirected cMsg.curCoord, FNEG, cMoves
-	ADD bl, al
-	ADD bh, ah
-	PUSH ebx
-	testCheckWithBlock cMoves, al, cPc, GetSquareContentCheck
-	TEST al, TRUE
-	JNZ done
 
 	done:
 	MOV ebx, eax			; Save result before deallocMoves
