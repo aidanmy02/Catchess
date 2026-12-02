@@ -11,19 +11,6 @@ getOpColorKing MACRO piece
 done:
 ENDM
 
-; @Desc:		Gets the opposite colored piece compared to the first argument
-getOpColorPiece MACRO pc1, pc2
-; @ Params:		BYTE:	pc	-	a piece code
-; @ Result:		BYTE:	pc	-	piece code of the opposite color king
-	LOCAL blackPc, done
-	jmpIfBlack pc1, blackPc
-		charToLower pc2
-		JMP done
-	blackPc:
-		charToUpper pc2
-done:
-ENDM
-
 ; @ Desc:		Gets the opposite colored king's coord
 getOpColorKingCoord MACRO piece, ptrCMsg
 ; @ Params:		BYTE:	pc			-	a piece code
