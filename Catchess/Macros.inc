@@ -214,6 +214,19 @@ mathDiff MACRO val1, val2
 	POP ebx
 ENDM
 
+; @ Desc:		Moves a value into a 8, 16, or 32 bit register
+MOVM MACRO reg:REQ, val:REQ
+; @ Params:		BYTE | WORD | DWORD:	reg		-	a register
+;				BYTE | WORD | DWORD:	val		-	a register or memory location
+; @ Result:		reg contains val with zero extension if 8 or 16 bit register and smaller value
+; @ Comments:	val must be less than or same size as reg
+	IF TYPE reg NEQ TYPE val
+		MOVZX reg, val
+	ELSE
+		MOV reg, val
+	ENDIF
+ENDM
+
 ; @ Description: Restores all registers after a PUSHAD instruction except eax, which is kept the same
 POPADRET MACRO
 ; @ Params:		DWORD:	eax		-	Value to be saved
