@@ -86,3 +86,21 @@ testCheckNoBlock MACRO moves, numMoves, kPc, GetSqrContProc
 done:
 POPM < ebx, ecx >
 ENDM
+
+; @ Desc:		Tests if a square contains the input pieces
+testCheckWithBlock MACRO moves, numMoves, kPc, GetSqrContProc
+	LOCAL testCheckLoop, isCheck, isNotCheck, done
+	PUSHM < ecx, ebx >
+	IFIDNI <numMoves>, <bl>
+		PUSH bx
+		MOV bl, kPc
+		POP cx
+		AND ecx, 0FFh
+	ELSE
+		MOV bl, kPc			; Save piece
+		MOVM ecx, numMoves
+		DEC ecx
+	ENDIF
+done:
+POPM < ebx, ecx >
+ENDM
