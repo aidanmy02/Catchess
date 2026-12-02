@@ -4,11 +4,7 @@ allocMoves MACRO numMoves:REQ, name:REQ, regs
 ; @ Result:		Local variable deallocated
 ; @ Comments:	esi and eax are overwritten
 ;				esi cannot be one for the regs values
-	IF TYPE numMoves EQ DWORD
-		MOV eax, numMoves
-	ELSE
-		MOVZX eax, numMoves
-	ENDIF
+	MOVM eax, numMoves
 	PUSH eax
 	SHL eax, 1					; Multiply by two since moves are WORDs
 	ADD eax, TYPE DWORD			; For eax pushed on stack

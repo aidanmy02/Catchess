@@ -67,6 +67,9 @@ testCheckNoBlock MACRO moves, numMoves, kPc, GetSqrContProc
 		DEC ecx
 	ENDIF
 
+	CMP ecx, NULL	; No moves to check case
+	JZ isNotCheck	;
+
 	testCheckLoop:
 	MOV ax, moves[ecx * TYPE BOARDCOORD]
 	CALL GetSqrContProc
@@ -108,6 +111,9 @@ testCheckWithBlock MACRO moves, numMoves, kPc, GetSqrContProc
 		MOVM ecx, numMoves
 		DEC ecx
 	ENDIF
+
+	CMP ecx, NULL	; No moves to check case
+	JZ isNotCheck	;
 
 	testCheckLoop:
 	MOV ax, moves[ecx * TYPE BOARDCOORD]
