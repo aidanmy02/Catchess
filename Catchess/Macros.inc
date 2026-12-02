@@ -257,6 +257,14 @@ POPM MACRO	regs:REQ
 	ENDM
 ENDM
 
+; @ Desc:		Pops the argument then pushes it back on stack
+POPUSH MACRO rm
+; @ Params:		WORD | DWORD:	rm	-	register or memory location
+; @ Result:		r/m popped and then pushed back on stack
+	POP rm
+	PUSH rm
+ENDM
+
 ; @ Desc:		Rounds up to align a value on a DWORD boundary for the stack
 stackAlign MACRO val
 ; @ Params:		DWORD:	val		-	a value

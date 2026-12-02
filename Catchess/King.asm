@@ -80,6 +80,7 @@ KingChecked PROC
 	PUSHM < ebx, eax >
 	testCheckWithBlock bMoves, al, cPc, GetSquareContentCheck
 	TEST al, TRUE
+	POPUSH eax
 	JNZ done
 	testCheckWithBlock bMoves, al, qPc, GetSquareContentCheck
 	TEST al, TRUE
