@@ -111,6 +111,7 @@ CheckDiscovery PROC
 	GetRInc ax
 	CMP ax, FALSE			; If not on a rook path, check bishop/queen discovery
 	JZ bqCheckDiscovery		;
+		MOV bx, ax
 		CMP al, NULL			; If piece started in same file as king, check if it moved out of file
 		JZ vertDiscovery		;
 			MOV al, cMsg.prevCoord.y
@@ -124,6 +125,14 @@ CheckDiscovery PROC
 			JMP rqDiscovery
 	
 	rqDiscovery:
+		getRookMovesDirected kPos, bx, rMoves
+		PUSHM < ebx, eax >
+		MOV bl, al
+		MOV al, WROOK
+		getOpColorPiece cMsg.pc, al
+		testcheckWithBlock rMoves, bl, al, GetSquareContentCheck
+	JMP done
+
 	bqCheckDiscovery:
 	getCheckStatus:
 	done:

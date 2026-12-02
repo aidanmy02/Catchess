@@ -102,10 +102,6 @@ BishopCheck PROC
 	JZ notCheck
 
 	getBishopMovesDirected cMsg.curCoord, ax, bMoves
-	PUSH eax
-	MOV eax, dword ptr bMoves
-	MOV eax, dword ptr bMoves + 4
-	POP eax
 	PUSHM < ebx, eax >
 	testCheckWithBlock bMoves, al, kPc, GetSquareContentCheck
 
