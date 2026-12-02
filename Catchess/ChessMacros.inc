@@ -204,8 +204,9 @@ getBishopMovesUndirected MACRO bc:REQ, name:REQ
 ; @ Result:		name refers to a local variable and esi contains the ptr
 	LOCAL fwdPosLoop, fwdNegLoop, bwdPosLoop, bwdNegLoop,\
 		  initFwdNegLoop, initBwdPosLoop, initBwdNegLoop, done
-	PUSHM < ecx, ebx, bc, bc >
-	POP ax
+	PUSHM < edx, ecx, ebx, bc >
+	POP dx
+	MOV ax, dx
 	MOV bx, FPOS
 	XOR ecx, ecx
 
@@ -216,10 +217,10 @@ getBishopMovesUndirected MACRO bc:REQ, name:REQ
 	initFwdNegLoop:
 		MOV ax, dx
 		MOV bx, FNEG
-	fwdPosLoop:
+	fwdNegLoop:
 		ADD ax, bx
 		isValidSquareMv ax, ecx, initBwdPosLoop	; If square is not valid, then next inc
-	JMP fwdPosLoop
+	JMP fwdNegLoop
 	initBwdPosLoop:
 		MOV ax, dx
 		MOV bx, BPOS
@@ -227,6 +228,13 @@ getBishopMovesUndirected MACRO bc:REQ, name:REQ
 		ADD ax, bx
 		isValidSquareMv ax, ecx, initBwdNegLoop	; If square is not valid, then next inc
 	JMP bwdPosLoop
+	initBwdNegLoop:
+		MOV ax, dx
+		MOV bx, BNEG
+	bwdNegLoop:
+		ADD ax, bx
+		isValidSquareMv ax, ecx, done	; If square is not valid, then done
+	JMP bwdNegLoop
 done:
 allocMoves ecx, name, < ebx, ecx, edx >
 ENDM
