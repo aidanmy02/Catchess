@@ -96,7 +96,7 @@ CheckDiscovery PROC
 	LOCAL cMsg:CHECKMSG, ptrCMsg:DWORD, kPos:BOARDCOORD
 	copyLocal SIZEOF CHECKMSG, eax, cMsg
 	MOV ptrCMsg, eax
-	PUSH ebx
+	PUSHM < edx, ecx, ebx >
 
 	MOV cMsg.uMsg, CP_KINGPOS
 	copyStruct SIZEOF CHECKMSG, ptrCMsg, OFFSET checkPass
@@ -108,8 +108,24 @@ CheckDiscovery PROC
 	MOV bl, al
 	mathAbsDiff cMsg.prevCoord.y, kPos.y
 	MOV bh, al
+	MOV dx, cMsg.prevCoord
+	SUB dl, kPos.x
+	SUB dh, kPos.y
+	MOV ax, dx
+	GetRInc ax
+	CMP ax, FALSE
+	JZ bqCheckDiscovery
+	MOV bx, ax
+	MOV dx, cMsg.curCoord
+	SUB dl, kPos.x
+	SUB dh, kPos.y
+	MOV ax, dx
+	CMP ax, FALSE
+	JZ rqDiscovery
+	rqDiscovery:
+	bqCheckDiscovery:
 
-	POP ebx
+	POPM < ebx, ecx, edx >
 	RET
 CheckDiscovery ENDP
 
