@@ -288,13 +288,17 @@ getRookMovesDirected MACRO bc:REQ, incr:REQ, name:REQ
 ;				LABEL:	name		-	name for local variable
 ; @ Result:		name refers to a local variable and esi contains the ptr
 	LOCAL rMoveLoop, done
-	PUSHM < ebx, bc >
-	MOVM ebx, incr
+	PUSHM < ecx, ebx, bc >
+	MOV ebx, incr
 	POP ax
+	XOR ecx, ecx
 
 	rMoveLoop:
-
+		ADD ax, bx
+		isValidSquareMv ax, ecx, done	; If square is not valid, then done
+	JMP rMoveLoop
 done:
+allocMoves ecx, name, < ebx, ecx >
 ENDM
 
 ; @ Desc:		Determines if a pc signifies an empty square (is NULL)
