@@ -14,7 +14,7 @@ INCLUDE BoardStructs.inc
 PUBLIC BoardProc
 
 PUBLIC boardPass
-
+EXTERN CheckAdapter:PROTO
 EXTERN OldBoardProc:PROTO
 EXTERN GetCheck:PROTO
 EXTERN GetMove:PROTO
@@ -57,6 +57,8 @@ BoardProc PROC
 	JZ checkStatus
 	CMP bpMsg.uMsg, BP_CHECK
 	JZ check
+	CMP bpMsg.uMsg, BP_KINGCHECKED
+	JZ kingChecked
 	CMP bpMsg.uMsg, BP_ENPASSANT
 	JZ enPassant
 	JMP done
@@ -93,7 +95,9 @@ BoardProc PROC
 		updateBoard bpMsg.curCoord, ax, OFFSET checkBoard
 		MOV bpMsg.mv, MV_OFF
 		JMP updateSqr
-
+		
+	kingChecked:
+		JMP done
 	trackedMv:
 		MOV eax, ptrBpMsg
 		CALL TrackedMoveHandler

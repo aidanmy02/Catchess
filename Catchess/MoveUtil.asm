@@ -1,7 +1,9 @@
 INCLUDE Config.inc
+INCLUDE Chess.inc
 INCLUDE ChessDef.inc
 INCLUDE ChessStructs.inc
 INCLUDE ChessMacros.inc
+INCLUDE AdapterDef.inc
 INCLUDE Macros.inc
 INCLUDE MoveStructs.inc
 
@@ -17,6 +19,7 @@ EXTERN RookMove:PROTO
 EXTERN QueenMove:PROTO
 EXTERN SetRookTargetMove:PROTO
 
+EXTERN BoardAdapter:PROTO
 EXTERN GetSqrContent:PROTO
 
 EXTERN moveBoard:BOARDSTRUCT

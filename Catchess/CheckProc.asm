@@ -35,8 +35,11 @@ CheckProc PROC
 	JZ checkStatus
 	CMP cMsg.uMsg, CP_KINGPOS
 	JZ kingPos
+	CMP cMsg.uMsg, CP_KINGCHECKED
+	JZ kingChecked
 	CMP cMsg.uMsg, CP_TRACKEDMOVE
 	JZ trackedMove
+	JMP done
 
 	checkStatus:
 		LEA eax, cMsg
@@ -47,6 +50,8 @@ CheckProc PROC
 		CALL SendCheck
 	JMP done
 
+	kingChecked:
+	JMP done
 	kingPos:
 		MOV al, cMsg.pc
 		CALL GetKingPos

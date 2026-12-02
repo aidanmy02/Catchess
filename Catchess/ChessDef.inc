@@ -25,6 +25,7 @@ BKING EQU 'k'
 CP_CHECKSTATUS	EQU		0
 CP_KINGPOS		EQU		1
 CP_TRACKEDMOVE	EQU		2
+CP_KINGCHECKED	EQU		3
 
 ; Move result types
 MV_OFF			EQU 0		; Piece moves onto square, Highlight			
