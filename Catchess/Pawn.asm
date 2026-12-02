@@ -159,12 +159,7 @@ PawnCheck PROC
 		DEC ecx
 		CMP ecx, NULL	; Loop until negative
 		JNL testPawnCheck	;
-
-	jmpIfBlack kPc, blackKing
-		MOV bl, 1		; Check rank above if white king
-		JMP testPCheck
-	blackKing:
-		MOV bl, -1		; Check rank below if black king
+		JMP done
 	
 	testPCheck:
 		ADD ah, bl
@@ -173,15 +168,11 @@ PawnCheck PROC
 		TEST al, TRUE
 		JNZ done
 
-		MOV ax, kPos
-		ADD ah, bl
-		INC al
-		testCheck ax, cMsg.pc
-		JMP done
-
 	done:
-	POP ecx					; deallocate pMoves from stack
-	deallocMoves cl, ch		;
+	MOV ecx, eax			; Save result before deallocMoves
+	POP eax					; deallocate pMoves from stack
+	deallocMoves al, ah		;
+	MOV eax, ecx			; Restore result
 	POP ecx					; Restore ecx
 	RET
 PawnCheck ENDP
