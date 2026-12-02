@@ -289,7 +289,7 @@ getRookMovesDirected MACRO bc:REQ, incr:REQ, name:REQ
 ; @ Result:		name refers to a local variable and esi contains the ptr
 	LOCAL rMoveLoop, done
 	PUSHM < ecx, ebx, bc >
-	MOV ebx, incr
+	MOV bx, incr
 	POP ax
 	XOR ecx, ecx
 
@@ -385,6 +385,7 @@ LOCAL valid, done
 		JNZ valid
 	ELSE
 		JNZ valid
+		JMP jmpHereIfFalse
 	ENDIF
 	POP bc
 	JMP done
