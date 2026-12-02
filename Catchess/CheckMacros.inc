@@ -95,6 +95,7 @@ testCheckWithBlock MACRO moves, numMoves, kPc, GetSqrContProc
 		MOV bl, kPc
 		POP cx
 		AND ecx, 0FFh
+		DEC ecx
 	ELSE
 		MOV bl, kPc			; Save piece
 		MOVM ecx, numMoves

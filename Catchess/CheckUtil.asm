@@ -146,12 +146,16 @@ CheckDiscovery PROC
 		CMP ax, bx			; If same inc as prevCoord, then not discovery
 		JZ isNotCheck
 
-		getBishopMovesDirected kPos, bx, rMoves
+		getBishopMovesDirected kPos, bx, bMoves
 		PUSHM < ebx, eax >
 		MOV bl, al
-		MOV al, WROOK
+		MOV al, WBISHOP
 		getOpColorPiece cMsg.pc, al
-		testcheckWithBlock rMoves, bl, al, GetSquareContentCheck
+		testcheckWithBlock bMoves, bl, al, GetSquareContentCheck
+		POPUSH ebx
+		MOV al, WQUEEN
+		getOpColorPiece cMsg.pc, al
+		testcheckWithBlock bMoves, bl, al, GetSquareContentCheck
 	JMP dealloc
 
 	dealloc:
