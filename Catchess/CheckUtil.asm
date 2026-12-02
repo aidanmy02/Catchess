@@ -110,7 +110,7 @@ CheckDiscovery PROC
 	MOV ax, bx
 	GetRInc ax
 	CMP ax, FALSE			; If not on a rook path, check bishop/queen discovery
-	JZ bqCheckDiscovery		;
+	JZ bqDiscovery			;
 		MOV bx, ax
 		CMP al, NULL			; If piece started in same file as king, check if it moved out of file
 		JZ vertDiscovery		;
@@ -133,7 +133,20 @@ CheckDiscovery PROC
 		testcheckWithBlock rMoves, bl, al, GetSquareContentCheck
 	JMP done
 
-	bqCheckDiscovery:
+	bqDiscovery:
+	MOV ax, bx
+	GetBInc ax
+	CMP ax, FALSE			; If not on a bishop path, then not discovery
+	JZ done					;
+		MOV bx, ax
+		MOV ax, cMsg.curCoord
+		SUB al, kPos.x
+		SUB ah, kPos.y
+		GetBInc ax
+		CMP ax, bx			; If same inc as prevCoord, then not discovery
+		JZ done
+		
+
 	getCheckStatus:
 	done:
 	POP ebx
