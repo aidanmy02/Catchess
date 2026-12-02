@@ -11,6 +11,7 @@ PUBLIC CheckProc
 PUBLIC checkPass
 
 EXTERN CheckCheck:PROTO
+EXTERN CheckDiscovery:PROTO
 EXTERN GetKingPos:PROTO
 EXTERN KingChecked:PROTO
 EXTERN SendCheck:PROTO
@@ -47,8 +48,8 @@ CheckProc PROC
 		CALL CheckCheck
 		TEST al, TRUE
 		JZ done
-		MOV al, cMsg.pc
-		CALL SendCheck
+			MOV al, cMsg.pc
+			CALL SendCheck
 	JMP done
 
 	kChecked:

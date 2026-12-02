@@ -10,6 +10,7 @@ INCLUDE Macros.inc
 
 PUBLIC GetSquareContentCheck
 PUBLIC CheckCheck
+PUBLIC CheckDiscovery
 PUBLIC GetKingPos
 PUBLIC SendCheck
 PUBLIC UpdateKingPos
@@ -23,6 +24,7 @@ EXTERN PawnCheck:PROTO
 EXTERN QueenCheck:PROTO
 
 EXTERN BoardAdapter:PROTO
+EXTERN CheckAdapter:PROTO
 EXTERN GetSqrContent:PROTO
 
 EXTERN checkPass:CHECKMSG
@@ -85,6 +87,23 @@ CheckCheck PROC
 	done:
 	RET
 CheckCheck ENDP
+
+; @ Desc:		Checks if a move causes a discovered check
+CheckDiscovery PROC
+; @ Params:		DWORD:	eax	-	ptr to a CHECKMSG containing WKING or BKING
+; @				
+; @ Return:		BYTE:	al	-	TRUE if discovered check, else FALSE
+	LOCAL cMsg:CHECKMSG, ptrCMsg:DWORD
+	copyLocal SIZEOF CHECKMSG, eax, cMsg
+	MOV ptrCMsg, eax
+
+	MOV cMsg.uMsg, CP_KINGPOS
+	copyStruct SIZEOF CHECKMSG, ptrCMsg, OFFSET checkPass
+	MOV al, ADAPT_CHECKMSG
+	CALL CheckAdapter
+
+	RET
+CheckDiscovery ENDP
 
 ; @ Desc:		Gets the specified king's position
 GetKingPos PROC
