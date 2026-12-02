@@ -116,12 +116,12 @@ CheckDiscovery PROC
 		JZ vertDiscovery		;
 			MOV al, cMsg.prevCoord.y
 			CMP al, cMsg.curCoord.y
-			JZ done				; If didn't move off rank, no discovery
+			JZ isNotCheck		; If didn't move off rank, no discovery
 			JMP rqDiscovery
 		vertDiscovery:
 			MOV al, cMsg.prevCoord.x
 			CMP al, cMsg.curCoord.x
-			JZ done				; If didn't move off file, no discovery
+			JZ isNotCheck		; If didn't move off file, no discovery
 			JMP rqDiscovery
 	
 	rqDiscovery:
@@ -137,14 +137,14 @@ CheckDiscovery PROC
 	MOV ax, bx
 	GetBInc ax
 	CMP ax, FALSE			; If not on a bishop path, then not discovery
-	JZ done					;
+	JZ isNotCheck			;
 		MOV bx, ax
 		MOV ax, cMsg.curCoord
 		SUB al, kPos.x
 		SUB ah, kPos.y
 		GetBInc ax
 		CMP ax, bx			; If same inc as prevCoord, then not discovery
-		JZ done
+		JZ isNotCheck
 
 		getBishopMovesDirected kPos, bx, rMoves
 		PUSHM < ebx, eax >
@@ -161,6 +161,9 @@ CheckDiscovery PROC
 		MOV eax, ebx			; Restore result
 		POP ebx					; Restore ebx
 	JMP done
+
+	isNotCheck:
+		MOV al, FALSE
 
 	done:
 	POP ebx
