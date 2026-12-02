@@ -211,28 +211,32 @@ getBishopMovesUndirected MACRO bc:REQ, name:REQ
 	XOR ecx, ecx
 
 	fwdPosLoop:
-		ADD ax, bx
+		ADD al, bl
+		ADD ah, bh
 		isValidSquareMv ax, ecx, initFwdNegLoop	; If square is not valid, then next inc
 	JMP fwdPosLoop
 	initFwdNegLoop:
 		MOV ax, dx
 		MOV bx, FNEG
 	fwdNegLoop:
-		ADD ax, bx
+		ADD al, bl
+		ADD ah, bh
 		isValidSquareMv ax, ecx, initBwdPosLoop	; If square is not valid, then next inc
 	JMP fwdNegLoop
 	initBwdPosLoop:
 		MOV ax, dx
 		MOV bx, BPOS
 	bwdPosLoop:
-		ADD ax, bx
+		ADD al, bl
+		ADD ah, bh
 		isValidSquareMv ax, ecx, initBwdNegLoop	; If square is not valid, then next inc
 	JMP bwdPosLoop
 	initBwdNegLoop:
 		MOV ax, dx
 		MOV bx, BNEG
 	bwdNegLoop:
-		ADD ax, bx
+		ADD al, bl
+		ADD ah, bh
 		isValidSquareMv ax, ecx, done	; If square is not valid, then done
 	JMP bwdNegLoop
 
