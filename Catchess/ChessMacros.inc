@@ -317,6 +317,19 @@ done:
 allocMoves ecx, name, < ebx, ecx >
 ENDM
 
+; @Desc:		Gets the opposite colored piece compared to the first argument
+getOpColorPiece MACRO pc1, pc2
+; @ Params:		BYTE:	pc	-	a piece code
+; @ Result:		BYTE:	pc	-	piece code of the opposite color king
+	LOCAL blackPc, done
+	jmpIfBlack pc1, blackPc
+		charToLower pc2
+		JMP done
+	blackPc:
+		charToUpper pc2
+done:
+ENDM
+
 ; @ Desc:		Determines if a pc signifies an empty square (is NULL)
 isEmptySqr MACRO pc:REQ
 ; @ Params:		BYTE:	pc			-	a piece code
