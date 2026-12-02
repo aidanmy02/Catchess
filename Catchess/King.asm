@@ -69,6 +69,19 @@ KingChecked PROC
 	copyLocal SIZEOF CHECKMSG, eax, cMsg
 	MOV ptrCMsg, eax
 
+	PUSH edi
+	MOV edi, esp
+	SUB esp, TYPE WORD * 8
+	incs EQU WORD PTR [edi]
+	MOV incs,		FPOS
+	MOV incs[2],	FNEG
+	MOV incs[4],	BPOS
+	MOV incs[6],	BNEG
+	MOV incs[8],	HPOS
+	MOV incs[10],	HNEG
+	MOV incs[12],	VPOS
+	MOV incs[14],	VNEG
+
 	MOV cPc, WBISHOP
 	getOpColorPiece cMsg.pc, cPc
 	MOV qPc, WQUEEN
@@ -98,7 +111,9 @@ KingChecked PROC
 	POP eax					; deallocate pMoves from stack
 	deallocMoves al, ah		;
 	MOV eax, ebx			; Restore result
-	POP ebx					; Restore ecx
+	POP ebx					; Restore ebx
+	ADD esp, TYPE WORD * 8	; Dealloc incs local var
+	POP edi
 	RET
 KingChecked ENDP
 END
