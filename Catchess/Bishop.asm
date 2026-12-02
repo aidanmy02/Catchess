@@ -79,6 +79,8 @@ BishopMove ENDP
 
 ; @ Desc:		Checks if a bishop move resulted in check from the moving bishop
 BishopCheck PROC
+; @ Params:		PTR:	eax		-	ptr to a CHECKMSG
+; @ Return:		BYTE:	al		-	check code
 	LOCAL cMsg:CHECKMSG, ptrCMsg:DWORD, kPos:WORD, kPc:BYTE
 	copyLocal SIZEOF CHECKMSG, eax, cMsg
 	MOV ptrCMsg, eax
@@ -96,7 +98,11 @@ BishopCheck PROC
 	SUB ax, cMsg.curCoord
 	getBInc ax
 	CMP ax, FALSE
+	JZ notCheck
 
+	getBishopMovesDirected cMsg.curCoord, ax, bMoves
+
+	notCheck:
 	RET
 BishopCheck ENDP
 

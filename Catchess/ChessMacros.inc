@@ -177,6 +177,15 @@ getRInc MACRO dCoord
 done:
 ENDM
 
+; @ Desc:		Gets bishop moves in the direction of the increment provided
+getBishopMovesDirected MACRO bc:REQ, incr:REQ, name:REQ
+; @ Params:		WORD:	bc			-	a board coord
+;				WORD:	incr		-	increment for bishop moves
+;				LABEL:	name		-	name for local variable
+; @ Result:		name refers to a local variable and esi contains the ptr
+	
+ENDM
+
 ; @ Desc:		Allocates a local variable with possible valid pawn moves for capturing
 getPawnMovesCapt MACRO bc:REQ, p:REQ, name:REQ
 ; @ Params:		WORD:	bc		-	a board coord
