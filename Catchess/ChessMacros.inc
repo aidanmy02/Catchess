@@ -1,10 +1,14 @@
 ; @ Desc:		Allocates local variable on stack for a getMoves macro
 allocMoves MACRO numMoves:REQ, name:REQ, regs
-; @ Params:		DWORD:	numMoves	-	the number of moves that was passed back by getMoves
+; @ Params:		BYTE | WORD | DWORD:	numMoves	-	the number of moves that was passed back by getMoves
 ; @ Result:		Local variable deallocated
 ; @ Comments:	esi and eax are overwritten
 ;				esi cannot be one for the regs values
-	MOVZX eax, numMoves
+	IF TYPE numMoves EQ DWORD
+		MOV eax, numMoves
+	ELSE
+		MOVZX eax, numMoves
+	ENDIF
 	PUSH eax
 	SHL eax, 1					; Multiply by two since moves are WORDs
 	ADD eax, TYPE DWORD			; For eax pushed on stack
@@ -253,6 +257,7 @@ getKnightMoves MACRO bc, name
 ; @ Comments:	esi is restored when dealloc knight moves is called,
 ;					so no need to save before calling
 	PUSH ecx
+	XOR ecx, ecx
 	PUSH bc
 	POP ax
 	ADD ah, 2		; Check knight moves 2 ranks above
@@ -267,6 +272,13 @@ getKnightMoves MACRO bc, name
 	ADD ah, 1		; Check knight moves 1 rank below
 	DEC al			; Check left
 	isValidSquareMv ax, ecx
+	ADD al, 4		; Check right
+	isValidSquareMv ax, ecx
+	ADD ah, 2		; Check knight moves 1 rank above
+	isValidSquareMv ax, ecx
+	SUB al, 4		; Check left
+	isValidSquareMv ax, ecx
+	allocMoves ecx, nMoves, <ecx>
 ENDM
 
 ; @ Desc:		Determines if a pc signifies an empty square (is NULL)

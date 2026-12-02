@@ -86,6 +86,8 @@ KnightCheck PROC
 	getOpColorKingCoord kPc, ptrCMsg
 	MOV kPos, ax
 
+	getKnightMoves cMsg.curCoord, nMoves
+	
 	POP ebx
 	RET
 KnightCheck ENDP
