@@ -95,11 +95,11 @@ KingChecked PROC
 		getBishopMovesDirected cMsg.curCoord, incs, cMoves
 		ADD bl, al	; Add updated stale register count
 		ADD bh, ah	; Add updated num bcs pushed
-		PUSH eax
+		PUSHM < ebx, eax >	; Save total count and current count
 		testCheckWithBlock cMoves, al, cPc, GetSquareContentCheck
 		TEST al, TRUE
-		JNZ done
-		POPUSH eax
+		JNZ donePop
+		POP eax				; Restore current count of moves
 		testCheckWithBlock cMoves, al, qPc, GetSquareContentCheck
 		TEST al, TRUE
 		JNZ done
@@ -116,11 +116,11 @@ KingChecked PROC
 		getRookMovesDirected cMsg.curCoord, incs, cMoves
 		ADD bl, al	; Add updated stale register count
 		ADD bh, ah	; Add updated num bcs pushed
-		PUSH eax
+		PUSHM < ebx, eax >		; Save total count and current count
 		testCheckWithBlock cMoves, al, cPc, GetSquareContentCheck
 		TEST al, TRUE
-		JNZ done
-		POPUSH eax
+		JNZ donePop
+		POP eax					; Restore current count of moves
 		testCheckWithBlock cMoves, al, qPc, GetSquareContentCheck
 		TEST al, TRUE
 		JNZ done
@@ -135,7 +135,7 @@ KingChecked PROC
 	getKnightMoves cMsg.curCoord, cMoves
 	ADD bl, al
 	ADD bh, ah
-	PUSH eax
+	PUSH ebx
 	testCheckNoBlock cMoves, al, cPc, GetSquareContentCheck
 	TEST al, TRUE
 	JNZ done
@@ -146,9 +146,12 @@ KingChecked PROC
 	getPawnMovesCapt cMsg.curCoord, cPc, cMoves
 	ADD bl, al
 	ADD bh, ah
-	PUSH eax
+	PUSH ebx
 	testCheckNoBlock cMoves, al, cPc, GetSquareContentCheck
+	JMP done				; Since pawn test last test, result is result of KingChecked
 
+	donePop:
+	POP ebx					; Discard leftover push
 	done:
 	MOV ebx, eax			; Save result before deallocMoves
 	POP eax					; deallocate pMoves from stack
