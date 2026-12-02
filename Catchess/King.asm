@@ -159,7 +159,7 @@ KingChecked PROC
 	MOV eax, ebx			; Restore result
 	POP ebx					; Restore ebx
 	ADD esp, TYPE WORD * 8	; Dealloc incs local var
-	POP edi
+	POPM < ecx, edi >
 	RET
 KingChecked ENDP
 END
