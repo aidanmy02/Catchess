@@ -211,10 +211,24 @@ getBishopMovesUndirected MACRO bc:REQ, name:REQ
 
 	fwdPosLoop:
 		ADD ax, bx
-		isValidSquareMv ax, ecx, done	; If square is not valid, then done
+		isValidSquareMv ax, ecx, initFwdNegLoop	; If square is not valid, then next inc
 	JMP fwdPosLoop
+	initFwdNegLoop:
+		MOV ax, dx
+		MOV bx, FNEG
+	fwdPosLoop:
+		ADD ax, bx
+		isValidSquareMv ax, ecx, initBwdPosLoop	; If square is not valid, then next inc
+	JMP fwdPosLoop
+	initBwdPosLoop:
+		MOV ax, dx
+		MOV bx, BPOS
+	bwdPosLoop:
+		ADD ax, bx
+		isValidSquareMv ax, ecx, initBwdNegLoop	; If square is not valid, then next inc
+	JMP bwdPosLoop
 done:
-allocMoves ecx, name, < ebx, ecx >
+allocMoves ecx, name, < ebx, ecx, edx >
 ENDM
 
 ; @ Desc:		Allocates a local variable with possible valid pawn moves for capturing
