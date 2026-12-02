@@ -93,15 +93,23 @@ CheckDiscovery PROC
 ; @ Params:		DWORD:	eax	-	ptr to a CHECKMSG containing WKING or BKING
 ; @				
 ; @ Return:		BYTE:	al	-	TRUE if discovered check, else FALSE
-	LOCAL cMsg:CHECKMSG, ptrCMsg:DWORD
+	LOCAL cMsg:CHECKMSG, ptrCMsg:DWORD, kPos:BOARDCOORD
 	copyLocal SIZEOF CHECKMSG, eax, cMsg
 	MOV ptrCMsg, eax
+	PUSH ebx
 
 	MOV cMsg.uMsg, CP_KINGPOS
 	copyStruct SIZEOF CHECKMSG, ptrCMsg, OFFSET checkPass
 	MOV al, ADAPT_CHECKMSG
 	CALL CheckAdapter
+	MOV kPos, ax
 
+	mathAbsDiff cMsg.prevCoord.x, kPos.x
+	MOV bl, al
+	mathAbsDiff cMsg.prevCoord.y, kPos.y
+	MOV bh, al
+
+	POP ebx
 	RET
 CheckDiscovery ENDP
 
