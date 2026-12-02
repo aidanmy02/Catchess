@@ -140,6 +140,15 @@ KingChecked PROC
 	TEST al, TRUE
 	JNZ done
 
+	MOV cPc, WPAWN
+	getSameColorPiece cMsg.pc, cPc		; Use same piece to get square attacking
+	POP ebx									;	opposite color pawn could be in
+	getPawnMovesCapt cMsg.curCoord, cPc, cMoves
+	ADD bl, al
+	ADD bh, ah
+	PUSH eax
+	testCheckNoBlock cMoves, al, cPc, GetSquareContentCheck
+
 	done:
 	MOV ebx, eax			; Save result before deallocMoves
 	POP eax					; deallocate pMoves from stack
