@@ -47,7 +47,12 @@ CheckProc PROC
 		LEA eax, cMsg
 		CALL CheckCheck
 		TEST al, TRUE
-		JZ done
+		JNZ isCheck
+			LEA eax, cMsg
+			CALL CheckDiscovery
+			TEST al, TRUE
+			JZ done
+		isCheck:
 			MOV al, cMsg.pc
 			CALL SendCheck
 	JMP done
