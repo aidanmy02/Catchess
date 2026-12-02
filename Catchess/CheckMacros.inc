@@ -101,6 +101,8 @@ testCheckWithBlock MACRO moves, numMoves, kPc, GetSqrContProc
 ; @ Comments:	The array of values must be in order the should be checked for a blocking piece
 	LOCAL testCheckLoop, isCheck, isNotCheck, done
 	PUSHM < ecx, ebx >
+	CMP numMoves, NULL	; No moves to check case
+	JZ isNotCheck		;
 	IFIDNI <numMoves>, <bl>
 		PUSH bx
 		MOV bl, kPc
@@ -111,9 +113,6 @@ testCheckWithBlock MACRO moves, numMoves, kPc, GetSqrContProc
 		MOVM ecx, numMoves
 		DEC ecx
 	ENDIF
-
-	CMP ecx, NULL	; No moves to check case
-	JZ isNotCheck	;
 
 	testCheckLoop:
 	MOV ax, moves[ecx * TYPE BOARDCOORD]

@@ -401,6 +401,7 @@ LOCAL valid, done
 		JNZ valid
 	ELSE
 		JNZ valid
+		POP bc
 		JMP jmpHereIfFalse
 	ENDIF
 	POP bc
