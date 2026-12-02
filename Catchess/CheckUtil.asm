@@ -76,7 +76,11 @@ CheckCheck PROC
 	rCheck:
 		LEA eax, cMsg
 		CALL RookCheck
+	JMP done
 	qCheck:
+		LEA eax, cMsg
+		CALL QueenCheck
+	JMP done
 
 	done:
 	RET
