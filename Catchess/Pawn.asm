@@ -140,31 +140,20 @@ PawnCheck PROC
 	copyLocal SIZEOF CHECKMSG, eax, cMsg
 	MOV ptrCMsg, eax
 
-	PUSH ecx
-
 	MOV kPc, WKING					; Get the opposite color king
 	getOpColorPiece cMsg.pc, kPc	;
 
 	getPawnMovesCapt cMsg.curCoord, cMsg.pc, pMoves
-	PUSH eax
-	MOVZX ecx, al
-	DEC ecx			; Decrement for index
+	PUSHM < ebx, eax >
 
-	testPawnCheck:
-		testCheck pMoves, al, kPc, GetSquareContentCheck
-		TEST al, TRUE
-		JNZ done
-		DEC ecx
-		CMP ecx, NULL		; Loop until negative
-		JNL testPawnCheck	;
-		JMP done
+	testCheck pMoves, al, kPc, GetSquareContentCheck
 
 	done:
-	MOV ecx, eax			; Save result before deallocMoves
+	MOV ebx, eax			; Save result before deallocMoves
 	POP eax					; deallocate pMoves from stack
 	deallocMoves al, ah		;
-	MOV eax, ecx			; Restore result
-	POP ecx					; Restore ecx
+	MOV eax, ebx			; Restore result
+	POP ebx					; Restore ecx
 	RET
 PawnCheck ENDP
 END
