@@ -140,22 +140,32 @@ PawnCheck PROC
 	copyLocal SIZEOF CHECKMSG, eax, cMsg
 	MOV ptrCMsg, eax
 
-	PUSH ebx
+	PUSH ecx
 
 	MOV al, cMsg.pc
 	MOV kPc, al
 	getOpColorKingCoord kPc, ptrCMsg
 	MOV kPos, ax
 
-	getPawnMovesNotCapt cMsg.curCoord, cMsg.pc, pMoves
-	MOV eax, DWORD PTR pMoves
+	getPawnMovesCapt cMsg.curCoord, cMsg.pc, pMoves
+	PUSH eax
+	MOVZX ecx, al
+	DEC ecx			; Decrement for index
+
+	testPawnCheck:
+		testCheck pMoves[ecx * TYPE BOARDCOORD], kPc
+		TEST al, TRUE
+		JNZ done
+		DEC ecx
+		CMP ecx, NULL	; Loop until negative
+		JNL testPawnCheck	;
 
 	jmpIfBlack kPc, blackKing
 		MOV bl, 1		; Check rank above if white king
 		JMP testPCheck
 	blackKing:
 		MOV bl, -1		; Check rank below if black king
-
+	
 	testPCheck:
 		ADD ah, bl
 		DEC al				; Check left
@@ -170,7 +180,9 @@ PawnCheck PROC
 		JMP done
 
 	done:
-	POP ebx
+	POP ecx					; deallocate pMoves from stack
+	deallocMoves cl, ch		;
+	POP ecx					; Restore ecx
 	RET
 PawnCheck ENDP
 END
