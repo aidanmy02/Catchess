@@ -98,7 +98,8 @@ RookCheck PROC
 	CALL CheckAdapter				;
 	MOV kPos, ax
 
-	SUB ax, cMsg.curCoord
+	SUB al, cMsg.curCoord.x		; Get diff with kPos as dest
+	SUB ah, cMsg.curCoord.y		; 
 	getRInc ax
 	CMP ax, FALSE
 	JZ notCheck

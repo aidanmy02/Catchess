@@ -81,7 +81,7 @@ BishopMove ENDP
 BishopCheck PROC
 ; @ Params:		PTR:	eax		-	ptr to a CHECKMSG
 ; @ Return:		BYTE:	al		-	check code
-	LOCAL cMsg:CHECKMSG, ptrCMsg:DWORD, kPos:WORD, kPc:BYTE
+	LOCAL cMsg:CHECKMSG, ptrCMsg:DWORD, kPos:BOARDCOORD, kPc:BYTE
 	copyLocal SIZEOF CHECKMSG, eax, cMsg
 	MOV ptrCMsg, eax
 
@@ -95,7 +95,8 @@ BishopCheck PROC
 	CALL CheckAdapter				;
 	MOV kPos, ax
 
-	SUB ax, cMsg.curCoord
+	SUB al, cMsg.curCoord.x		; Get diff with kPos as dest
+	SUB ah, cMsg.curCoord.y		; 
 	getBInc ax
 	CMP ax, FALSE
 	JZ notCheck

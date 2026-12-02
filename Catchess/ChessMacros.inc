@@ -183,7 +183,18 @@ getBishopMovesDirected MACRO bc:REQ, incr:REQ, name:REQ
 ;				WORD:	incr		-	increment for bishop moves
 ;				LABEL:	name		-	name for local variable
 ; @ Result:		name refers to a local variable and esi contains the ptr
-	
+	LOCAL bMoveLoop, done
+	PUSHM < ecx, ebx, bc >
+	MOV bx, incr
+	POP ax
+	XOR ecx, ecx
+
+	bMoveLoop:
+		ADD ax, bx
+		isValidSquareMv ax, ecx, done	; If square is not valid, then done
+	JMP bMoveLoop
+done:
+allocMoves ecx, name, < ebx, ecx >
 ENDM
 
 ; @ Desc:		Allocates a local variable with possible valid pawn moves for capturing
