@@ -269,6 +269,7 @@ getKingMoves MACRO bc:REQ, name:REQ
 	isValidSquareMv ax, ecx
 	INC al						; Check bottom right corner
 	isValidSquareMv ax, ecx
+
 	allocMoves ecx, name, <ecx>
 ENDM
 
