@@ -20,6 +20,7 @@ EXTERN BishopCheck:PROTO
 EXTERN KnightCheck:PROTO
 EXTERN RookCheck:PROTO
 EXTERN PawnCheck:PROTO
+EXTERN QueenCheck:PROTO
 
 EXTERN BoardAdapter:PROTO
 EXTERN GetSqrContent:PROTO

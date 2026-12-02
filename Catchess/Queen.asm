@@ -3,16 +3,20 @@ INCLUDE Chess.inc
 INCLUDE ChessDef.inc
 INCLUDE ChessMacros.inc
 INCLUDE ChessStructs.inc
-INCLUDE BoardDef.inc
+INCLUDE CheckMacros.inc
+INCLUDE CheckStructs.inc
 INCLUDE MoveDef.inc
 INCLUDE Macros.inc
 INCLUDE MoveStructs.inc
 
+PUBLIC QueenCheck
 PUBLIC QueenMove
 
 EXTERN GetSquareContentMv:PROTO
 EXTERN MoveProc:PROTO
 
+EXTERN BishopCheck:PROTO
+EXTERN RookCheck:PROTO
 EXTERN BishopMove:PROTO
 EXTERN RookMove:PROTO
 
@@ -52,4 +56,14 @@ QueenMove PROC
 	done:
 	RET
 QueenMove ENDP
+
+; @ Desc:		Checks if a queen move resulted in check from the moving queen
+QueenCheck PROC
+; @ Params:		PTR:	eax		-	ptr to a CHECKMSG
+; @ Return:		BYTE:	al		-	check code
+	LOCAL cMsg:CHECKMSG, ptrCMsg:DWORD, kPos:BOARDCOORD, kPc:BYTE
+	copyLocal SIZEOF CHECKMSG, eax, cMsg
+	MOV ptrCMsg, eax
+
+QueenCheck ENDP
 END
