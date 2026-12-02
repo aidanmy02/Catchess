@@ -131,7 +131,7 @@ CheckDiscovery PROC
 		MOV al, WROOK
 		getOpColorPiece cMsg.pc, al
 		testcheckWithBlock rMoves, bl, al, GetSquareContentCheck
-	JMP done
+	JMP dealloc
 
 	bqDiscovery:
 	MOV ax, bx
@@ -145,9 +145,23 @@ CheckDiscovery PROC
 		GetBInc ax
 		CMP ax, bx			; If same inc as prevCoord, then not discovery
 		JZ done
-		
 
-	getCheckStatus:
+		getBishopMovesDirected kPos, bx, rMoves
+		PUSHM < ebx, eax >
+		MOV bl, al
+		MOV al, WROOK
+		getOpColorPiece cMsg.pc, al
+		testcheckWithBlock rMoves, bl, al, GetSquareContentCheck
+	JMP dealloc
+
+	dealloc:
+		MOV ebx, eax			; Save result before deallocMoves
+		POP eax					; deallocate pMoves from stack
+		deallocMoves al, ah		;
+		MOV eax, ebx			; Restore result
+		POP ebx					; Restore ebx
+	JMP done
+
 	done:
 	POP ebx
 	RET
