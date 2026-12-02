@@ -32,13 +32,17 @@ QueenMove PROC
 	copyLocal SIZEOF MOVEMSG, eax, queenMv
 	MOV ptrQueenMv, eax
 
-	MOV queenMv.prevPc, 'r'	; Call RookMove through MoveProc
+	MOV al, WROOK
+	getSameColorPiece queenMv.prevPc, al
+	MOV queenMv.prevPc, al	; Call RookMove through MoveProc
 	MOV eax, ptrQueenMv		;
 	CALL MoveProc			;
 	TEST al, TRUE			; If rook move valid, the queen move valid
 	JNZ valid				;
 
-	MOV queenMv.prevPc, 'b'	; Call BishopMove through MoveProc
+	MOV al, WBISHOP
+	getSameColorPiece queenMv.prevPc, al
+	MOV queenMv.prevPc, al	; Call BishopMove through MoveProc
 	MOV eax, ptrQueenMv		;
 	CALL MoveProc			;
 	TEST al, TRUE			; If bishop move valid, the queen move valid
