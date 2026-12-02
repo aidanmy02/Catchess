@@ -105,6 +105,14 @@ MoveCheck PROC
 		JMP checkDiscovery
 
 	checkDiscovery:
+		TEST al, TRUE	; If not valid move, done
+		JZ done			;
+		copyStruct SIZEOF MOVEMSG, ptrMvCheck, OFFSET movePass
+		MOV movePass.uMsg, BP_DISCOVERY
+		getOpColorPiece movePass.prevPc, movePass.curPc
+		MOV al, ADAPT_MOVEMSG
+		CALL BoardAdapter
+		XOR al, TRUE	; If is check, not valid and if not check, is valid
 
 	done:
 	RET

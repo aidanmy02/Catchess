@@ -91,6 +91,15 @@ BoardProc PROC
 		JMP updateSqr
 
 	discovery:
+		XOR ax, ax
+		updateBoard bpMsg.curCoord, bpMsg.prevPc, OFFSET checkBoard
+		updateBoard bpMsg.prevCoord, ax, OFFSET checkBoard
+		copyStruct SIZEOF BOARDMSG, ptrBpMsg, OFFSET boardPass
+		MOV boardPass.uMsg, CP_DISCOVERY
+		MOV al, ADAPT_BOARDMSG
+		CALL CheckAdapter
+		updateBoard bpMsg.curCoord, bpMsg.curPc, OFFSET checkBoard
+		updateBoard bpMsg.prevCoord, bpMsg.prevPc, OFFSET checkBoard
 	JMP done
 
 	enPassant:

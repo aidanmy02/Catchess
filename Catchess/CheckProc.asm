@@ -60,6 +60,8 @@ CheckProc PROC
 	JMP done
 
 	discovery:
+		LEA eax, cMsg
+		CALL CheckDiscovery
 	JMP done
 
 	kChecked:
