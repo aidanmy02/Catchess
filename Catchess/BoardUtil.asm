@@ -277,7 +277,7 @@ GetCheck PROC
 GetCheck ENDP
 
 GetCheckmate PROC
-	LOCAL bMsg:BOARDMSG, ptrBMsg:DWORD, kTest:BOARDMSG
+	LOCAL bMsg:BOARDMSG, ptrBMsg:DWORD, kTest:BOARDMSG, kPos:WORD
 	copyLocal SIZEOF BOARDMSG, eax, bMsg
 	MOV ptrBMsg, eax
 
@@ -289,6 +289,24 @@ GetCheckmate PROC
 	copyStruct SIZEOF BOARDMSG, eax, OFFSET boardPass
 	MOV al, ADAPT_BOARDMSG
 	CALL CheckAdapter
+	MOV kPos, ax
+
+	getKingMoves kPos, kMoves
+	PUSHM < ebx, eax >
+	MOVZX ecx, al
+	MOV kTest.uMsg, CP_KINGCHECKED
+	MOV kTest.uMsg, CP_KINGCHECKED
+	JMP kMoveLoop
+
+	startKMoveLoop:
+	kMoveLoop:
+	CMP ecx, NULL
+	JNA startKMoveLoop
+
+	notCheckmate:
+		MOV al, FALSE
+		JMP done
+	done:
 	RET
 GetCheckmate ENDP
 
