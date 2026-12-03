@@ -354,24 +354,26 @@ GetCheckmate PROC
 			MOV cl, 1
 
 		bLoop:
-			ADD dx, bx
-			PUSH ebx
-			jmpIfBlack kTest.curPc, bBlackKing
-				MOV bl, -1
-				JMP findPawns
-			bBlackKing:
-				MOV bl, 1
+			ADD dl, bl
+			ADD dh, bh
+			CMP dx, bMsg.curCoord
+			JZ endBLoop
 			PUSH edx
-		findPawns:
-			ADD dh, bl
-			MOV ax, dx
-			isValidSquare ax
-			JZ noPawns
-			MOV ax, dx
-			PUSH OFFSET board
-			CALL GetSqrContent
-			CMP al, NULL
-			JZ findPawns
+
+			findPawns:
+				ADD dh, cl
+				MOV ax, dx
+				isValidSquare ax
+				TEST ax, ax
+				JZ noBlock
+				MOV ax, dx
+				PUSH OFFSET board
+				CALL GetSqrContent
+				CMP al, NULL
+				JZ findPawns
+
+			noBlock:
+
 			MOV ah, WPAWN
 			getSameColorPiece kTest.curPc, ah
 			CMP ah, al
