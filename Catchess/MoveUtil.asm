@@ -119,7 +119,6 @@ MoveCheck PROC
 			JZ done
 			JMP tracked
 		checkDiscovery:
-		getOpColorPiece movePass.prevPc, movePass.curPc
 		MOV al, ADAPT_MOVEMSG
 		CALL BoardAdapter
 		XOR al, TRUE	; If is check, not valid and if not check, is valid

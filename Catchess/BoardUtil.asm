@@ -569,7 +569,8 @@ UpdateTrackedMove PROC
 	copyStruct SIZEOF BOARDMSG, esi, OFFSET boardPass
 	MOV boardPass.uMsg, CP_KINGPOS
 	MOV al, WKING
-	getOpColorPiece (BOARDMSG PTR [esi]).prevPc, al
+	getSameColorPiece (BOARDMSG PTR [esi]).prevPc, al
+	MOV boardPass.curPc, al
 	MOV al, ADAPT_BOARDMSG
 	CALL CheckAdapter
 	PUSH eax
@@ -577,6 +578,10 @@ UpdateTrackedMove PROC
 	POP eax
 	MOV boardPass.uMsg, WM_PAINTSQR
 	MOV boardPass.curCoord, ax
+	MOV al, WKING
+	getSameColorPiece (BOARDMSG PTR [esi]).prevPc, al
+	MOV boardPass.curPc, al
+	MOV boardPass.mv, MV_OFF
 	MOV al, ADAPT_BOARDMSG
 	CALL WndAdapter
 

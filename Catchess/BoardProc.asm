@@ -146,21 +146,28 @@ BoardProc PROC
 		JMP done
 
 	testCheck:
-		copyStruct SIZEOF BOARDMSG, esi, OFFSET boardPass
+		copyStruct SIZEOF BOARDMSG, ptrBpMsg, OFFSET boardPass
 		MOV boardPass.uMsg, CP_KINGPOS
 		MOV al, WKING
-		getSameColorPiece (BOARDMSG PTR [esi]).prevPc, al
+		getSameColorPiece bpMsg.prevPc, al
+		MOV boardPass.curPc, al
 		MOV al, ADAPT_BOARDMSG
 		CALL CheckAdapter
 		PUSH eax
+		XOR ax, ax
 		updateBoard bpMsg.curCoord, bpMsg.prevPc, OFFSET checkBoard
 		updateBoard bpMsg.prevCoord, ax, OFFSET checkBoard
 		copyStruct SIZEOF BOARDMSG, ptrBpMsg, OFFSET boardPass
 		POP eax
 		MOV boardPass.uMsg, CP_KINGCHECKED
 		MOV boardPass.curCoord, ax
+		MOV al, WKING
+		getSameColorPiece bpMsg.prevPc, al
+		MOV boardPass.curPc, al
 		MOV al, ADAPT_BOARDMSG
 		CALL CheckAdapter
+		updateBoard bpMsg.curCoord, bpMsg.curPc, OFFSET checkBoard
+		updateBoard bpMsg.prevCoord, bpMsg.prevPc, OFFSET checkBoard
 	JMP done
 
 	trackedMv:
