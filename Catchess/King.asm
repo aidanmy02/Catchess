@@ -21,6 +21,8 @@ EXTERN GetSquareContentCheck:PROTO
 EXTERN GetSquareContentMv:PROTO
 EXTERN MoveProc:PROTO
 
+EXTERN RookMove:PROTO
+
 EXTERN checkPass:CHECKMSG
 EXTERN moveBoard:BOARDSTRUCT
 EXTERN moveRet:MOVEMSG
@@ -30,7 +32,7 @@ EXTERN moveRet:MOVEMSG
 KingMove PROC
 ; @ Params:		DWORD:	eax		-	ptr to a MOVEMSG
 ; @ Return:		BYTE:	al		-	true if valid move, else false
-	LOCAL kingMv:MOVEMSG, ptrKingMv:DWORD, kMvDiff:BOARDCOORD
+	LOCAL kingMv:MOVEMSG, ptrKingMv:DWORD, kMvDiff:BOARDCOORD, castleMv:MOVEMSG
 	copyLocal SIZEOF MOVEMSG, eax, kingMv
 	MOV ptrKingMv, eax
 
@@ -72,7 +74,22 @@ KingMove PROC
 			CALL BoardAdapter
 			CMP ax, NULL		;
 			JNZ invalid			; If king has moved or in check, invalid
+			SHR eax, 16			; Get rook castle data
+			TEST al, TRUE
+			JNZ kingsideCastle
+				CMP kingMv.curCoord.x, 3
+				JNZ kingSideCastle
+				LEA eax, castleMv
+				copyStruct SIZEOF MOVEMSG, ptrKingMv, eax
+				MOV castleMv.curCoord.x, 2
+				LEA eax, castleMv
+				CALL RookMove
+				TEST al, TRUE
+				JZ kingsideCastle
 
+			kingsideCastle:
+				CMP ah, TRUE		; If kingside rook has moved, invalid
+				JNZ invalid			;
 
 	valid:
 		MOV al, TRUE
