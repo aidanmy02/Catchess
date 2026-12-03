@@ -351,7 +351,7 @@ GetCheckmate PROC
 		MOV dx, kPos
 
 		MOV ch, WPAWN
-		getSameColorPiece kTest.curPc, ch
+		getOpColorPiece kTest.curPc, ch
 		MOV cl, -1
 		jmpIfBlack ch, bBlackPawn
 		JMP bLoop
@@ -403,6 +403,8 @@ GetCheckmate PROC
 			noBlock:
 				POP edx
 				MOV kTest.curCoord, dx
+				LEA eax, kTest
+				copyStruct SIZEOF BOARDMSG, eax, OFFSET boardPass
 				MOV al, ADAPT_BOARDMSG
 				CALL CheckAdapter
 				TEST al, TRUE
@@ -430,7 +432,7 @@ GetCheckmate PROC
 		MOV al, ADAPT_BOARDMSG
 		CALL CheckAdapter
 		TEST al, TRUE
-		JZ notCheckmate
+		JNZ notCheckmate
 		JMP checkMate
 
 	notCheckmate:
