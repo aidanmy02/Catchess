@@ -53,6 +53,13 @@ KingMove PROC
 	isValidDest kingMv.curCoord, <>,\
 				kingMv.prevPc, kingMv.curPc,\
 				<isDiffColor>, invalid
+	MOV checkPass.uMsg, CP_KINGPOS
+	MOV al, WKING
+	getOpColorPiece kingMv.prevPc, al
+	MOV checkPass.pc, al
+	MOV al, ADAPT_CHECKMSG
+	CALL CheckAdapter
+	MOV opColorKing, ax
 	mathAbsDiff kingMv.curCoord.x, opColorKing.x
 	CMP al, 1
 	JA notAdjacent
@@ -103,6 +110,13 @@ KingMove PROC
 				CALL RookMove
 				TEST al, TRUE
 				JZ invalid
+				MOV al, 2
+				MOV ah, kingMv.prevCoord.y
+				CALL GetSquareContentMv
+				CMP al, NULL
+				JNZ invalid
+				MOV al, kingMv.prevPc
+				MOV castleMv.curPc, al
 				MOV castleMv.uMsg, BP_KINGCHECKED
 				MOV castleMv.curCoord.x, 3
 				LEA eax, castleMv
@@ -144,6 +158,11 @@ KingMove PROC
 				CALL RookMove
 				TEST al, TRUE
 				JZ invalid
+				MOV al, kingMv.curPc
+				CMP al, NULL
+				JNZ invalid
+				MOV al, kingMv.prevPc
+				MOV castleMv.curPc, al
 				MOV castleMv.uMsg, BP_KINGCHECKED
 				MOV castleMv.curCoord.x, 6
 				LEA eax, castleMv
