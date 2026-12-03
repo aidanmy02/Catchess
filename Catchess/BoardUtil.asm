@@ -554,6 +554,12 @@ UpdateTrackedMove PROC
 	charToLower al
 	CMP al, 'k'
 	JNZ done
+		jmpIfBlack (BOARDMSG PTR [esi]).prevPc, blackKing
+			MOV wCastle.hasMovedKing, TRUE
+			JMP sendToCheckProc
+		blackKing:
+			MOV bCastle.hasMovedKing, TRUE
+		sendToCheckProc:
 		copyStruct SIZEOF BOARDMSG, esi, OFFSET boardPass
 		MOV boardPass.uMsg, CP_TRACKEDMOVE
 		MOV al, ADAPT_BOARDMSG
