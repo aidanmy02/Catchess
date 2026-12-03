@@ -79,7 +79,7 @@ MoveCheck PROC
 		MOV al, ADAPT_MOVEMSG
 		CALL BoardAdapter
 		XOR al, TRUE		; If check, then not valid and if not check, then valid
-		JMP check
+		JMP done
 
 	knightMv:
 		MOV eax, ptrMvCheck
@@ -119,6 +119,10 @@ MoveCheck PROC
 			JZ done
 			JMP tracked
 		checkDiscovery:
+		MOV movePass.uMsg, BP_DISCOVERY
+		MOV al, WKING
+		getOpColorPiece movePass.prevPc, al
+		MOV movePass.curPc, al
 		MOV al, ADAPT_MOVEMSG
 		CALL BoardAdapter
 		XOR al, TRUE	; If is check, not valid and if not check, is valid
