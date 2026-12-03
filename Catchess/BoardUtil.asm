@@ -339,10 +339,27 @@ GetCheckmate PROC
 		MOV ax, bMsg.curCoord
 		SUB al, kPos.x
 		SUB ah, kPos.y
-		MOV bx, ax
+		MOV dx, ax
 		getBInc ax
+		MOV bx, ax
 
 		bLoop:
+			ADD dx, bx
+			PUSH ebx
+			jmpIfBlack kTest.curPc, bBlackKing
+				MOV bl, -1
+				JMP findPawns
+			bBlackKing:
+				MOV bl, 1
+			PUSH edx
+		findPawns:
+			ADD dh, bl
+			MOV ax, dx
+			isValidSquare ax
+			JZ endFindPawns
+		JMP findPawns
+		endFindPawns:
+		JMP bLoop
 
 		MOV al, WKING
 		getOpColorPiece bMsg.prevPc, al
