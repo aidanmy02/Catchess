@@ -142,6 +142,26 @@ KingMove PROC
 				copyStruct SIZEOF MOVEMSG, eax, OFFSET movePass
 				MOV al, ADAPT_MOVEMSG
 				CALL BoardAdapter
+				TEST al, TRUE
+				JNZ invalid
+				MOV castleMv.curCoord.x, 7
+				LEA eax, castleMv
+				copyStruct SIZEOF MOVEMSG, eax, OFFSET movePass
+				MOV al, ADAPT_MOVEMSG
+				CALL BoardAdapter
+				TEST al, TRUE
+				JNZ invalid
+				LEA eax, castleMv
+				copyStruct SIZEOF MOVEMSG, eax, OFFSET movePass
+				MOV movePass.uMsg, BP_CASTLE
+				MOV movePass.prevCoord.x, 8
+				MOV movePass.curCoord.x, 6
+				MOV al, WROOK
+				getSameColorPiece castleMv.prevPc, al
+				MOV movePass.curPc, al
+				MOV movePass.prevPc, NULL
+				MOV al, ADAPT_MOVEMSG
+				CALL BoardAdapter
 
 	valid:
 		MOV al, TRUE
