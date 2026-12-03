@@ -124,6 +124,9 @@ BoardProc PROC
 		updateBoard bpMsg.prevCoord, ax, OFFSET checkBoard
 		copyStruct SIZEOF BOARDMSG, ptrBpMsg, OFFSET boardPass
 		MOV boardPass.uMsg, CP_DISCOVERY
+		MOV al, WKING
+		getOpColorPiece bpMsg.prevPc, al
+		MOV boardPass.curPc, al
 		MOV al, ADAPT_BOARDMSG
 		CALL CheckAdapter
 		updateBoard bpMsg.curCoord, bpMsg.curPc, OFFSET checkBoard
