@@ -102,6 +102,19 @@ KingMove PROC
 				CALL BoardAdapter
 				TEST al, TRUE
 				JNZ invalid
+				LEA eax, castleMv
+				copyStruct SIZEOF MOVEMSG, eax, OFFSET movePass
+				MOV movePass.uMsg, BP_CASTLE
+				MOV movePass.prevCoord.x, 1
+				MOV movePass.curCoord.x, 4 
+				MOV al, WROOK
+				getSameColorPiece castleMv.prevPc, al
+				MOV movePass.curPc, al
+				MOV movePass.prevPc, NULL
+				MOV al, ADAPT_MOVEMSG
+				CALL BoardAdapter
+				MOV al, TRUE
+				JMP done
 
 			kingsideCastle:
 				CMP ah, TRUE		; If kingside rook has moved, invalid

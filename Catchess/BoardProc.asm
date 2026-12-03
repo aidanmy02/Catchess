@@ -63,6 +63,9 @@ BoardProc PROC
 	JZ discovery
 	CMP bpMsg.uMsg, BP_ENPASSANT
 	JZ enPassant
+	CMP bpMsg.uMsg, BP_CASTLE
+	JZ castle
+	JMP done
 
 	castle:
 		updateBoard bpMsg.curCoord, bpMsg.curPc, OFFSET board
