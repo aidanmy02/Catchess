@@ -65,13 +65,13 @@ MoveCheck PROC
 	bishopMv:
 		MOV eax, ptrMvCheck
 		CALL BishopMove
-		JMP checkDiscovery
+		JMP check
 
 	kingMv:
 		MOV eax, ptrMvCheck
 		CALL KingMove
 		TEST al, TRUE	; If king move invalid, done
-		JZ checkDiscovery
+		JZ check
 		MOV mvCheck.uMsg, BP_KINGCHECKED
 		MOV al, mvCheck.prevPc
 		MOV mvCheck.curPc, al
@@ -79,7 +79,7 @@ MoveCheck PROC
 		MOV al, ADAPT_MOVEMSG
 		CALL BoardAdapter
 		XOR al, TRUE		; If check, then not valid and if not check, then valid
-		JMP checkDiscovery
+		JMP check
 
 	knightMv:
 		MOV eax, ptrMvCheck
@@ -89,23 +89,26 @@ MoveCheck PROC
 	pawnMv:
 		MOV eax, ptrMvCheck
 		CALL PawnMove
-		JMP checkDiscovery
+		JMP check
 
 	rookMv:
 		MOV eax, ptrMvCheck
 		CALL RookMove
-		JMP checkDiscovery
+		JMP check
 
 	queenMv:
 		MOV eax, ptrMvCheck
 		CALL QueenMove
-		JMP checkDiscovery
+		JMP check
 
-	checkDiscovery:
+	check:
 		TEST al, TRUE	; If not valid move, done
 		JZ done			;
 		copyStruct SIZEOF MOVEMSG, ptrMvCheck, OFFSET movePass
-		MOV movePass.uMsg, BP_DISCOVERY
+		MOV movePass.uMsg, BP_CHECKSTATUS
+		MOV al, ADAPT_MOVEMSG
+		CALL BoardAdapter
+		checkDiscovery:
 		getOpColorPiece movePass.prevPc, movePass.curPc
 		MOV al, ADAPT_MOVEMSG
 		CALL BoardAdapter
