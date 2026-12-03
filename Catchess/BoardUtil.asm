@@ -317,6 +317,26 @@ GetCheckmate PROC
 	CMP ecx, NULL
 	JNA startKMoveLoop
 
+	MOV al, bMsg.curPc
+	charToLower al
+	
+	CMP al, 'p'
+	JMP capt
+	CMP al, 'k'
+	JMP capt
+
+	capt:
+		MOV al, WKING
+		getOpColorPiece bMsg.curPc, al
+		MOV kTest.curPc, al
+		MOV ax, bMsg.curCoord
+		MOV kTest.curCoord, ax
+		LEA eax, kTest
+		copyStruct SIZEOF BOARDMSG, eax, OFFSET boardPass
+		MOV al, ADAPT_BOARDMSG
+		CALL CheckAdapter
+		JMP done
+
 	notCheckmate:
 		MOV al, FALSE
 		JMP done
