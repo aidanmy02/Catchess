@@ -42,7 +42,7 @@ MoveCheck PROC
 	LOCAL mvCheck:MOVEMSG, ptrMvCheck:DWORD
 	copyLocal SIZEOF MOVEMSG, eax, mvCheck
 	MOV ptrMvCheck, eax
-	
+
 	MOV al, mvCheck.prevPc	; Set to lower case for switch cases below
 	charToLower al			;
 	
@@ -93,11 +93,6 @@ MoveCheck PROC
 	rookMv:
 		MOV eax, ptrMvCheck
 		CALL RookMove
-		TEST al, TRUE		; If rook move invalid, jump
-		JZ done				;
-		MOV eax, ptrMvCheck
-		CALL SetRookTargetMove
-		MOV al, TRUE
 		JMP checkDiscovery
 
 	queenMv:
@@ -114,8 +109,23 @@ MoveCheck PROC
 		MOV al, ADAPT_MOVEMSG
 		CALL BoardAdapter
 		XOR al, TRUE	; If is check, not valid and if not check, is valid
+		TEST al, TRUE
+		JZ done
+		MOV al, mvCheck.prevPc
+		charToLower al
+		CMP al, 'r'
+		JZ setRook
+		CMP al, 'k'
+		JNZ done
+		setRook:
+		MOV eax, ptrMvCheck
+		CALL SetRookTargetMove
+		MOV al, TRUE
+		JMP done
+
 
 	done:
+	POP ebx
 	RET
 MoveCheck ENDP
 
