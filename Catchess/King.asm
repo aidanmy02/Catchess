@@ -162,6 +162,7 @@ KingMove PROC
 				MOV movePass.prevPc, NULL
 				MOV al, ADAPT_MOVEMSG
 				CALL BoardAdapter
+				JMP valid
 
 	valid:
 		MOV al, TRUE
