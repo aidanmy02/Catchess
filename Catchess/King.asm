@@ -33,7 +33,8 @@ EXTERN moveRet:MOVEMSG
 KingMove PROC
 ; @ Params:		DWORD:	eax		-	ptr to a MOVEMSG
 ; @ Return:		BYTE:	al		-	true if valid move, else false
-	LOCAL kingMv:MOVEMSG, ptrKingMv:DWORD, kMvDiff:BOARDCOORD, castleMv:MOVEMSG, castleInfo:CASTLESTRUCT
+	LOCAL kingMv:MOVEMSG, ptrKingMv:DWORD, kMvDiff:BOARDCOORD,
+		  opColorKing:BOARDCOORD, castleMv:MOVEMSG, castleInfo:CASTLESTRUCT
 	copyLocal SIZEOF MOVEMSG, eax, kingMv
 	MOV ptrKingMv, eax
 
@@ -52,6 +53,13 @@ KingMove PROC
 	isValidDest kingMv.curCoord, <>,\
 				kingMv.prevPc, kingMv.curPc,\
 				<isDiffColor>, invalid
+	mathAbsDiff kingMv.curCoord.x, opColorKing.x
+	CMP al, 1
+	JA notAdjacent
+	mathAbsDiff kingMv.curCoord.y, opColorKing.y
+	CMP al, 1
+	JBE invalid
+	notAdjacent:
 	JMP done
 
 	castle:

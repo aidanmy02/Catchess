@@ -67,6 +67,7 @@ CheckCheck PROC
 		CALL BishopCheck
 	JMP done
 	kCheck:
+	JMP done
 	nCheck:
 		LEA eax, cMsg
 		CALL KnightCheck
