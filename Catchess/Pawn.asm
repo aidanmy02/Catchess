@@ -81,6 +81,9 @@ PawnMove PROC
 	capture:
 		CMP pMvDiff.x, 1			; If moves further than 1 file, invalid
 		JNZ invalid					;
+		isDiffColor pawnMv.prevPc, pawnMv.curPc
+		TEST al, TRUE
+		JZ invalid
 		CMP pawnMv.curPc, NULL		; If dest square is empty, check for enPassant
 		JZ enPassant				;
 		JMP valid
