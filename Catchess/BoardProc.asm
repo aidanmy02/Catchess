@@ -16,6 +16,7 @@ PUBLIC BoardProc
 PUBLIC boardPass
 EXTERN CheckAdapter:PROTO
 EXTERN OldBoardProc:PROTO
+EXTERN CheckStatus:PROTO
 EXTERN GetCheck:PROTO
 EXTERN GetMove:PROTO
 EXTERN GetSqrContent:PROTO
@@ -54,7 +55,7 @@ BoardProc PROC
 	CMP bpMsg.uMsg, BP_TRACKEDMOVE
 	JZ trackedMv
 	CMP bpMsg.uMsg, BP_CHECKSTATUS
-	JZ checkStatus
+	JZ checkStat
 	CMP bpMsg.uMsg, BP_CHECK
 	JZ check
 	CMP bpMsg.uMsg, BP_KINGCHECKED
@@ -102,11 +103,13 @@ BoardProc PROC
 		setMv:
 			MOV eax, ptrBpMsg		; Set move
 			CALL SetMove			;
-			JMP checkStatus			; Get check status for opposite color king after move
-	
-	checkStatus:
+			MOV eax, ptrBpMsg		; Get check status for opposite color king after move
+			CALL GetCheck			;
+		JMP done
+			
+	checkStat:
 		MOV eax, ptrBpMsg
-		CALL GetCheck
+		CALL CheckStatus
 	JMP done
 
 	check:

@@ -13,6 +13,7 @@ PUBLIC board
 PUBLIC curHL
 PUBLIC prevHL
 PUBLIC isWhiteMove
+PUBLIC CheckStatus
 PUBLIC GetSqrContent
 PUBLIC SetMove
 PUBLIC SetSqrContent
@@ -46,6 +47,7 @@ curHL MOVESTRUCT <>
 prevHL MOVESTRUCT <,<NULL,NULL>,,>
 
 isWhiteMove BYTE		TRUE		; BOOL: Game starts with white move
+isCheck		BYTE		FALSE
 lastFwd2	BOARDMSG	<FALSE>		; If last move was fwd2, uMsg is TRUE 
 
 wCastle		CASTLESTRUCT	<>
@@ -240,6 +242,11 @@ OldBoardProc PROC
 	RET 4
 OldBoardProc ENDP
 
+CheckStatus PROC
+	MOV al, isCheck
+	RET
+CheckStatus ENDP
+
 ; @ Desc:		Determines if king specified by isWhiteMove is in check
 GetCheck PROC
 ; @ Params:		DWORD:	eax		-	ptr to a BOARDMSG
@@ -262,6 +269,7 @@ GetCheck PROC
 	copyStruct SIZEOF BOARDMSG, ptrBMsgCheck, OFFSET boardPass
 	MOV al, ADAPT_BOARDMSG
 	CALL CheckAdapter				; Get check status
+	MOV isCheck, al
 
 	RET
 GetCheck ENDP
