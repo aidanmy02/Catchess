@@ -329,6 +329,13 @@ GetCheckmate PROC
 	JZ bCM
 
 	bCM:
+		MOV al, WKNIGHT
+		getOpColorPiece bMsg.prevPc, al
+		updateBoard kPos, al, OFFSET checkBoard
+
+		MOV al, WKING
+		getOpColorPiece bMsg.prevPc, al
+		updateBoard kPos, al, OFFSET checkBoard
 
 	capt:
 		MOV al, WKING
@@ -353,6 +360,11 @@ GetCheckmate PROC
 		JMP done
 
 	done:
+	MOV ebx, eax			; Save result before deallocMoves
+	POP eax					; deallocate pMoves from stack
+	deallocMoves al, ah		;
+	MOV eax, ebx			; Restore result
+	POP ebx					; Restore ebx
 	RET
 GetCheckmate ENDP
 
