@@ -67,7 +67,7 @@ KingMove PROC
 	CMP al, 1
 	JBE invalid
 	notAdjacent:
-	JMP done
+	JMP valid
 
 	castle:
 		jmpIfBlack kingMv.prevPc, blackKing

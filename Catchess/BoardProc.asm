@@ -97,8 +97,8 @@ BoardProc PROC
 		CALL GetMove
 		TEST al, TRUE				; If not move, no update to board
 		JZ done						;
-		MOV eax, ptrBpMsg
 		PUSH eax
+		MOV eax, ptrBpMsg
 		CALL UpdateTrackedMove		; Update tracking variables that are updated after each move
 		POP eax
 		CMP ah, FALSE				; If tracked move, call SetTrackedMove
@@ -162,11 +162,16 @@ BoardProc PROC
 		JMP updateSqr
 		
 	kingChecked:
+		XOR ax, ax
+		updateBoard bpMsg.prevCoord, ax, OFFSET checkBoard
 		MOV bpMsg.uMsg, CP_KINGCHECKED
 		copyStruct SIZEOF BOARDMSG, ptrBpMsg, OFFSET boardPass
 		MOV al, ADAPT_BOARDMSG
 		CALL CheckAdapter
-		JMP done
+		PUSH eax
+		updateBoard bpMsg.prevCoord, bpMsg.prevPc, OFFSET checkBoard
+		POP eax
+    JMP done
 
 	testCheck:
 		copyStruct SIZEOF BOARDMSG, ptrBpMsg, OFFSET boardPass
