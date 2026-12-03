@@ -21,6 +21,7 @@ PUBLIC SetTrackedMove
 PUBLIC isWhitePiece
 PUBLIC OldBoardProc
 PUBLIC GetCheck
+PUBLIC GetCheckmate
 PUBLIC GetMove
 PUBLIC TrackedMoveHandler
 PUBLIC UpdateTrackedMove
@@ -274,6 +275,11 @@ GetCheck PROC
 
 	RET
 GetCheck ENDP
+
+GetCheckmate PROC
+
+	RET
+GetCheckmate ENDP
 
 ; @ Desc:		Checks if a move is valid through MoveProc
 GetMove PROC

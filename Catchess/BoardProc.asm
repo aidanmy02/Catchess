@@ -18,6 +18,7 @@ EXTERN CheckAdapter:PROTO
 EXTERN OldBoardProc:PROTO
 EXTERN CheckStatus:PROTO
 EXTERN GetCheck:PROTO
+EXTERN GetCheckmate:PROTO
 EXTERN GetMove:PROTO
 EXTERN GetSqrContent:PROTO
 EXTERN MoveAdapter:PROTO
@@ -107,6 +108,9 @@ BoardProc PROC
 			CALL SetMove			;
 			MOV eax, ptrBpMsg		; Get check status for opposite color king after move
 			CALL GetCheck			;
+			TEST al, TRUE
+			JZ done
+			CALL GetCheckmate
 		JMP done
 			
 	checkStat:
