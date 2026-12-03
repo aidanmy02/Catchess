@@ -110,6 +110,7 @@ BoardProc PROC
 			CALL GetCheck			;
 			TEST al, TRUE
 			JZ done
+			LEA eax, bpMsg
 			CALL GetCheckmate
 		JMP done
 			

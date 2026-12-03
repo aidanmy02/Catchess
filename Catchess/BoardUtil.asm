@@ -277,7 +277,18 @@ GetCheck PROC
 GetCheck ENDP
 
 GetCheckmate PROC
+	LOCAL bMsg:BOARDMSG, ptrBMsg:DWORD, kTest:BOARDMSG
+	copyLocal SIZEOF BOARDMSG, eax, bMsg
+	MOV ptrBMsg, eax
 
+	MOV al, WKING
+	getSameColorPiece bMsg.curCoord, al
+	MOV kTest.curPc, al
+	MOV kTest.uMsg, CP_KINGPOS
+	LEA eax, kTest
+	copyStruct SIZEOF BOARDMSG, eax, OFFSET boardPass
+	MOV al, ADAPT_BOARDMSG
+	CALL CheckAdapter
 	RET
 GetCheckmate ENDP
 
