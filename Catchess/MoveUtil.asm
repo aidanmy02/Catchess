@@ -84,7 +84,7 @@ MoveCheck PROC
 	knightMv:
 		MOV eax, ptrMvCheck
 		CALL KnightMove
-		JMP checkDiscovery
+		JMP check
 
 	pawnMv:
 		MOV eax, ptrMvCheck
@@ -108,6 +108,16 @@ MoveCheck PROC
 		MOV movePass.uMsg, BP_CHECKSTATUS
 		MOV al, ADAPT_MOVEMSG
 		CALL BoardAdapter
+		TEST al, TRUE
+		JZ checkDiscovery
+			copyStruct SIZEOF MOVEMSG, ptrMvCheck, OFFSET movePass
+			MOV movePass.uMsg, BP_KINGCHECKED
+			MOV al, ADAPT_MOVEMSG
+			CALL BoardAdapter
+			XOR al, TRUE
+			TEST al, TRUE
+			JZ done
+			JMP tracked
 		checkDiscovery:
 		getOpColorPiece movePass.prevPc, movePass.curPc
 		MOV al, ADAPT_MOVEMSG
@@ -115,6 +125,7 @@ MoveCheck PROC
 		XOR al, TRUE	; If is check, not valid and if not check, is valid
 		TEST al, TRUE
 		JZ done
+		tracked:
 		MOV bl, mvCheck.prevPc
 		charToLower bl
 		CMP bl, 'r'
