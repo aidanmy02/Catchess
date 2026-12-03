@@ -299,7 +299,21 @@ GetCheckmate PROC
 	JMP kMoveLoop
 
 	startKMoveLoop:
+		ADD esi, 2
+		DEC ecx
 	kMoveLoop:
+		MOV ax, WORD PTR [esi]
+		MOV kTest.curCoord, ax
+		PUSH OFFSET board
+		CALL GetSqrContent
+		CMP al, NULL
+		JNZ startKMoveLoop
+		LEA eax, kTest
+		copyStruct SIZEOF BOARDMSG, eax, OFFSET boardPass
+		MOV al, ADAPT_BOARDMSG
+		CALL CheckAdapter
+		TEST al, TRUE
+		JZ notCheckmate
 	CMP ecx, NULL
 	JNA startKMoveLoop
 
