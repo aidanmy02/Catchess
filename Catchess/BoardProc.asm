@@ -104,6 +104,19 @@ BoardProc PROC
 			PUSH ptrBpMsg			; 
 			CALL SetTrackedMove		;
 		setMv:
+			MOV al, bpMsg.prevPc
+			charToLower al
+			CMP al, 'p'
+			JNZ notPromotion
+			CMP bpMsg.curCoord.y, 8
+			JZ promote
+			CMP bpMsg.curCoord.y, 1
+			JNZ notPromotion
+			promote:
+				MOV al, WQUEEN
+				getSameColorPiece bpMsg.prevPc, al
+				MOV bpMsg.prevPc, al
+			notPromotion:
 			MOV eax, ptrBpMsg		; Set move
 			CALL SetMove			;
 			MOV eax, ptrBpMsg		; Get check status for opposite color king after move
