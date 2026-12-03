@@ -277,12 +277,13 @@ GetCheck PROC
 GetCheck ENDP
 
 GetCheckmate PROC
-	LOCAL bMsg:BOARDMSG, ptrBMsg:DWORD, kTest:BOARDMSG, kPos:WORD
+	LOCAL bMsg:BOARDMSG, ptrBMsg:DWORD, kTest:BOARDMSG, kPos:BOARDCOORD
 	copyLocal SIZEOF BOARDMSG, eax, bMsg
 	MOV ptrBMsg, eax
+	PUSHM < edx, ecx >
 
 	MOV al, WKING
-	getSameColorPiece bMsg.curPc, al
+	getOpColorPiece bMsg.curPc, al
 	MOV kTest.curPc, al
 	MOV kTest.uMsg, CP_KINGPOS
 	LEA eax, kTest
@@ -327,11 +328,21 @@ GetCheckmate PROC
 	JZ capt
 	CMP al, 'b'
 	JZ bCM
+	CMP al, 'q'
+	JZ bCM
 
 	bCM:
 		MOV al, WKNIGHT
 		getOpColorPiece bMsg.prevPc, al
 		updateBoard kPos, al, OFFSET checkBoard
+		
+		MOV ax, bMsg.curCoord
+		SUB al, kPos.x
+		SUB ah, kPos.y
+		MOV bx, ax
+		getBInc ax
+
+		bLoop:
 
 		MOV al, WKING
 		getOpColorPiece bMsg.prevPc, al
@@ -365,6 +376,7 @@ GetCheckmate PROC
 	deallocMoves al, ah		;
 	MOV eax, ebx			; Restore result
 	POP ebx					; Restore ebx
+	POPM < ecx, edx >
 	RET
 GetCheckmate ENDP
 
