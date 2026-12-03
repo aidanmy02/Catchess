@@ -371,15 +371,29 @@ GetCheckmate PROC
 				CALL GetSqrContent
 				CMP al, NULL
 				JZ findPawns
+				CMP al, ch
+				JNZ noBlock
 
+			foundPawn:
+				MOV ax, [esp]
+				MOV al, dh
+				SUB al, ah
+				CMP al, cl
+				JZ blockPop
+				SUB al, cl
+				CMP al, cl
+				JNZ noBlock
+
+			blockPop:
+				POP edx
+				JMP block
 			noBlock:
-
+				POP edx
 			MOV ah, WPAWN
 			getSameColorPiece kTest.curPc, ah
 			CMP ah, al
 			JZ foundPawn
 		JMP findPawns
-		foundPawn:
 		noPawns:
 		JMP bLoop
 
