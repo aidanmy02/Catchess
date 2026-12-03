@@ -63,6 +63,26 @@ BoardProc PROC
 	JZ discovery
 	CMP bpMsg.uMsg, BP_ENPASSANT
 	JZ enPassant
+
+	castle:
+		updateBoard bpMsg.curCoord, bpMsg.curPc, OFFSET board
+		updateBoard bpMsg.curCoord, bpMsg.curPc, OFFSET moveBoard
+		updateBoard bpMsg.curCoord, bpMsg.curPc, OFFSET checkBoard
+		updateBoard bpMsg.prevCoord, bpMsg.prevPc, OFFSET board
+		updateBoard bpMsg.prevCoord, bpMsg.prevPc, OFFSET moveBoard
+		updateBoard bpMsg.prevCoord, bpMsg.prevPc, OFFSET checkBoard
+		MOV bpMsg.uMsg, WM_PAINTSQR
+		MOV bpMsg.mv, MV_OFF
+		copyStruct SIZEOF BOARDMSG, ptrBpMsg, OFFSET boardPass
+		MOV al, ADAPT_BOARDMSG
+		CALL WndAdapter
+		MOV ax, bpMsg.prevCoord
+		MOV bpMsg.curCoord, ax
+		MOV al, bpMsg.prevPc
+		MOV bpMsg.curPc, al
+		copyStruct SIZEOF BOARDMSG, ptrBpMsg, OFFSET boardPass
+		MOV al, ADAPT_BOARDMSG
+		CALL WndAdapter
 	JMP done
 
 	checkMv:
