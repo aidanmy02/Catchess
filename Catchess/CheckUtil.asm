@@ -57,16 +57,12 @@ CheckCheck PROC
 	JZ rCheck
 	CMP al, 'q'
 	JZ qCheck
-	CMP al, 'k'
-	JZ kCheck
 	MOV al, FALSE
 	JMP done
 
 	bCheck:
 		LEA eax, cMsg
 		CALL BishopCheck
-	JMP done
-	kCheck:
 	JMP done
 	nCheck:
 		LEA eax, cMsg
