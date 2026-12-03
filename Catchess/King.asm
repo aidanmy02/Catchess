@@ -125,8 +125,23 @@ KingMove PROC
 				JMP done
 
 			kingsideCastle:
-				CMP ah, TRUE		; If kingside rook has moved, invalid
-				JNZ invalid			;
+				TEST castleInfo.hasMovedKSRook, TRUE	; If kingside rook has moved, invalid
+				JNZ invalid								;
+				CMP kingMv.curCoord.x, 7
+				JNZ	invalid
+				LEA eax, castleMv
+				copyStruct SIZEOF MOVEMSG, ptrKingMv, eax
+				MOV castleMv.curCoord.x, 7 
+				LEA eax, castleMv
+				CALL RookMove
+				TEST al, TRUE
+				JZ invalid
+				MOV castleMv.uMsg, BP_KINGCHECKED
+				MOV castleMv.curCoord.x, 6
+				LEA eax, castleMv
+				copyStruct SIZEOF MOVEMSG, eax, OFFSET movePass
+				MOV al, ADAPT_MOVEMSG
+				CALL BoardAdapter
 
 	valid:
 		MOV al, TRUE
