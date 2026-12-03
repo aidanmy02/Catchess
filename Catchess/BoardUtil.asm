@@ -332,11 +332,13 @@ GetCheckmate PROC
 	CMP al, 'n'
 	JZ capt
 	CMP al, 'b'
-	JZ bCM
+	JZ brqCM
 	CMP al, 'q'
-	JZ bCM
+	JZ brqCM
+	CMP al, 'r'
+	JZ brqCM
 
-		bCM:
+		brqCM:
 		MOV al, WKNIGHT
 		getOpColorPiece bMsg.prevPc, al
 		updateBoard kPos, al, OFFSET checkBoard
@@ -344,15 +346,17 @@ GetCheckmate PROC
 		MOV ax, bMsg.curCoord
 		SUB al, kPos.x
 		SUB ah, kPos.y
+		MOV dx, ax
 		getBInc ax
-		TEST ax, FALSE
+		CMP ax, FALSE
 		JNZ gotInc
 		MOV ax, dx
 		getRInc ax
-		TEST ax, FALSE
+		CMP ax, FALSE
 		JZ endBRQLoop
 		gotInc:
 		MOV bx, ax
+		MOV dx, kPos
 
 		MOV ch, WPAWN
 		getOpColorPiece kTest.curPc, ch
