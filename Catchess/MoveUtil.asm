@@ -42,6 +42,7 @@ MoveCheck PROC
 	LOCAL mvCheck:MOVEMSG, ptrMvCheck:DWORD
 	copyLocal SIZEOF MOVEMSG, eax, mvCheck
 	MOV ptrMvCheck, eax
+	PUSH ebx
 
 	MOV al, mvCheck.prevPc	; Set to lower case for switch cases below
 	charToLower al			;
@@ -111,18 +112,14 @@ MoveCheck PROC
 		XOR al, TRUE	; If is check, not valid and if not check, is valid
 		TEST al, TRUE
 		JZ done
-		MOV al, mvCheck.prevPc
-		charToLower al
-		CMP al, 'r'
-		JZ setRook
-		CMP al, 'k'
+		MOV bl, mvCheck.prevPc
+		charToLower bl
+		CMP bl, 'r'
 		JNZ done
-		setRook:
 		MOV eax, ptrMvCheck
 		CALL SetRookTargetMove
 		MOV al, TRUE
 		JMP done
-
 
 	done:
 	POP ebx
