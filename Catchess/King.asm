@@ -3,6 +3,7 @@ INCLUDE Chess.inc
 INCLUDE ChessDef.inc
 INCLUDE ChessMacros.inc
 INCLUDE ChessStructs.inc
+INCLUDE AdapterDef.inc
 INCLUDE AdapterMacros.inc
 INCLUDE CheckMacros.inc
 INCLUDE CheckStructs.inc
@@ -14,6 +15,7 @@ INCLUDE MoveStructs.inc
 PUBLIC KingChecked
 PUBLIC KingMove
 
+EXTERN BoardAdapter:PROTO
 EXTERN CheckAdapter:PROTO
 EXTERN GetSquareContentCheck:PROTO
 EXTERN GetSquareContentMv:PROTO
@@ -64,7 +66,11 @@ KingMove PROC
 		xCastle:
 			CMP kingMv.prevCoord.x, 5
 			JNZ invalid
-			
+			copyStruct SIZEOF MOVEMSG, ptrKingMv, OFFSET checkPass
+			MOV checkPass.uMsg, BP_TRACKEDMOVE
+			MOV al, ADAPT_CHECKMSG
+			CALL BoardAdapter
+
 
 	valid:
 		MOV al, TRUE
@@ -165,6 +171,8 @@ KingChecked PROC
 	ADD bl, al
 	ADD bh, ah
 	PUSH ebx
+	MOV cPc, WPAWN
+	getOpColorPiece cMsg.pc, cPc
 	testCheckNoBlock cMoves, al, cPc, GetSquareContentCheck
 	JMP done				; Since pawn test last test, result is result of KingChecked
 

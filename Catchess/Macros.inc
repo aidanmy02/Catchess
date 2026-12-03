@@ -44,9 +44,7 @@ charToLower MACRO c:REQ
 ; @ Params:		BYTE:	c	-	a character
 ; @ Result:		BYTE:	c	-	lower case character
 ; @ Comments:	If already lower case, remains lower case
-	MOV al, c
-	OR al, 20h
-	MOV c, al
+	OR c, 20h
 ENDM
 
 ; @ Dest:		Converts a character to upper case
@@ -54,9 +52,7 @@ charToUpper MACRO c:REQ
 ; @ Params:		BYTE:	c	-	a character
 ; @ Result:		BYTE:	c	-	upper case character
 ; @ Comments:	If already upper case, remains upper case
-	MOV al, c
-	AND al, 0DFh
-	MOV c, al
+	AND c, 0DFh
 ENDM
 
 ; @ Desc:		If lower case, converts to upper case and vice versa
