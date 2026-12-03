@@ -56,6 +56,8 @@ BoardProc PROC
 	JZ trackedMv
 	CMP bpMsg.uMsg, BP_CHECKSTATUS
 	JZ checkStat
+	CMP bpMsg.uMsg, BP_TESTCHECK
+	JZ testCheck
 	CMP bpMsg.uMsg, BP_CHECK
 	JZ check
 	CMP bpMsg.uMsg, BP_KINGCHECKED
@@ -142,6 +144,24 @@ BoardProc PROC
 		MOV al, ADAPT_BOARDMSG
 		CALL CheckAdapter
 		JMP done
+
+	testCheck:
+		copyStruct SIZEOF BOARDMSG, esi, OFFSET boardPass
+		MOV boardPass.uMsg, CP_KINGPOS
+		MOV al, WKING
+		getSameColorPiece (BOARDMSG PTR [esi]).prevPc, al
+		MOV al, ADAPT_BOARDMSG
+		CALL CheckAdapter
+		PUSH eax
+		updateBoard bpMsg.curCoord, bpMsg.prevPc, OFFSET checkBoard
+		updateBoard bpMsg.prevCoord, ax, OFFSET checkBoard
+		copyStruct SIZEOF BOARDMSG, ptrBpMsg, OFFSET boardPass
+		POP eax
+		MOV boardPass.uMsg, CP_KINGCHECKED
+		MOV boardPass.curCoord, ax
+		MOV al, ADAPT_BOARDMSG
+		CALL CheckAdapter
+	JMP done
 
 	trackedMv:
 		MOV eax, ptrBpMsg
