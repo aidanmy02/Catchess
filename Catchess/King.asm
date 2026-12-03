@@ -24,6 +24,7 @@ EXTERN MoveProc:PROTO
 EXTERN RookMove:PROTO
 
 EXTERN checkPass:CHECKMSG
+EXTERN movePass:MOVEMSG
 EXTERN moveBoard:BOARDSTRUCT
 EXTERN moveRet:MOVEMSG
 
@@ -86,6 +87,21 @@ KingMove PROC
 				CALL RookMove
 				TEST al, TRUE
 				JZ kingsideCastle
+				MOV castleMv.uMsg, BP_KINGCHECKED
+				MOV castleMv.curCoord.x, 3
+				LEA eax, castleMv
+				copyStruct SIZEOF MOVEMSG, eax, OFFSET movePass
+				MOV al, ADAPT_MOVEMSG
+				CALL BoardAdapter
+				TEST al, TRUE
+				JNZ invalid
+				MOV castleMv.curCoord.x, 3
+				LEA eax, castleMv
+				copyStruct SIZEOF MOVEMSG, eax, OFFSET movePass
+				MOV al, ADAPT_MOVEMSG
+				CALL BoardAdapter
+				TEST al, TRUE
+				JNZ invalid
 
 			kingsideCastle:
 				CMP ah, TRUE		; If kingside rook has moved, invalid
