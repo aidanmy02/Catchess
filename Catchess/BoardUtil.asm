@@ -534,7 +534,12 @@ TrackedMoveHandler PROC
 		JMP done
 
 	kMove:
-		
+		jmpIfBlack getTrackedCode.prevPc, blackKing
+			MOV eax, wCastle
+			JMP done
+		blackKing:
+			MOV eax, bCastle
+			JMP done
 
 	done:
 	RET

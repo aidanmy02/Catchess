@@ -70,6 +70,8 @@ KingMove PROC
 			MOV checkPass.uMsg, BP_TRACKEDMOVE
 			MOV al, ADAPT_CHECKMSG
 			CALL BoardAdapter
+			CMP ax, NULL		;
+			JNZ invalid			; If king has moved or in check, invalid
 
 
 	valid:
