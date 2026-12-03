@@ -292,6 +292,8 @@ GetCheckmate PROC
 	CALL CheckAdapter
 	MOV kPos, ax
 
+	XOR ax, ax
+	updateBoard kPos, ax, OFFSET checkBoard
 	getKingMoves kPos, kMoves
 	PUSH eax
 	MOVZX ecx, al
@@ -316,8 +318,11 @@ GetCheckmate PROC
 		MOV al, ADAPT_BOARDMSG
 		CALL CheckAdapter
 		TEST al, TRUE
-		JZ notCheckmate
+		JNZ startKMoveLoop
+		updateBoard kPos, kTest.curPc, OFFSET checkBoard
+		JMP notCheckmate
 	endKMoveLoop:
+	updateBoard kPos, kTest.curPc, OFFSET checkBoard
 
 	MOV al, WKING
 	getSameColorPiece bMsg.prevPc, al
