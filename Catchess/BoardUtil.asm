@@ -345,24 +345,28 @@ GetCheckmate PROC
 		SUB al, kPos.x
 		SUB ah, kPos.y
 		getBInc ax
+		TEST ax, FALSE
+		JNZ gotInc
+		MOV ax, dx
+		getRInc ax
+		TEST ax, FALSE
+		JZ endBRQLoop
+		gotInc:
 		MOV bx, ax
-		TEST bx, bx
-		JZ endBLoop
-		MOV dx, kPos
 
 		MOV ch, WPAWN
 		getOpColorPiece kTest.curPc, ch
 		MOV cl, -1
 		jmpIfBlack ch, bBlackPawn
-		JMP bLoop
+		JMP brqLoop
 		bBlackPawn:
 			MOV cl, 1
 
-		bLoop:
+		brqLoop:
 			ADD dl, bl
 			ADD dh, bh
 			CMP dx, bMsg.curCoord
-			JZ endBLoop
+			JZ endBRQLoop
 			PUSH edx
 
 			findPawns:
@@ -409,9 +413,9 @@ GetCheckmate PROC
 				CALL CheckAdapter
 				TEST al, TRUE
 				JNZ block
-		JMP bLoop
+		JMP brqLoop
 
-		endBLoop:
+		endBRQLoop:
 			MOV dl, FALSE
 			JMP restoreKing
 		block:
