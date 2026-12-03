@@ -282,7 +282,7 @@ GetCheckmate PROC
 	MOV ptrBMsg, eax
 
 	MOV al, WKING
-	getSameColorPiece bMsg.curCoord, al
+	getSameColorPiece bMsg.curPc, al
 	MOV kTest.curPc, al
 	MOV kTest.uMsg, CP_KINGPOS
 	LEA eax, kTest
@@ -318,17 +318,21 @@ GetCheckmate PROC
 		JZ notCheckmate
 	endKMoveLoop:
 
-	MOV al, bMsg.curPc
+	MOV al, bMsg.prevPc
 	charToLower al
 	
 	CMP al, 'p'
-	JMP capt
-	CMP al, 'k'
-	JMP capt
+	JZ capt
+	CMP al, 'n'
+	JZ capt
+	CMP al, 'b'
+	JZ bCM
+
+	bCM:
 
 	capt:
 		MOV al, WKING
-		getOpColorPiece bMsg.curPc, al
+		getSameColorPiece bMsg.curPc, al
 		MOV kTest.curPc, al
 		MOV ax, bMsg.curCoord
 		MOV kTest.curCoord, ax
@@ -337,7 +341,7 @@ GetCheckmate PROC
 		MOV al, ADAPT_BOARDMSG
 		CALL CheckAdapter
 		TEST al, TRUE
-		JNZ notCheckmate
+		JZ notCheckmate
 		JMP checkMate
 
 	notCheckmate:
