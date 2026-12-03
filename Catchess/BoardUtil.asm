@@ -389,12 +389,6 @@ GetCheckmate PROC
 				JMP block
 			noBlock:
 				POP edx
-			MOV ah, WPAWN
-			getSameColorPiece kTest.curPc, ah
-			CMP ah, al
-			JZ foundPawn
-		JMP findPawns
-		noPawns:
 		JMP bLoop
 
 		endBLoop:
