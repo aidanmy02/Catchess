@@ -141,8 +141,9 @@ Discovery PROC
 			JMP rqDiscovery
 	
 	rqDiscovery:
+		PUSH ebx
 		getRookMovesDirected kPos, bx, rMoves
-		PUSHM < ebx, eax >
+		PUSH eax
 		MOV bl, al
 		MOV al, WROOK
 		getOpColorPiece cMsg.pc, al
@@ -168,8 +169,9 @@ Discovery PROC
 		CMP ax, bx			; If same inc as prevCoord, then not discovery
 		JZ isNotCheck
 
+		PUSH ebx
 		getBishopMovesDirected kPos, bx, bMoves
-		PUSHM < ebx, eax >
+		PUSH eax
 		MOV bl, al
 		MOV al, WBISHOP
 		getOpColorPiece cMsg.pc, al

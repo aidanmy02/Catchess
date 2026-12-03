@@ -103,8 +103,9 @@ RookCheck PROC
 	CMP ax, FALSE
 	JZ notCheck
 	
+	PUSH ebx
 	getRookMovesDirected cMsg.curCoord, ax, rMoves
-	PUSHM < ebx, eax >
+	PUSH eax
 	testCheckWithBlock rMoves, al, kPc, GetSquareContentCheck
 
 	MOV ebx, eax			; Save result before deallocMoves

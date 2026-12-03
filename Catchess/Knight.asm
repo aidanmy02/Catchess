@@ -84,8 +84,9 @@ KnightCheck PROC
 	MOV kPc, WKING					; Get the opposite color king
 	getOpColorPiece cMsg.pc, kPc	;
 
+	PUSH ebx
 	getKnightMoves cMsg.curCoord, nMoves
-	PUSHM < ebx, eax >
+	PUSH eax
 	testCheckNoBlock nMoves, al, kPc, GetSquareContentCheck
 
 	MOV ebx, eax			; Save result before deallocMoves

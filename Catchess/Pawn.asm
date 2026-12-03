@@ -143,8 +143,9 @@ PawnCheck PROC
 	MOV kPc, WKING					; Get the opposite color king
 	getOpColorPiece cMsg.pc, kPc	;
 
+	PUSH ebx
 	getPawnMovesCapt cMsg.curCoord, cMsg.pc, pMoves
-	PUSHM < ebx, eax >
+	PUSH eax
 	testCheckNoBlock pMoves, al, kPc, GetSquareContentCheck
 
 	MOV ebx, eax			; Save result before deallocMoves

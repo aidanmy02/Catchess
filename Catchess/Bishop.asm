@@ -101,8 +101,9 @@ BishopCheck PROC
 	CMP ax, FALSE
 	JZ notCheck
 
+	PUSH ebx
 	getBishopMovesDirected cMsg.curCoord, ax, bMoves
-	PUSHM < ebx, eax >
+	PUSH eax
 	testCheckWithBlock bMoves, al, kPc, GetSquareContentCheck
 
 	MOV ebx, eax			; Save result before deallocMoves
