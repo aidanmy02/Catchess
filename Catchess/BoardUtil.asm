@@ -658,6 +658,7 @@ SetTrackedMove PROC
 	JZ setCastle
 	CMP al, 'p'
 	JZ setFwd2
+	JMP done
 
 	setFwd2:
 		copyStruct SIZEOF BOARDMSG, esi, OFFSET lastFwd2
@@ -799,6 +800,8 @@ UpdateTrackedMove PROC
 		sendToCheckProc:
 		copyStruct SIZEOF BOARDMSG, esi, OFFSET boardPass
 		MOV boardPass.uMsg, CP_TRACKEDMOVE
+		MOV al, (BOARDMSG PTR [esi]).prevPc
+		MOV boardPass.curPc, al
 		MOV al, ADAPT_BOARDMSG
 		MOV ah, TM_KMOVE
 		CALL CheckAdapter
