@@ -33,7 +33,7 @@ EXTERN moveRet:MOVEMSG
 KingMove PROC
 ; @ Params:		DWORD:	eax		-	ptr to a MOVEMSG
 ; @ Return:		BYTE:	al		-	true if valid move, else false
-	LOCAL kingMv:MOVEMSG, ptrKingMv:DWORD, kMvDiff:BOARDCOORD, castleMv:MOVEMSG
+	LOCAL kingMv:MOVEMSG, ptrKingMv:DWORD, kMvDiff:BOARDCOORD, castleMv:MOVEMSG, castleInfo:CASTLESTRUCT
 	copyLocal SIZEOF MOVEMSG, eax, kingMv
 	MOV ptrKingMv, eax
 
@@ -69,12 +69,20 @@ KingMove PROC
 		xCastle:
 			CMP kingMv.prevCoord.x, 5
 			JNZ invalid
+			MOV castleMv.uMsg, BP_CHECKSTATUS
+			LEA eax, castleMv
+			copyStruct SIZEOF MOVEMSG, eax, OFFSET movePass
+			MOV al, ADAPT_MOVEMSG
+			CALL BoardAdapter
+			TEST al, TRUE
+			JNZ invalid
 			copyStruct SIZEOF MOVEMSG, ptrKingMv, OFFSET checkPass
 			MOV checkPass.uMsg, BP_TRACKEDMOVE
 			MOV al, ADAPT_CHECKMSG
 			CALL BoardAdapter
 			CMP ax, NULL		;
 			JNZ invalid			; If king has moved or in check, invalid
+			MOV castleInfo, eax
 			SHR eax, 16			; Get rook castle data
 			TEST al, TRUE
 			JNZ kingsideCastle
@@ -86,7 +94,7 @@ KingMove PROC
 				LEA eax, castleMv
 				CALL RookMove
 				TEST al, TRUE
-				JZ kingsideCastle
+				JZ invalid
 				MOV castleMv.uMsg, BP_KINGCHECKED
 				MOV castleMv.curCoord.x, 3
 				LEA eax, castleMv
