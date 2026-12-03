@@ -448,6 +448,17 @@ GetCheckmate PROC
 		JMP done
 
 	checkMate:
+		MOV kTest.uMsg, WM_PAINTSQR
+		MOV ax, kPos
+		MOV kTest.curCoord, ax
+		MOV al, WKING
+		getOpColorPiece bMsg.prevPc, al
+		MOV kTest.curPc, al
+		MOV kTest.mv, MV_CHECKMATE
+		LEA eax, kTest
+		copyStruct SIZEOF BOARDMSG, eax, OFFSET boardPass
+		MOV al, ADAPT_BOARDMSG
+		CALL WndAdapter
 		MOV al, TRUE
 		JMP done
 
