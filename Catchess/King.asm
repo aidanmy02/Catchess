@@ -255,6 +255,8 @@ KingChecked PROC
 	testCheckNoBlock cMoves, al, cPc, GetSquareContentCheck
 	TEST al, TRUE
 	JNZ done
+	CMP cMsg.uMsg, CP_BLOCK
+	JZ done
 
 	MOV cPc, WPAWN
 	getSameColorPiece cMsg.pc, cPc		; Use same piece to get square attacking

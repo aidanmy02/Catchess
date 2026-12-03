@@ -319,6 +319,10 @@ GetCheckmate PROC
 		JNZ notCheckmate
 	endKMoveLoop:
 
+	MOV al, WKING
+	getSameColorPiece bMsg.curPc, al
+	MOV kTest.curPc, al
+
 	MOV al, bMsg.prevPc
 	charToLower al
 	
@@ -389,6 +393,11 @@ GetCheckmate PROC
 				JMP block
 			noBlock:
 				POP edx
+				MOV kTest.curCoord, dx
+				MOV al, ADAPT_BOARDMSG
+				CALL CheckAdapter
+				TEST al, TRUE
+				JNZ block
 		JMP bLoop
 
 		endBLoop:
@@ -404,9 +413,6 @@ GetCheckmate PROC
 			JNZ notCheckmate
 
 	capt:
-		MOV al, WKING
-		getSameColorPiece bMsg.curPc, al
-		MOV kTest.curPc, al
 		MOV ax, bMsg.curCoord
 		MOV kTest.curCoord, ax
 		LEA eax, kTest
