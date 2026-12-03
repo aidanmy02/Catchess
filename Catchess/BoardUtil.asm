@@ -280,10 +280,10 @@ GetCheckmate PROC
 	LOCAL bMsg:BOARDMSG, ptrBMsg:DWORD, kTest:BOARDMSG, kPos:BOARDCOORD
 	copyLocal SIZEOF BOARDMSG, eax, bMsg
 	MOV ptrBMsg, eax
-	PUSHM < edx, ecx >
+	PUSHM < edx, ecx, ebx >
 
 	MOV al, WKING
-	getOpColorPiece bMsg.curPc, al
+	getOpColorPiece bMsg.prevPc, al
 	MOV kTest.curPc, al
 	MOV kTest.uMsg, CP_KINGPOS
 	LEA eax, kTest
@@ -316,7 +316,7 @@ GetCheckmate PROC
 		MOV al, ADAPT_BOARDMSG
 		CALL CheckAdapter
 		TEST al, TRUE
-		JZ notCheckmate
+		JNZ notCheckmate
 	endKMoveLoop:
 
 	MOV al, bMsg.prevPc
@@ -331,15 +331,14 @@ GetCheckmate PROC
 	CMP al, 'q'
 	JZ bCM
 
-	bCM:
+		bCM:
 		MOV al, WKNIGHT
 		getOpColorPiece bMsg.prevPc, al
 		updateBoard kPos, al, OFFSET checkBoard
-		
+
 		MOV ax, bMsg.curCoord
 		SUB al, kPos.x
 		SUB ah, kPos.y
-		MOV dx, ax
 		getBInc ax
 		MOV bx, ax
 
@@ -371,9 +370,17 @@ GetCheckmate PROC
 		noPawns:
 		JMP bLoop
 
-		MOV al, WKING
-		getOpColorPiece bMsg.prevPc, al
-		updateBoard kPos, al, OFFSET checkBoard
+		endBLoop:
+			MOV dl, FALSE
+			JMP restoreKing
+		block:
+			MOV dl, TRUE
+		restoreKing:
+			MOV al, WKING
+			getOpColorPiece bMsg.prevPc, al
+			updateBoard kPos, al, OFFSET checkBoard
+			TEST dl, TRUE
+			JNZ notCheckmate
 
 	capt:
 		MOV al, WKING
@@ -403,7 +410,7 @@ GetCheckmate PROC
 	deallocMoves al, ah		;
 	MOV eax, ebx			; Restore result
 	POP ebx					; Restore ebx
-	POPM < ecx, edx >
+	POPM < ecx, edx, edi >
 	RET
 GetCheckmate ENDP
 
