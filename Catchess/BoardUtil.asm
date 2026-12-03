@@ -311,7 +311,11 @@ GetCheckmate PROC
 		MOV kTest.curCoord, ax
 		PUSH OFFSET board
 		CALL GetSqrContent
-		CMP al, NULL
+		MOV ah, al
+		isDiffColor kTest.curPc, al
+		TEST al, TRUE
+		JZ startKMoveLoop
+		CMP ah, NULL
 		JNZ startKMoveLoop
 		LEA eax, kTest
 		copyStruct SIZEOF BOARDMSG, eax, OFFSET boardPass
