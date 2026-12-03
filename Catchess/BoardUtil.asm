@@ -293,7 +293,7 @@ GetCheckmate PROC
 	MOV kPos, ax
 
 	getKingMoves kPos, kMoves
-	PUSHM < ebx, eax >
+	PUSH eax
 	MOVZX ecx, al
 	MOV kTest.uMsg, CP_KINGCHECKED
 	MOV kTest.uMsg, CP_KINGCHECKED
@@ -341,6 +341,17 @@ GetCheckmate PROC
 		SUB ah, kPos.y
 		getBInc ax
 		MOV bx, ax
+		TEST bx, bx
+		JZ endBLoop
+		MOV dx, kPos
+
+		MOV ch, WPAWN
+		getSameColorPiece kTest.curPc, ch
+		MOV cl, -1
+		jmpIfBlack ch, bBlackPawn
+		JMP bLoop
+		bBlackPawn:
+			MOV cl, 1
 
 		bLoop:
 			ADD dx, bx
@@ -409,8 +420,7 @@ GetCheckmate PROC
 	POP eax					; deallocate pMoves from stack
 	deallocMoves al, ah		;
 	MOV eax, ebx			; Restore result
-	POP ebx					; Restore ebx
-	POPM < ecx, edx, edi >
+	POPM < ebx, ecx, edx >
 	RET
 GetCheckmate ENDP
 
