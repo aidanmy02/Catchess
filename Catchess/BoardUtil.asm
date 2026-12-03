@@ -301,6 +301,8 @@ GetCheckmate PROC
 	startKMoveLoop:
 		ADD esi, 2
 		DEC ecx
+		CMP ecx, NULL
+		JNA endKMoveLoop
 	kMoveLoop:
 		MOV ax, WORD PTR [esi]
 		MOV kTest.curCoord, ax
@@ -314,8 +316,7 @@ GetCheckmate PROC
 		CALL CheckAdapter
 		TEST al, TRUE
 		JZ notCheckmate
-	CMP ecx, NULL
-	JNA startKMoveLoop
+	endKMoveLoop:
 
 	MOV al, bMsg.curPc
 	charToLower al
@@ -335,11 +336,18 @@ GetCheckmate PROC
 		copyStruct SIZEOF BOARDMSG, eax, OFFSET boardPass
 		MOV al, ADAPT_BOARDMSG
 		CALL CheckAdapter
-		JMP done
+		TEST al, TRUE
+		JNZ notCheckmate
+		JMP checkMate
 
 	notCheckmate:
 		MOV al, FALSE
 		JMP done
+
+	checkMate:
+		MOV al, TRUE
+		JMP done
+
 	done:
 	RET
 GetCheckmate ENDP
