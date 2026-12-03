@@ -27,6 +27,7 @@ PUBLIC UpdateTrackedMove
 
 EXTERN boardPass:BOARDMSG
 
+EXTERN WndAdapter:PROTO
 EXTERN CheckAdapter:PROTO
 EXTERN MoveProc:PROTO
 EXTERN MoveAdapter:PROTO
@@ -563,6 +564,23 @@ UpdateTrackedMove PROC
 	MOV lastFwd2.uMsg, FALSE		; Set fwd2 to false; updated to again if was fwd2
 	XOR isWhiteMove, TRUE			; Set to opposite color's move
 	
+	TEST isCheck, TRUE
+	JZ next
+	copyStruct SIZEOF BOARDMSG, esi, OFFSET boardPass
+	MOV boardPass.uMsg, CP_KINGPOS
+	MOV al, WKING
+	getOpColorPiece (BOARDMSG PTR [esi]).prevPc, al
+	MOV al, ADAPT_BOARDMSG
+	CALL CheckAdapter
+	PUSH eax
+	copyStruct SIZEOF BOARDMSG, esi, OFFSET boardPass
+	POP eax
+	MOV boardPass.uMsg, WM_PAINTSQR
+	MOV boardPass.curCoord, ax
+	MOV al, ADAPT_BOARDMSG
+	CALL WndAdapter
+
+	next:
 	MOV al, (BOARDMSG PTR [esi]).prevPc
 	charToLower al
 	CMP al, 'k'

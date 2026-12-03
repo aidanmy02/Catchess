@@ -109,9 +109,9 @@ MoveCheck PROC
 		MOV al, ADAPT_MOVEMSG
 		CALL BoardAdapter
 		TEST al, TRUE
-		JZ checkDiscovery
+		JZ checkDiscovery 
 			copyStruct SIZEOF MOVEMSG, ptrMvCheck, OFFSET movePass
-			MOV movePass.uMsg, BP_KINGCHECKED
+			MOV movePass.uMsg, BP_TESTCHECK
 			MOV al, ADAPT_MOVEMSG
 			CALL BoardAdapter
 			XOR al, TRUE
