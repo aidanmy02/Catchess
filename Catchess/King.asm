@@ -125,7 +125,7 @@ KingMove PROC
 				CALL BoardAdapter
 				TEST al, TRUE
 				JNZ invalid
-				MOV castleMv.curCoord.x, 3
+				MOV castleMv.curCoord.x, 4
 				LEA eax, castleMv
 				copyStruct SIZEOF MOVEMSG, eax, OFFSET movePass
 				MOV al, ADAPT_MOVEMSG
