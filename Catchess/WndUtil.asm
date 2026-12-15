@@ -268,13 +268,11 @@ SendMove PROC
 ; @ Params:		DWORD:	eax		-	ptr to a WNDMSG
 ; @ Return:		VOID
 	LOCAL sendMv:WNDMSG, ptrSendMv:DWORD
-	copyLocal SIZEOF WNDMSG, eax, sendMv
+	copyStruct WNDMSG, [eax], sendMv
 	MOV ptrSendMv, eax
 
 	MOV sendMv.uMsg, BP_MOVE
-	copyStruct SIZEOF WNDMSG, ptrSendMv, OFFSET wndPass
-	MOV al, ADAPT_WNDMSG		;
-	CALL BoardAdapter			; If is move, sets pieces for move, else does nothing
+	adapt sendMv, ADAPT_MOVEMSG, BoardAdapter
 
 	MOV sendMv.br, MV_ON		; Paint changes to current square
 	MOV eax, ptrSendMv			;
@@ -296,7 +294,7 @@ ToggleHighlight PROC
 ; @ Params:		DWORD:	eax		-	ptr to a MOVEMSG
 ; @ Return:		VOID
 	LOCAL HLMsg:WNDMSG, ptrHLMsg:DWORD
-	copyLocal SIZEOF WNDMSG, eax, HLMsg
+	copyStruct WNDMSG, [eax], HLMsg
 	MOV ptrHLMsg, eax
 
 	TEST isPrevHL, TRUE
@@ -323,12 +321,10 @@ UpdateSquare PROC
 	PUSH esi
 	MOV esi, eax
 	LEA edi, updateMsg
-	copyStruct SIZEOF WNDMSG, esi, edi
+	copyStruct WNDMSG, [esi], [edi]
 
 	MOV updateMsg.uMsg, BP_UPDATESQR
-	copyStruct SIZEOF WNDMSG, edi, OFFSET wndPass
-	MOV al, ADAPT_WNDMSG
-	CALL BoardAdapter
+	adapt updateMsg, ADAPT_MOVEMSG, BoardAdapter
 
 	POP esi
 	POP edi

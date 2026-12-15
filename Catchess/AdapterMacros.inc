@@ -1,3 +1,14 @@
+; @ Desc:		Sends a MSG to an adapter
+adapt MACRO msg:REQ, adaptCode:REQ, adaptProc:REQ
+; @ Params:		LABEL:	msg			-	name of a message to be sent
+;				DWORD:	adaptCode	-	adapter code to be sent
+;				PROC:	adaptProc	-	procedure to call
+	LEA eax, msg
+	PUSH eax
+	MOV eax, adaptCode
+	PUSH eax
+	CALL <adaptProc>
+
 ; @ Description: Converts a point to a board coord
 wndToBoardBc MACRO sqrLen, pt
 ; @ Params:		sqrLen	-	size of a square in the window

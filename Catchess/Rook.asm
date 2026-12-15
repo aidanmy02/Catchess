@@ -30,7 +30,7 @@ RookMove PROC
 ; @ Params:		DWORD:	eax		-	ptr to a MOVEMSG
 ; @ Return:		BYTE:	al		-	true if valid move, else false
 	LOCAL rookMv:MOVEMSG, ptrRookMv:DWORD, rMvDiff:BOARDCOORD
-	copyLocal SIZEOF MOVEMSG, eax, rookMv
+	copyStruct MOVEMSG, [eax], rookMv
 	MOV ptrRookMv, eax
 
 	PUSHM < edx, ecx, ebx >
@@ -84,7 +84,7 @@ RookCheck PROC
 ; @ Params:		PTR:	eax		-	ptr to a CHECKMSG
 ; @ Return:		BYTE:	al		-	check code
 	LOCAL cMsg:CHECKMSG, ptrCMsg:DWORD, kPos:BOARDCOORD, kPc:BYTE
-	copyLocal SIZEOF CHECKMSG, eax, cMsg
+	copyStruct CHECKMSG, [eax], cMsg
 	MOV ptrCMsg, eax
 
 	MOV kPc, WKING					; Get the opposite color king

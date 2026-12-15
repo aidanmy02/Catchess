@@ -25,27 +25,31 @@ EXTERN moveRet:MOVEMSG
 .code
 ; @ Desc:		Determines if a bishop move is valid
 BishopMove PROC
-; @ Params:		DWORD:	eax		-	ptr to a MOVEMSG
-; @ Return:		BYTE:	al		-	true if valid move, else false
-	LOCAL bishopMv:MOVEMSG, ptrBishopMv:DWORD, bMvDiff:BOARDCOORD
-	copyLocal SIZEOF MOVEMSG, eax, bishopMv
-	MOV ptrBishopMv, eax
+; @ Params:		PTR:	[ebp + 8]	-	ptr to a MOVEMSG
+; @ Return:		BYTE:	al			-	true if valid move, else false
+	LOCAL mMsg:MOVEMSG, ptrMMsg:DWORD, diff:BOARDCOORD
+	
+	PUSH ebp
+	MOV ebp, esp
+	MOV eax, [ebp + 8]		; Get ptr to MOVEMSG param
+
+	copyStruct MOVEMSG, [eax], mMsg
 	PUSHM < edx, ecx, ebx >
 
-	mathDiff bishopMv.curCoord.x, bishopMv.prevCoord.x
-	MOV bMvDiff.x, al
-	mathDiff bishopMv.curCoord.y, bishopMv.prevCoord.y
-	MOV bMvDiff.y, al
+	mathDiff mMsg.curCoord.x, mMsg.prevCoord.x
+	MOV diff.x, al
+	mathDiff mMsg.curCoord.y, mMsg.prevCoord.y
+	MOV diff.y, al
 
-	MOV dx, bMvDiff
-	getBInc bMvDiff
-	CMP bMvDiff, NULL	; If diff of abs vals of x diff and y diff not equal, invalid
+	MOV dx, diff
+	getBInc diff
+	CMP diff, NULL	; If diff of abs vals of x diff and y diff not equal, invalid
 	JZ invalid			;
 
-	MOVZX ebx, bMvDiff	; Increment to use
+	MOVZX ebx, diff	; Increment to use
 	mathAbs dl			; Make diff positive
 	MOVZX ecx, dl		; Diff in movement from getRInc
-	MOVZX edx, bishopMv.prevCoord
+	MOVZX edx, mMsg.prevCoord
 
 	startBishopLoop:
 		LOOP bishopLoop
@@ -59,8 +63,8 @@ BishopMove PROC
 	JMP startBishopLoop
 
 	bishopDest:
-		isValidDest bishopMv.curCoord, <>,\
-					bishopMv.prevPc, bishopMv.curPc,\
+		isValidDest mMsg.curCoord, <>,\
+					mMsg.prevPc, mMsg.curPc,\
 					<isDiffColor>, invalid
 		JMP valid
 
@@ -73,17 +77,21 @@ BishopMove PROC
 		JMP done
 
 	done:
-	POPM < ebx, ecx, edx >
+	POPM < ebx, ecx, edx, ebp >
 	RET
 BishopMove ENDP
 
 ; @ Desc:		Checks if a bishop move resulted in check from the moving bishop
 BishopCheck PROC
-; @ Params:		PTR:	eax		-	ptr to a CHECKMSG
-; @ Return:		BYTE:	al		-	check code
+; @ Params:		PTR:	[ebp + 8]	-	ptr to a CHECKMSG
+; @ Return:		BYTE:	al			-	check code
 	LOCAL cMsg:CHECKMSG, ptrCMsg:DWORD, kPos:BOARDCOORD, kPc:BYTE
-	copyLocal SIZEOF CHECKMSG, eax, cMsg
-	MOV ptrCMsg, eax
+	
+	PUSH ebp
+	MOV ebp, esp
+	MOV eax, [ebp + 8]		; Get ptr to CHECKMSG param
+
+	copyStruct CHECKMSG, [eax], cMsg
 
 	MOV kPc, WKING					; Get the opposite color king
 	getOpColorPiece cMsg.pc, kPc	;

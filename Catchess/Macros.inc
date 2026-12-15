@@ -16,16 +16,17 @@ copyLocal MACRO size:REQ, hSrc:REQ, localDest:REQ
 ENDM
 
 ; @ Description: Copies data from one struct to another of the same type
-copyStruct MACRO structSize, hSrc, hDest
-; @ Params:		structSize	-		Size of the struct
-;				hSrc		-		Address of source struct
-;				hDest		-		Address of destination struct
-; @ Result:		Data from hSrc copied to hDest
-	PUSHM < edi, esi, ecx, structSize, hSrc, hDest >
-	POPM < edi, esi, ecx >			; Move params into registers
-
+copyStruct MACRO structType, src, dest
+; @ Params:		STRUCT:		structType	-	type of struct to copy
+;				LABEL:		src			-	name of source struct
+;				LABEL:		dest		-	name of destination struct
+; @ Result:		Data from source struct copied to destination struct
+; @ Comments:	Struct can be on heap or local
+	PUSHM < edi, esi, ecx >
+	MOV ecx, SIZEOF structType		; Load args into regs
+	LEA esi, src					;
+	LEA edi, dest					;
 	REP MOVSB						; Copy 
-
 	POPM < ecx, esi, edi >
 ENDM
 
@@ -117,6 +118,26 @@ byteExchange MACRO val1:REQ, val2:REQ
 	MOV val1, dh
 	MOV val2, dl
 	POP edx
+ENDM
+
+; @ Desc:		Moves stack parameters of a procedure into registers/mem locations
+getParams MACRO paramPtr:REQ, rms:REQ
+; @ Args:		PTR:			paramPtr	-	ptr to stack according to STDCALL calling convention
+;												([paramPtr + 8] points to first param)
+;												Cannot be ebp due conflicts with macro args
+;				TEXT_LITERAL:	rms			-	WORD | DWORD registers or memory locations
+; @ Result:		Stack parameters moved into specified regs/mems
+; @ Comments:	paramPtr cannot be one of the regs/mems in rms
+;				Follows STDCALL calling convention; first param must be located at [paramPtr + 8]
+	PUSH paramPtr
+	ADD paramPtr, TYPE DWORD * 2	; Start at [paramPtr + 8]
+
+	FOR rm in <rms>
+		MOV rm, [paramPtr]			; Move param into reg/mem
+		ADD paramPtr, TYPE paramPtr	; Increment ptr
+	ENDM
+
+	POP paramPtr
 ENDM
 
 ; @ Desc:		produces absolute value of a value

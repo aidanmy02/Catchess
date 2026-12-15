@@ -41,7 +41,7 @@ CheckCheck PROC
 ; @ Params:		PTR:	eax		-	ptr to a CHECKMSG struct
 ; @ Return:		BYTE:	al		-	check code
 	LOCAL cMsg:CHECKMSG, ptrCMsg:DWORD
-	copyLocal SIZEOF CHECKMSG, eax, cMsg
+	copyStruct CHECKMSG, [eax], cMsg
 	MOV ptrCMsg, eax
 
 	MOV al, cMsg.pc		; Set to lower case for switch cases below
@@ -61,7 +61,7 @@ CheckCheck PROC
 	JMP done
 
 	bCheck:
-		LEA eax, cMsg
+		PUSH ptrCMsg
 		CALL BishopCheck
 	JMP done
 	nCheck:
@@ -90,7 +90,7 @@ CheckDiscovery PROC
 ; @ Params:		DWORD:	eax	-	ptr to a CHECKMSG
 ; @ Return:		BYTE:	al	-	TRUE if discovered check, else FALSE
 	LOCAL cMsg:CHECKMSG, ptrCMsg:DWORD, kPos:BOARDCOORD
-	copyLocal SIZEOF CHECKMSG, eax, cMsg
+	copyStruct CHECKMSG, [eax], cMsg
 	MOV ptrCMsg, eax
 
 	MOV al, WKING
@@ -107,12 +107,12 @@ Discovery PROC
 ; @				
 ; @ Return:		BYTE:	al	-	TRUE if discovered check, else FALSE
 	LOCAL cMsg:CHECKMSG, ptrCMsg:DWORD, kPos:BOARDCOORD
-	copyLocal SIZEOF CHECKMSG, eax, cMsg
+	copyStruct CHECKMSG, [eax], cMsg
 	MOV ptrCMsg, eax
 	PUSH ebx
 
 	MOV cMsg.uMsg, CP_KINGPOS
-	copyStruct SIZEOF CHECKMSG, ptrCMsg, OFFSET checkPass
+	copyStruct CHECKMSG, cMsg, checkPass
 	MOV al, ADAPT_CHECKMSG
 	CALL CheckAdapter
 	MOV kPos, ax
@@ -230,10 +230,8 @@ SendCheck PROC
 	MOV cMsg.pc, al
 	CALL GetKingPos
 	MOV cMsg.curCoord, ax
-	LEA eax, cMsg
-	copyStruct SIZEOF CHECKMSG, eax, OFFSET checkPass
-	MOV al, ADAPT_CHECKMSG
-	CALL BoardAdapter
+
+	adapt cMsg, ADAPT_CHECKMSG,	BoardAdapter
 	RET
 SendCheck ENDP
 

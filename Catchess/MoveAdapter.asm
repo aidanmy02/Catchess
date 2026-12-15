@@ -28,9 +28,9 @@ MoveAdapter PROC
 	JMP done
 
 	adaptBoardMsg:
-		copyStruct SIZEOF BOARDMSG, OFFSET boardPass, OFFSET boardBuf
+		copyStruct BOARDMSG, boardPass, boardBuf
 		CALL BoardToMove
-		copyStruct SIZEOF MOVEMSG, OFFSET moveBuf, OFFSET movePass
+		copyStruct MOVEMSG, moveBuf, movePass
 		JMP sendMoveMsg
 
 	sendMoveMsg:
@@ -46,7 +46,7 @@ MoveAdapter ENDP
 BoardToMove PROC
 ; @ Params:		NONE
 ; @ Return:		VOID
-	copyStruct SIZEOF MOVEMSG, OFFSET boardBuf, OFFSET moveBuf
+	copyStruct MOVEMSG, boardBuf, moveBuf
 	RET
 BoardToMove ENDP
 

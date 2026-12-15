@@ -35,7 +35,7 @@ KingMove PROC
 ; @ Return:		BYTE:	al		-	true if valid move, else false
 	LOCAL kingMv:MOVEMSG, ptrKingMv:DWORD, kMvDiff:BOARDCOORD,
 		  opColorKing:BOARDCOORD, castleMv:MOVEMSG, castleInfo:CASTLESTRUCT
-	copyLocal SIZEOF MOVEMSG, eax, kingMv
+	copyStruct MOVEMSG, [eax], kingMv
 	MOV ptrKingMv, eax
 
 	PUSHM < edx, ecx, ebx >
@@ -84,17 +84,12 @@ KingMove PROC
 		xCastle:
 			CMP kingMv.prevCoord.x, 5
 			JNZ invalid
-			MOV castleMv.uMsg, BP_CHECKSTATUS
-			LEA eax, castleMv
-			copyStruct SIZEOF MOVEMSG, eax, OFFSET movePass
-			MOV al, ADAPT_MOVEMSG
-			CALL BoardAdapter
+			MOV kingMv.uMsg, BP_CHECKSTATUS
+			adapt kingMv, ADAPT_MOVEMSG, BoardAdapter
 			TEST al, TRUE
 			JNZ invalid
-			copyStruct SIZEOF MOVEMSG, ptrKingMv, OFFSET checkPass
-			MOV checkPass.uMsg, BP_TRACKEDMOVE
-			MOV al, ADAPT_CHECKMSG
-			CALL BoardAdapter
+			MOV kingMv.uMsg, BP_TRACKEDMOVE
+			adapt kingMv, ADAPT_MOVEMSG, BoardAdapter
 			CMP ax, NULL		;
 			JNZ invalid			; If king has moved or in check, invalid
 			MOV castleInfo, eax
@@ -104,7 +99,7 @@ KingMove PROC
 				CMP kingMv.curCoord.x, 3
 				JNZ kingSideCastle
 				LEA eax, castleMv
-				copyStruct SIZEOF MOVEMSG, ptrKingMv, eax
+				copyStruct MOVEMSG, kingMv, [eax]
 				MOV castleMv.curCoord.x, 2
 				LEA eax, castleMv
 				CALL RookMove
@@ -119,30 +114,21 @@ KingMove PROC
 				MOV castleMv.curPc, al
 				MOV castleMv.uMsg, BP_KINGCHECKED
 				MOV castleMv.curCoord.x, 3
-				LEA eax, castleMv
-				copyStruct SIZEOF MOVEMSG, eax, OFFSET movePass
-				MOV al, ADAPT_MOVEMSG
-				CALL BoardAdapter
+				adapt castleMv, ADAPT_MOVEMSG, BoardAdapter
 				TEST al, TRUE
 				JNZ invalid
 				MOV castleMv.curCoord.x, 4
-				LEA eax, castleMv
-				copyStruct SIZEOF MOVEMSG, eax, OFFSET movePass
-				MOV al, ADAPT_MOVEMSG
-				CALL BoardAdapter
+				adapt castleMv, ADAPT_MOVEMSG, BoardAdapter
 				TEST al, TRUE
 				JNZ invalid
-				LEA eax, castleMv
-				copyStruct SIZEOF MOVEMSG, eax, OFFSET movePass
-				MOV movePass.uMsg, BP_CASTLE
-				MOV movePass.prevCoord.x, 1
-				MOV movePass.curCoord.x, 4 
+				MOV castleMv.uMsg, BP_CASTLE
+				MOV castleMv.prevCoord.x, 1
+				MOV castleMv.curCoord.x, 4 
 				MOV al, WROOK
 				getSameColorPiece castleMv.prevPc, al
-				MOV movePass.curPc, al
-				MOV movePass.prevPc, NULL
-				MOV al, ADAPT_MOVEMSG
-				CALL BoardAdapter
+				MOV castleMv.curPc, al
+				MOV castleMv.prevPc, NULL
+				adapt castleMv, ADAPT_MOVEMSG, BoardAdapter
 				MOV al, TRUE
 				JMP done
 
@@ -152,7 +138,7 @@ KingMove PROC
 				CMP kingMv.curCoord.x, 7
 				JNZ	invalid
 				LEA eax, castleMv
-				copyStruct SIZEOF MOVEMSG, ptrKingMv, eax
+				copyStruct MOVEMSG, kingMv, [eax]
 				MOV castleMv.curCoord.x, 7 
 				LEA eax, castleMv
 				CALL RookMove
@@ -165,30 +151,21 @@ KingMove PROC
 				MOV castleMv.curPc, al
 				MOV castleMv.uMsg, BP_KINGCHECKED
 				MOV castleMv.curCoord.x, 6
-				LEA eax, castleMv
-				copyStruct SIZEOF MOVEMSG, eax, OFFSET movePass
-				MOV al, ADAPT_MOVEMSG
-				CALL BoardAdapter
+				adapt castleMv, ADAPT_MOVEMSG, BoardAdapter
 				TEST al, TRUE
 				JNZ invalid
 				MOV castleMv.curCoord.x, 7
-				LEA eax, castleMv
-				copyStruct SIZEOF MOVEMSG, eax, OFFSET movePass
-				MOV al, ADAPT_MOVEMSG
-				CALL BoardAdapter
+				adapt castleMv, ADAPT_MOVEMSG, BoardAdapter
 				TEST al, TRUE
 				JNZ invalid
-				LEA eax, castleMv
-				copyStruct SIZEOF MOVEMSG, eax, OFFSET movePass
-				MOV movePass.uMsg, BP_CASTLE
-				MOV movePass.prevCoord.x, 8
-				MOV movePass.curCoord.x, 6
+				MOV castleMv.uMsg, BP_CASTLE
+				MOV castleMv.prevCoord.x, 8
+				MOV castleMv.curCoord.x, 6
 				MOV al, WROOK
 				getSameColorPiece castleMv.prevPc, al
-				MOV movePass.curPc, al
-				MOV movePass.prevPc, NULL
-				MOV al, ADAPT_MOVEMSG
-				CALL BoardAdapter
+				MOV castleMv.curPc, al
+				MOV castleMv.prevPc, NULL
+				adapt castleMv, ADAPT_MOVEMSG, BoardAdapter
 				JMP valid
 
 	valid:
@@ -209,7 +186,7 @@ KingChecked PROC
 ; @ Params:		PTR:	eax		-	ptr to a CHECKMSG
 ; @ Return:		BYTE:	al		-	check code
 	LOCAL cMsg:CHECKMSG, ptrCMsg:DWORD, cPc:BYTE, qPc:BYTE
-	copyLocal SIZEOF CHECKMSG, eax, cMsg
+	copyStruct CHECKMSG, [eax], cMsg
 	MOV ptrCMsg, eax
 
 	PUSHM < edi, ecx >

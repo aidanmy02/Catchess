@@ -37,7 +37,7 @@ MoveProc PROC
 ;					@ Cases:	-	TM_FWD2
 ;						@ Return:	DWORD:	eax		-	ptr to MoveMsg
 	LOCAL mvMsg:MOVEMSG, ptrMvMsg:DWORD
-	copyLocal SIZEOF MOVEMSG, eax, mvMsg
+	copyStruct MOVEMSG, [eax], mvMsg
 	MOV ptrMvMsg, eax
 
 	CMP mvMsg.uMsg, MP_MOVE
@@ -49,11 +49,9 @@ MoveProc PROC
 
 	enPassant:
 		MOV mvMsg.uMsg, BP_ENPASSANT
-		copyStruct SIZEOF MOVEMSG, ptrMvMsg, OFFSET movePass
-		MOV al, ADAPT_MOVEMSG
-		CALL BoardAdapter
+		adapt mvMsg, ADAPT_MOVEMSG, BoardAdapter
 		JMP done
-
+		
 	mv:
 		MOV ah, mvMsg.prevPc		; If source square is empty, then not move
 		CMP ah, NULL				;
@@ -72,9 +70,7 @@ MoveProc PROC
 
 	trackedMv:
 		MOV mvMsg.uMsg, BP_TRACKEDMOVE
-		copyStruct SIZEOF MOVEMSG, ptrMvMsg, OFFSET movePass
-		MOV al, ADAPT_MOVEMSG
-		CALL BoardAdapter
+		adapt mvMsg, ADAPT_MOVEMSG, BoardAdapter
 		CALL ReturnHandler
 		JMP done
 
@@ -97,7 +93,7 @@ ReturnHandler PROC
 		JZ fwd2
 
 		fwd2:
-			copyStruct SIZEOF MOVEMSG, OFFSET movePass, OFFSET moveRet
+			copyStruct MOVEMSG, movePass, moveRet
 			JMP done
 	
 	done:

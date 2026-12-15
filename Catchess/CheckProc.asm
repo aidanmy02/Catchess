@@ -30,7 +30,7 @@ CheckProc PROC
 ; @ Return:		DWORD:	eax		-	varies based on uMsg; if not listed below, VOID
 ; @ Cases:		
 	LOCAL cMsg:CHECKMSG, ptrCMsg:DWORD
-	copyLocal SIZEOF CHECKMSG, eax, cMsg
+	copyStruct CHECKMSG, [eax], cMsg
 	MOV ptrCMsg, eax
 
 	CMP cMsg.uMsg, CP_CHECKSTATUS

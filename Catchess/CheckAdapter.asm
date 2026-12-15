@@ -36,7 +36,7 @@ CheckAdapter PROC
 		allocLocalStruct BOARDMSG
 		MOV esi, eax
 		passedMsg EQU (BOARDMSG PTR [esi])
-		copyStruct SIZEOF BOARDMSG, OFFSET boardPass, esi
+		copyStruct BOARDMSG, boardPass, [eax]
 		LEA eax, checkBuf			; Push CHECKMSG param
 		MOV ptrCheckBuf, eax		;
 		PUSH ptrCheckBuf			;
@@ -46,7 +46,7 @@ CheckAdapter PROC
 	JMP sendMsg
 
 	sendMsg:
-		copyStruct SIZEOF CHECKMSG, ptrCheckBuf, OFFSET checkPass
+		copyStruct CHECKMSG, checkBuf, checkPass
 	adaptCheckMsg:
 		MOV eax, OFFSET checkPass
 		CALL CheckProc
@@ -72,7 +72,7 @@ BoardToCheck PROC
 	cBufPtr EQU DWORD PTR [ebp + 12]
 	cBuf	EQU (BOARDMSG PTR cBufPtr)
 	
-	copyStruct SIZEOF BOARDMSG, bBufPtr, cBufPtr
+	copyStruct BOARDMSG, bBufPtr, cBufPtr
 
 	POP ebp
 	RET 8

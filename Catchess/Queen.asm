@@ -31,7 +31,7 @@ QueenMove PROC
 ; @ Params:		DWORD:	eax		-	ptr to a MOVEMSG
 ; @ Return:		BYTE:	al		-	true if valid move, else false
 	LOCAL queenMv:MOVEMSG, ptrQueenMv:DWORD, qMvDiff:BOARDCOORD
-	copyLocal SIZEOF MOVEMSG, eax, queenMv
+	copyStruct MOVEMSG, [eax], queenMv
 	MOV ptrQueenMv, eax
 
 	MOV al, WROOK
@@ -46,6 +46,7 @@ QueenMove PROC
 	getSameColorPiece queenMv.prevPc, al
 	MOV queenMv.prevPc, al	; Call BishopMove through MoveProc
 	MOV eax, ptrQueenMv		;
+	PUSH ptrMMsg
 	CALL BishopMove			;
 	TEST al, TRUE			; If bishop move valid, the queen move valid
 	JNZ valid				;
@@ -68,7 +69,7 @@ QueenCheck PROC
 ; @ Params:		PTR:	eax		-	ptr to a CHECKMSG
 ; @ Return:		BYTE:	al		-	check code
 	LOCAL cMsg:CHECKMSG, ptrCMsg:DWORD
-	copyLocal SIZEOF CHECKMSG, eax, cMsg
+	copyStruct CHECKMSG, [eax], cMsg
 	MOV ptrCMsg, eax
 
 	MOV al, WROOK
@@ -82,7 +83,7 @@ QueenCheck PROC
 	MOV al, WBISHOP
 	getSameColorPiece cMsg.pc, al
 	MOV cMsg.pc, al			; Call BishopMove through MoveProc
-	MOV eax, ptrCMsg		;
+	PUSH ptrCMsg			;
 	CALL BishopCheck		;
 	TEST al, TRUE			; If bishop move valid, the queen move valid
 

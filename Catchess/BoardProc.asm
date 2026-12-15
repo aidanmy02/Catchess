@@ -41,178 +41,182 @@ isWhiteMove		BYTE	TRUE	; Game starts on white move
 .code
 ; @ Desc:		Entry point for board related operations and calls
 BoardProc PROC
-; @ Params:		DWORD:	eax		-	ptr to a BOARDMSG struct
-; @ Return:		DWORD:	eax		-	varies based on uMsg; if not listed below, VOID
+; @ Params:		PTR:	[ebp + 8]		-	ptr to a BOARDMSG struct
+; @ Return:		DWORD:	eax				-	varies based on uMsg; if not listed below, VOID
 ; @ Cases:		BP_TRACKEDMOVE:
 ;					@ Return	-	tracked move code
-	LOCAL bpMsg:BOARDMSG, ptrBpMsg:DWORD
-	copyLocal SIZEOF BOARDMSG, eax, bpMsg
-	MOV ptrBpMsg, eax
+	LOCAL bMsg:BOARDMSG, ptrBMsg:DWORD
+	
+	PUSH ebp
+	MOV ebp, esp
+	MOV eax, [ebp + 8]		; Get ptr to BOARDMSG param
 
-	CMP bpMsg.uMsg, BP_MOVE
+	copyStruct BOARDMSG, [eax], bMsg
+
+	CMP bMsg.uMsg, BP_MOVE
 	JZ checkMv
-	CMP bpMsg.uMsg, BP_UPDATESQR
+	CMP bMsg.uMsg, BP_UPDATESQR
 	JZ updateSqr
-	CMP bpMsg.uMsg, BP_TRACKEDMOVE
+	CMP bMsg.uMsg, BP_TRACKEDMOVE
 	JZ trackedMv
-	CMP bpMsg.uMsg, BP_CHECKSTATUS
+	CMP bMsg.uMsg, BP_CHECKSTATUS
 	JZ checkStat
-	CMP bpMsg.uMsg, BP_TESTCHECK
+	CMP bMsg.uMsg, BP_TESTCHECK
 	JZ testCheck
-	CMP bpMsg.uMsg, BP_CHECK
+	CMP bMsg.uMsg, BP_CHECK
 	JZ check
-	CMP bpMsg.uMsg, BP_KINGCHECKED
+	CMP bMsg.uMsg, BP_KINGCHECKED
 	JZ kingChecked
-	CMP bpMsg.uMsg, BP_DISCOVERY
+	CMP bMsg.uMsg, BP_DISCOVERY
 	JZ discovery
-	CMP bpMsg.uMsg, BP_ENPASSANT
+	CMP bMsg.uMsg, BP_ENPASSANT
 	JZ enPassant
-	CMP bpMsg.uMsg, BP_CASTLE
+	CMP bMsg.uMsg, BP_CASTLE
 	JZ castle
 	JMP done
 
 	castle:
-		updateBoard bpMsg.curCoord, bpMsg.curPc, OFFSET board
-		updateBoard bpMsg.curCoord, bpMsg.curPc, OFFSET moveBoard
-		updateBoard bpMsg.curCoord, bpMsg.curPc, OFFSET checkBoard
-		updateBoard bpMsg.prevCoord, bpMsg.prevPc, OFFSET board
-		updateBoard bpMsg.prevCoord, bpMsg.prevPc, OFFSET moveBoard
-		updateBoard bpMsg.prevCoord, bpMsg.prevPc, OFFSET checkBoard
-		MOV bpMsg.uMsg, WM_PAINTSQR
-		MOV bpMsg.mv, MV_OFF
-		copyStruct SIZEOF BOARDMSG, ptrBpMsg, OFFSET boardPass
+		updateBoard bMsg.curCoord, bMsg.curPc, OFFSET board
+		updateBoard bMsg.curCoord, bMsg.curPc, OFFSET moveBoard
+		updateBoard bMsg.curCoord, bMsg.curPc, OFFSET checkBoard
+		updateBoard bMsg.prevCoord, bMsg.prevPc, OFFSET board
+		updateBoard bMsg.prevCoord, bMsg.prevPc, OFFSET moveBoard
+		updateBoard bMsg.prevCoord, bMsg.prevPc, OFFSET checkBoard
+		MOV bMsg.uMsg, WM_PAINTSQR
+		MOV bMsg.mv, MV_OFF
+		copyStruct BOARDMSG, bMsg, boardPass
 		MOV al, ADAPT_BOARDMSG
 		CALL WndAdapter
-		MOV ax, bpMsg.prevCoord
-		MOV bpMsg.curCoord, ax
-		MOV al, bpMsg.prevPc
-		MOV bpMsg.curPc, al
-		copyStruct SIZEOF BOARDMSG, ptrBpMsg, OFFSET boardPass
+		MOV ax, bMsg.prevCoord
+		MOV bMsg.curCoord, ax
+		MOV al, bMsg.prevPc
+		MOV bMsg.curPc, al
+		copyStruct BOARDMSG, bMsg, boardPass
 		MOV al, ADAPT_BOARDMSG
 		CALL WndAdapter
 	JMP done
 
 	checkMv:
-		MOV eax, ptrBpMsg
+		MOV eax, ptrBMsg
 		CALL GetMove
 		TEST al, TRUE				; If not move, no update to board
 		JZ done						;
 		PUSH eax
-		MOV eax, ptrBpMsg
+		MOV eax, ptrBMsg
 		CALL UpdateTrackedMove		; Update tracking variables that are updated after each move
 		POP eax
 		CMP ah, FALSE				; If tracked move, call SetTrackedMove
 		JZ setMv					;
-			PUSH ptrBpMsg			; 
+			PUSH ptrBMsg			; 
 			CALL SetTrackedMove		;
 		setMv:
-			MOV al, bpMsg.prevPc
+			MOV al, bMsg.prevPc
 			charToLower al
 			CMP al, 'p'
 			JNZ notPromotion
-			CMP bpMsg.curCoord.y, 8
+			CMP bMsg.curCoord.y, 8
 			JZ promote
-			CMP bpMsg.curCoord.y, 1
+			CMP bMsg.curCoord.y, 1
 			JNZ notPromotion
 			promote:
 				MOV al, WQUEEN
-				getSameColorPiece bpMsg.prevPc, al
-				MOV bpMsg.prevPc, al
+				getSameColorPiece bMsg.prevPc, al
+				MOV bMsg.prevPc, al
 			notPromotion:
-			MOV eax, ptrBpMsg		; Set move
+			MOV eax, ptrBMsg		; Set move
 			CALL SetMove			;
-			MOV eax, ptrBpMsg		; Get check status for opposite color king after move
+			PUSH ptrBMsg		; Get check status for opposite color king after move
 			CALL GetCheck			;
 			TEST al, TRUE
 			JZ done
-			LEA eax, bpMsg
+			PUSH ptrBMsg
 			CALL GetCheckmate
 		JMP done
 			
 	checkStat:
-		MOV eax, ptrBpMsg
+		MOV eax, ptrBMsg
 		CALL CheckStatus
 	JMP done
 
 	check:
-		MOV bpMsg.mv, MV_CHECK
+		MOV bMsg.mv, MV_CHECK
 		JMP updateSqr
 
 	discovery:
 		XOR ax, ax
-		updateBoard bpMsg.curCoord, bpMsg.prevPc, OFFSET checkBoard
-		updateBoard bpMsg.prevCoord, ax, OFFSET checkBoard
-		copyStruct SIZEOF BOARDMSG, ptrBpMsg, OFFSET boardPass
+		updateBoard bMsg.curCoord, bMsg.prevPc, OFFSET checkBoard
+		updateBoard bMsg.prevCoord, ax, OFFSET checkBoard
+		copyStruct BOARDMSG, bMsg, boardPass
 		MOV boardPass.uMsg, CP_DISCOVERY
 		MOV al, WKING
-		getOpColorPiece bpMsg.prevPc, al
+		getOpColorPiece bMsg.prevPc, al
 		MOV boardPass.curPc, al
 		MOV al, ADAPT_BOARDMSG
 		CALL CheckAdapter
-		updateBoard bpMsg.curCoord, bpMsg.curPc, OFFSET checkBoard
-		updateBoard bpMsg.prevCoord, bpMsg.prevPc, OFFSET checkBoard
+		updateBoard bMsg.curCoord, bMsg.curPc, OFFSET checkBoard
+		updateBoard bMsg.prevCoord, bMsg.prevPc, OFFSET checkBoard
 	JMP done
 
 	enPassant:
 		XOR ax, ax				; Set square content on boards to null
-		updateBoard bpMsg.curCoord, ax, OFFSET board
-		updateBoard bpMsg.curCoord, ax, OFFSET moveBoard
-		updateBoard bpMsg.curCoord, ax, OFFSET checkBoard
-		MOV bpMsg.mv, MV_OFF
+		updateBoard bMsg.curCoord, ax, OFFSET board
+		updateBoard bMsg.curCoord, ax, OFFSET moveBoard
+		updateBoard bMsg.curCoord, ax, OFFSET checkBoard
+		MOV bMsg.mv, MV_OFF
 		JMP updateSqr
 		
 	kingChecked:
 		XOR ax, ax
-		updateBoard bpMsg.prevCoord, ax, OFFSET checkBoard
-		MOV bpMsg.uMsg, CP_KINGCHECKED
-		copyStruct SIZEOF BOARDMSG, ptrBpMsg, OFFSET boardPass
+		updateBoard bMsg.prevCoord, ax, OFFSET checkBoard
+		MOV bMsg.uMsg, CP_KINGCHECKED
+		copyStruct BOARDMSG, bMsg, boardPass
 		MOV al, ADAPT_BOARDMSG
 		CALL CheckAdapter
 		PUSH eax
-		updateBoard bpMsg.prevCoord, bpMsg.prevPc, OFFSET checkBoard
+		updateBoard bMsg.prevCoord, bMsg.prevPc, OFFSET checkBoard
 		POP eax
     JMP done
 
 	testCheck:
-		copyStruct SIZEOF BOARDMSG, ptrBpMsg, OFFSET boardPass
+		copyStruct BOARDMSG, bMsg, boardPass
 		MOV boardPass.uMsg, CP_KINGPOS
 		MOV al, WKING
-		getSameColorPiece bpMsg.prevPc, al
+		getSameColorPiece bMsg.prevPc, al
 		MOV boardPass.curPc, al
 		MOV al, ADAPT_BOARDMSG
 		CALL CheckAdapter
 		PUSH eax
 		XOR ax, ax
-		updateBoard bpMsg.curCoord, bpMsg.prevPc, OFFSET checkBoard
-		updateBoard bpMsg.prevCoord, ax, OFFSET checkBoard
-		copyStruct SIZEOF BOARDMSG, ptrBpMsg, OFFSET boardPass
+		updateBoard bMsg.curCoord, bMsg.prevPc, OFFSET checkBoard
+		updateBoard bMsg.prevCoord, ax, OFFSET checkBoard
+		copyStruct BOARDMSG, bMsg, boardPass
 		POP eax
 		MOV boardPass.uMsg, CP_KINGCHECKED
 		MOV boardPass.curCoord, ax
 		MOV al, WKING
-		getSameColorPiece bpMsg.prevPc, al
+		getSameColorPiece bMsg.prevPc, al
 		MOV boardPass.curPc, al
 		MOV al, ADAPT_BOARDMSG
 		CALL CheckAdapter
-		updateBoard bpMsg.curCoord, bpMsg.curPc, OFFSET checkBoard
-		updateBoard bpMsg.prevCoord, bpMsg.prevPc, OFFSET checkBoard
+		updateBoard bMsg.curCoord, bMsg.curPc, OFFSET checkBoard
+		updateBoard bMsg.prevCoord, bMsg.prevPc, OFFSET checkBoard
 	JMP done
 
 	trackedMv:
-		MOV eax, ptrBpMsg
+		MOV eax, ptrBMsg
 		CALL TrackedMoveHandler
 		JMP done
 
 	updateSqr:
-		MOV bpMsg.uMsg, WM_PAINTSQR
-		MOVZX eax, bpMsg.curCoord
+		MOV bMsg.uMsg, WM_PAINTSQR
+		MOVZX eax, bMsg.curCoord
 		PUSH OFFSET board
 		CALL GetSqrContent
-		MOV bpMsg.curPc, al
+		MOV bMsg.curPc, al
 		JMP sendToWndProc
 
 	sendToWndProc:
-		copyStruct SIZEOF BOARDMSG, ptrBpMsg, OFFSET boardPass
+		copyStruct BOARDMSG, bMsg, boardPass
 		MOV al, ADAPT_BOARDMSG
 		CALL WndAdapter
 

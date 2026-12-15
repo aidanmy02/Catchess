@@ -36,9 +36,14 @@ pcImgAdapt BYTE NULL,'P','R','N','B','Q','K','p','r','n','b','q','k',0
 .code
 ; @ Description: Converts a struct containing data to BOARDMSG format
 BoardAdapter PROC
-; @ Params:		BYTE:	al			-	Contains code for the type of struct to be converted
-;				WNDMSG:	wndPass		-	Contains data
+; @ Params:		DWORD:	[ebp + 8]	-	adapter code for type of MSG
+;				PTR:	[ebp + 12]	-	ptr to a MSG struct	specified by the adapter code
 ; @ Return:		VOID
+	PUSH ebp
+	MOV ebp, esp
+	MOV eax, [ebp + 8]		; Adapter code
+	MOV esi, [ebp + 12]		; MSG struct ptr
+
 	CMP al, ADAPT_WNDMSG
 	JZ adaptWndMsg
 	CMP al, ADAPT_MOVEMSG
@@ -48,25 +53,25 @@ BoardAdapter PROC
 	JMP done
 
 	adaptWndMsg:
-		copyStruct SIZEOF WNDMSG, OFFSET wndPass, OFFSET wndBuf
+		copyStruct WNDMSG, wndPass, wndBuf
 		CALL WndToBoard
-		copyStruct SIZEOF BOARDMSG, OFFSET boardBuf, OFFSET boardPass
+		copyStruct BOARDMSG, boardBuf, boardPass
 		JMP passBoardMsg
  
 	adaptMoveMsg:
-		copyStruct SIZEOF MOVEMSG, OFFSET movePass, OFFSET moveBuf
+		copyStruct MOVEMSG, movePass, moveBuf
 		CALL MoveToBoard
-		copyStruct SIZEOF BOARDMSG, OFFSET boardBuf, OFFSET boardPass
+		copyStruct BOARDMSG, boardBuf, boardPass
 		JMP passBoardMsg
 
 	adaptCheckMsg:
-		copyStruct SIZEOF CHECKMSG, OFFSET checkPass, OFFSET moveBuf
+		copyStruct CHECKMSG, checkPass, moveBuf
 		CALL MoveToBoard
-		copyStruct SIZEOF BOARDMSG, OFFSET boardBuf, OFFSET boardPass
+		copyStruct BOARDMSG, boardBuf, boardPass
 		JMP passBoardMsg
 
 	passBoardMsg:
-		MOV eax, OFFSET boardPass
+		PUSH OFFSET boardPass
 		CALL BoardProc
 		CALL ReturnHandler
 	
@@ -95,12 +100,12 @@ WndToBoard PROC
 WndToBoard ENDP
 
 MoveToBoard PROC
-	copyStruct SIZEOF MOVEMSG, OFFSET moveBuf, OFFSET boardBuf
+	copyStruct MOVEMSG, moveBuf, boardBuf
 	RET
 MoveToBoard ENDP
 
 CheckToBoard PROC
-	copyStruct SIZEOF CHECKMSG, OFFSET checkBuf, OFFSET boardBuf
+	copyStruct CHECKMSG, checkBuf, boardBuf
 	RET
 CheckToBoard ENDP
 
@@ -122,7 +127,7 @@ ReturnHandler PROC
 
 		fwd2:
 			PUSH eax
-			copyStruct SIZEOF BOARDMSG, OFFSET boardPass, OFFSET movePass
+			copyStruct BOARDMSG, boardPass, movePass
 			POP eax
 			JMP done
 

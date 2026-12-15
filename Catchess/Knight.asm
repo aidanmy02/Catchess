@@ -29,7 +29,7 @@ KnightMove PROC
 ; @ Params:		DWORD:	eax		-	ptr to a MOVEMSG
 ; @ Return:		BYTE:	al		-	true if valid move, else false
 	LOCAL knightMv:MOVEMSG, ptrKnightMv:DWORD, nMvDiff:BOARDCOORD
-	copyLocal SIZEOF MOVEMSG, eax, knightMv
+	copyStruct MOVEMSG, [eax], knightMv
 	MOV ptrKnightMv, eax
 
 	PUSHM < edx, ecx, ebx >
@@ -78,7 +78,7 @@ KnightCheck PROC
 ; @ Params:		PTR:	eax		-	ptr to a CHECKMSG
 ; @ Return:		BYTE:	al		-	check code
 	LOCAL cMsg:CHECKMSG, ptrCMsg:DWORD, kPc:BYTE
-	copyLocal SIZEOF CHECKMSG, eax, cMsg
+	copyStruct CHECKMSG, [eax], cMsg
 	MOV ptrCMsg, eax
 
 	MOV kPc, WKING					; Get the opposite color king

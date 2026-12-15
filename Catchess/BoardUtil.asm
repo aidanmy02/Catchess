@@ -55,195 +55,6 @@ lastFwd2	BOARDMSG	<FALSE>		; If last move was fwd2, uMsg is TRUE
 wCastle		CASTLESTRUCT	<>
 bCastle		CASTLESTRUCT	<>
 .code
-OldBoardProc PROC
-	PUSH ebp
-	MOV ebp, esp
-	MOV esi, [ebp + 8]		; MOVESTRUCT
-	MOV eax, (MOVESTRUCT PTR [esi]).uMsg
-	CMP eax, BP_CONT
-	JZ bpCont
-	CMP eax, BP_COLOR
-	JZ bpColor
-	CMP eax, BP_MOVE
-	JZ bpMove
-	CMP eax, BP_INIT
-	JZ bpInit
-	CMP eax, BP_ENPASSANT
-	JZ bpEnPassant
-	CMP eax, BP_CASTLE
-	JZ bpCastle
-	CMP eax, BP_CHECK
-	JZ bpCheck
-	CMP eax, BP_TESTCHECK
-	JZ bpTestCheck
-	CMP eax, BP_TESTMATE
-	JZ bpTestMate
-	JMP bpDone
-
-	bpInit:
-		;CALL InitBoard
-		INVOKE ExitThread,	NULL
-
-	bpCont:
-		MOV eax, (MOVESTRUCT PTR [esi]).coord
-		CALL getSqrContent
-		MOV (MOVESTRUCT PTR [esi]).piece, al
-		JMP bpDone
-
-	bpColor:
-		MOV eax, (MOVESTRUCT PTR [esi]).coord
-		CALL getSqrColor
-		MOV (MOVESTRUCT PTR [esi]).sqrColor, al
-		JMP bpDone
-
-	bpMove:
-		MOVZX eax, prevHL.piece
-		CALL isWhitePiece
-		CMP al, isWhiteMove
-		JNZ bpDone
-
-		CALL isValidMove
-		CMP al, FALSE		; Exit if not valid move
-		JZ bpDone
-
-		; Move prevHL.piece into curHL.piece
-		MOVZX eax, prevHL.piece
-		MOV curHL.piece, al
-		MOV prevHL.piece, NULL
-
-		; Update window
-		INVOKE SendMessageA,	hWndMain,\			; hWnd
-								WM_SQR,\			; uMsg
-								ADDR prevHL,\		; wParam
-								NULL				; lParam
-		
-		; Next player's move
-		XOR isWhiteMove, TRUE
-		MOV eax, MP_CHECK
-		CALL MoveProc
-		JMP bpDone
-
-	bpEnPassant:
-		; MoveProc sets square piece to NULL
-		PUSH NULL
-		MOV eax, (MOVESTRUCT PTR [esi]).coord
-		CALL SetSqrContent
-		INVOKE SendMessageA,	hWndMain,\
-								WM_SQR,\
-								esi,\
-								NULL
-		JMP bpDone
-
-	bpCastle:
-		; MoveProc calls once for rook, king is handled in return to case BP_MOVE
-		PUSH NULL
-		MOV eax, prevHL.coord
-		CALL SetSqrContent
-
-		MOVZX eax, curHL.piece
-		PUSH eax
-		MOV eax, curHL.coord
-		CALL SetSqrContent
-		INVOKE SendMessageA,	hWndMain,\
-								WM_SQR,\
-								ADDR prevHL,\
-								NULL
-		INVOKE SendMessageA,	hWndMain,\
-								WM_SQR,\
-								ADDR curHL,\
-								NULL
-		JMP bpDone
-
-	bpCheck:
-		INVOKE SendMessageA,	hWndMain,\
-								WM_SQR,\
-								esi,\
-								NULL
-		JMP bpDone
-	
-	; Tests if king is still in check in new position
-	bpTestCheck:
-		PUSH NULL
-		MOV eax, prevHL.coord
-		CALL SetSqrContent
-
-		MOVZX eax, prevHL.piece
-		PUSH eax
-		MOV eax, curHL.coord
-		CALL SetSqrContent
-
-		MOV eax, MP_TESTCHECK
-		CALL MoveProc
-		TEST al, TRUE			; If not check, then keep current position in board
-		JZ bpDone
-
-		PUSH eax
-		MOVZX eax, curHL.piece
-		PUSH eax
-		MOV eax, curHL.coord
-		CALL SetSqrContent
-
-		MOVZX eax, prevHL.piece
-		PUSH eax
-		MOV eax, prevHL.coord
-		CALL SetSqrContent
-		POP eax
-		JMP bpDone
-
-	bpTestMate:
-		MOVZX eax, curHL.piece
-		CALL isWhitePiece			; Get placeholder piece for king
-		CMP al, TRUE				;
-		JZ whitePiece				;
-		CMP eax, 'n'				;
-		JNZ useWPawn				;
-		MOV eax, 'P'				;
-		JMP startSwap				;
-		useWPawn:					;
-		MOV eax, 'N'				;
-		JMP startSwap				;
-		whitePiece:					;
-			CMP eax, 'N'			;
-			JNZ useBPawn			;
-			MOV eax, 'p'			;
-			JMP startSwap			;
-			useBPawn:				;
-			MOV eax, 'n'			;
-
-		startSwap:
-		PUSH eax									;
-		MOV eax, (MOVESTRUCT PTR [esi]).coord		;
-		CALL SetSqrContent							;
-
-		MOV eax, MP_TESTMATE
-		CALL MoveProc
-		TEST al, TRUE			; If checkmate, paint checkmate
-		JNZ checkmate
-		JMP continueGame
-
-		checkmate:
-		MOV (MOVESTRUCT PTR [esi]).uMsg, WM_SQR
-		MOV (MOVESTRUCT PTR [esi]).sqrColor, CHECKMATEHL
-		INVOKE SendMessageA,	hWndMain,
-								WM_SQR,
-								esi,
-								NULL
-		MOV eax, -1
-		JMP bpDone
-
-		continueGame:
-		; Piece was pushed before MoveProc Call
-		MOVZX eax, (MOVESTRUCT PTR [esi]).piece		; Restore king square
-		PUSH eax									;
-		MOv eax, (MOVESTRUCT PTR [esi]).coord		;
-		CALL SetSqrContent							;
-		JMP bpDone
-		
-	bpDone:
-	POP ebp
-	RET 4
-OldBoardProc ENDP
-
 CheckStatus PROC
 	MOV al, isCheck
 	RET
@@ -251,34 +62,44 @@ CheckStatus ENDP
 
 ; @ Desc:		Determines if king specified by isWhiteMove is in check
 GetCheck PROC
-; @ Params:		DWORD:	eax		-	ptr to a BOARDMSG
-; @ Return:		BYTE:	al		-	true if king is in check
-	LOCAL bMsgCheck:BOARDMSG, ptrBMsgCheck:DWORD
-	copyLocal SIZEOF BOARDMSG, eax, bMsgCheck
-	MOV ptrBMsgCheck, eax
+; @ Params:		PTR:	[ebp + 8]	-	ptr to a BOARDMSG
+; @ Return:		BYTE:	al			-	true if king is in check
+	LOCAL bMsg:BOARDMSG, ptrBMsg:DWORD
+	PUSH ebp
+	MOV ebp, esp
 
-	MOV bMsgCheck.uMsg, CP_CHECKSTATUS
+	copyStruct BOARDMSG, [eax], bMsgCheck
+	MOV ptrBMsg, eax
+
+	MOV bMsg.uMsg, CP_CHECKSTATUS
 	MOVZX eax, bMsgCheck.curCoord
 	PUSH OFFSET board
 	CALL GetSqrContent
-	MOV bMsgCheck.curPc, al
+	MOV bMsg.curPc, al
 	MOVZX eax, bMsgCheck.prevCoord
 	PUSH OFFSET board
 	CALL GetSqrContent
-	MOV bMsgCheck.prevPc, al
+	MOV bMsg.prevPc, al
 	MOV al, isWhiteMove
-	MOV bMsgCheck.mv, al			; Pass whether it is white move or black move
-	copyStruct SIZEOF BOARDMSG, ptrBMsgCheck, OFFSET boardPass
+	MOV bMsg.mv, al			; Pass whether it is white move or black move
+	copyStruct BOARDMSG, bMsg, boardPass
 	MOV al, ADAPT_BOARDMSG
 	CALL CheckAdapter				; Get check status
 	MOV isCheck, al
 
+	POP ebp
 	RET
 GetCheck ENDP
 
+; @ Desc:		Determines if the current position is checkmate
 GetCheckmate PROC
+; @ Params:		PTR:	[ebp + 8]	-	ptr to a BOARDMSG
+; @ Return:		BYTE:	al			-	true if it is checkmate
 	LOCAL bMsg:BOARDMSG, ptrBMsg:DWORD, kTest:BOARDMSG, kPos:BOARDCOORD
-	copyLocal SIZEOF BOARDMSG, eax, bMsg
+	PUSH ebp
+	MOV ebp, esp
+
+	copyStruct BOARDMSG, [eax], bMsg
 	MOV ptrBMsg, eax
 	PUSHM < edx, ecx, ebx >
 
@@ -287,7 +108,7 @@ GetCheckmate PROC
 	MOV kTest.curPc, al
 	MOV kTest.uMsg, CP_KINGPOS
 	LEA eax, kTest
-	copyStruct SIZEOF BOARDMSG, eax, OFFSET boardPass
+	copyStruct BOARDMSG, [eax], boardPass
 	MOV al, ADAPT_BOARDMSG
 	CALL CheckAdapter
 	MOV kPos, ax
@@ -318,7 +139,7 @@ GetCheckmate PROC
 		CMP ah, NULL
 		JNZ startKMoveLoop
 		LEA eax, kTest
-		copyStruct SIZEOF BOARDMSG, eax, OFFSET boardPass
+		copyStruct BOARDMSG, [eax], boardPass
 		MOV al, ADAPT_BOARDMSG
 		CALL CheckAdapter
 		TEST al, TRUE
@@ -421,7 +242,7 @@ GetCheckmate PROC
 				POP edx
 				MOV kTest.curCoord, dx
 				LEA eax, kTest
-				copyStruct SIZEOF BOARDMSG, eax, OFFSET boardPass
+				copyStruct BOARDMSG, [eax], boardPass
 				MOV al, ADAPT_BOARDMSG
 				CALL CheckAdapter
 				TEST al, TRUE
@@ -445,7 +266,7 @@ GetCheckmate PROC
 		MOV ax, bMsg.curCoord
 		MOV kTest.curCoord, ax
 		LEA eax, kTest
-		copyStruct SIZEOF BOARDMSG, eax, OFFSET boardPass
+		copyStruct BOARDMSG, [eax], boardPass
 		MOV al, ADAPT_BOARDMSG
 		CALL CheckAdapter
 		TEST al, TRUE
@@ -465,7 +286,7 @@ GetCheckmate PROC
 		MOV kTest.curPc, al
 		MOV kTest.mv, MV_CHECKMATE
 		LEA eax, kTest
-		copyStruct SIZEOF BOARDMSG, eax, OFFSET boardPass
+		copyStruct BOARDMSG, [eax], boardPass
 		MOV al, ADAPT_BOARDMSG
 		CALL WndAdapter
 		MOV al, TRUE
@@ -476,15 +297,19 @@ GetCheckmate PROC
 	POP eax					; deallocate pMoves from stack
 	deallocMoves al, ah		;
 	MOV eax, ebx			; Restore result
-	POPM < ebx, ecx, edx >
+	POPM < ebx, ecx, edx, ebp >
 	RET
 GetCheckmate ENDP
 
 ; @ Desc:		Checks if a move is valid through MoveProc
 GetMove PROC
-; @ Params:		DWORD:	eax		-	ptr to a BOARDMSG
-; @ Return:		BYTE:	al		-	true if move is valid, else false
-	PUSH esi
+; @ Params:		PTR:	[ebp + 8]	-	ptr to a BOARDMSG
+; @ Return:		BYTE:	al			-	true if move is valid, else false
+	LOCAL bMsg:BOARDMSG, ptrBMsg:DWORD
+	PUSH ebp 
+	MOV ebp, esp
+	MOV eax, [ebp + 8]
+	copyStruct BOARDMSG, eax, bMsg
 	MOV esi, eax
 	getMv TEXTEQU <(BOARDMSG PTR [esi])>
 
@@ -500,7 +325,7 @@ GetMove PROC
 	MOV al, isWhiteMove
 	MOV getMv.mv, al			; Pass whether it is white move or black move
 
-	copyStruct SIZEOF BOARDMSG, esi, OFFSET boardPass
+	copyStruct BOARDMSG, [esi], boardPass
 	MOV al, ADAPT_BOARDMSG
 	CALL MoveAdapter			; Get move validity
 
@@ -625,7 +450,7 @@ SetMove PROC
 ; @ Params:		DWORD:	eax		-	ptr to a BOARDMSG
 ; @ Return:		VOID
 	LOCAL setMv:BOARDMSG, ptrSetMv:DWORD
-	copyLocal SIZEOF BOARDMSG, eax, setMv
+	copyStruct BOARDMSG, [eax], setMv
 	MOV ptrSetMv, eax
 
 	updateBoard setMv.curCoord, setMv.prevPc, OFFSET board
@@ -665,7 +490,7 @@ SetTrackedMove PROC
 	JMP done
 
 	setFwd2:
-		copyStruct SIZEOF BOARDMSG, esi, OFFSET lastFwd2
+		copyStruct BOARDMSG, [esi], lastFwd2
 		MOV lastFwd2.uMsg, TRUE
 		MOV al, lastFwd2.prevPc		; Set update curPiece to match board
 		MOV lastFwd2.curPc, al		;
@@ -733,7 +558,7 @@ TrackedMoveHandler PROC
 ; @ Params:		DWORD:	eax		-	ptr to a BOARDMSG with passed info
 ; @ Return:		BYTE:	al		-	tracked move code
 	LOCAL getTrackedCode:BOARDMSG, ptrGetTrackedCode:DWORD
-	copyLocal SIZEOF BOARDMSG, eax, getTrackedCode
+	copyStruct BOARDMSG, [eax], getTrackedCode
 	MOV ptrGetTrackedCode, eax
 
 	MOV al, getTrackedCode.prevPc
@@ -744,7 +569,7 @@ TrackedMoveHandler PROC
 	JZ kMove
 
 	fwd2:
-		copyStruct SIZEOF BOARDMSG, OFFSET lastFwd2, OFFSET boardPass
+		copyStruct BOARDMSG, lastFwd2, boardPass
 		MOV al, TM_FWD2
 		JMP done
 
@@ -772,7 +597,7 @@ UpdateTrackedMove PROC
 	
 	TEST isCheck, TRUE
 	JZ next
-	copyStruct SIZEOF BOARDMSG, esi, OFFSET boardPass
+	copyStruct BOARDMSG, [esi], boardPass
 	MOV boardPass.uMsg, CP_KINGPOS
 	MOV al, WKING
 	getSameColorPiece (BOARDMSG PTR [esi]).prevPc, al
@@ -780,7 +605,7 @@ UpdateTrackedMove PROC
 	MOV al, ADAPT_BOARDMSG
 	CALL CheckAdapter
 	PUSH eax
-	copyStruct SIZEOF BOARDMSG, esi, OFFSET boardPass
+	copyStruct BOARDMSG, [esi], boardPass
 	POP eax
 	MOV boardPass.uMsg, WM_PAINTSQR
 	MOV boardPass.curCoord, ax
@@ -802,7 +627,7 @@ UpdateTrackedMove PROC
 		blackKing:
 			MOV bCastle.hasMovedKing, TRUE
 		sendToCheckProc:
-		copyStruct SIZEOF BOARDMSG, esi, OFFSET boardPass
+		copyStruct BOARDMSG, [esi], boardPass
 		MOV boardPass.uMsg, CP_TRACKEDMOVE
 		MOV al, (BOARDMSG PTR [esi]).prevPc
 		MOV boardPass.curPc, al

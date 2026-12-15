@@ -176,7 +176,6 @@
     <None Include="Macros.inc">
       <FileType>Document</FileType>
     </None>
-    <MASM Include="Moves.asm" />
     <MASM Include="WndAdapter.asm" />
     <MASM Include="WndUtil.asm" />
   </ItemGroup>

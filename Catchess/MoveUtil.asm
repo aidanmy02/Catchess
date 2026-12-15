@@ -40,7 +40,7 @@ MoveCheck PROC
 ; @ Params:		DWORD:	eax		-	ptr to a MOVEMSG struct
 ; @ Return:		BYTE:	al		-	TRUE if move is valid, else FALSE
 	LOCAL mvCheck:MOVEMSG, ptrMvCheck:DWORD
-	copyLocal SIZEOF MOVEMSG, eax, mvCheck
+	copyStruct MOVEMSG, [eax], mvCheck
 	MOV ptrMvCheck, eax
 	PUSH ebx
 
@@ -63,7 +63,7 @@ MoveCheck PROC
 	JMP done
 
 	bishopMv:
-		MOV eax, ptrMvCheck
+		PUSH ptrMMsg
 		CALL BishopMove
 		JMP check
 
@@ -75,9 +75,7 @@ MoveCheck PROC
 		MOV mvCheck.uMsg, BP_KINGCHECKED
 		MOV al, mvCheck.prevPc
 		MOV mvCheck.curPc, al
-		copyStruct SIZEOF MOVEMSG, ptrMvCheck, OFFSET movePass
-		MOV al, ADAPT_MOVEMSG
-		CALL BoardAdapter
+		adapt mvCheck, ADAPT_MOVEMSG, BoardAdapter
 		XOR al, TRUE		; If check, then not valid and if not check, then valid
 		JMP done
 
@@ -104,24 +102,19 @@ MoveCheck PROC
 	check:
 		TEST al, TRUE	; If not valid move, done
 		JZ done			;
-		copyStruct SIZEOF MOVEMSG, ptrMvCheck, OFFSET movePass
-		MOV movePass.uMsg, BP_CHECKSTATUS
-		MOV al, ADAPT_MOVEMSG
-		CALL BoardAdapter
+		MOV mvMsg.uMsg, BP_CHECKSTATUS
+		adapt mvMsg, ADAPT_MOVEMSG, BoardAdapter
 		TEST al, TRUE
-		JZ checkDiscovery 
-			copyStruct SIZEOF MOVEMSG, ptrMvCheck, OFFSET movePass
-			MOV movePass.uMsg, BP_TESTCHECK
-			MOV al, ADAPT_MOVEMSG
-			CALL BoardAdapter
+		JZ checkDiscovery
+			MOV mvCheck.uMsg, BP_TESTCHECK
+			adapt mvCheck, ADAPT_MOVEMSG, BoardAdapter
 			XOR al, TRUE
 			TEST al, TRUE
 			JZ done
 			JMP tracked
 		checkDiscovery:
-		MOV movePass.uMsg, BP_DISCOVERY
-		MOV al, ADAPT_MOVEMSG
-		CALL BoardAdapter
+		MOV mvCheck.uMsg, BP_DISCOVERY
+		adapt mvCheck, ADAPT_MOVEMSG, BoardAdapter
 		XOR al, TRUE	; If is check, not valid and if not check, is valid
 		TEST al, TRUE
 		JZ done

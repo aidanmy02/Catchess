@@ -29,7 +29,7 @@ PawnMove PROC
 ; @ Return:		BYTE:	al		-	true if valid move, else false
 ;				BYTE:	ah		-	true if forward 2 move and valid move, else false
 	LOCAL pawnMv:MOVEMSG, ptrPawnMv:DWORD, pMvDiff:BOARDCOORD
-	copyLocal SIZEOF MOVEMSG, eax, pawnMv
+	copyStruct MOVEMSG, [eax], pawnMv
 	MOV ptrPawnMv, eax
 
 	mathAbsDiff pawnMv.curCoord.x, pawnMv.prevCoord.x
@@ -94,7 +94,7 @@ PawnMove PROC
 		CALL MoveProc									;
 		allocLocalStruct MOVEMSG						; Create local MOVEMSG for fwd2 tracked info
 		MOV esi, eax
-		copyStruct SIZEOF MOVEMSG, OFFSET moveRet, esi	; Copy fwd2 tracked info into local variable
+		copyStruct MOVEMSG, moveRet, [eax]	; Copy fwd2 tracked info into local variable
 		
 		CMP (MOVEMSG PTR [esi]).uMsg, FALSE				; If last was not fwd2, invalid
 		JZ enPassantInvalid								;
@@ -140,7 +140,7 @@ PawnCheck PROC
 ; @ Params:		PTR:	eax		-	ptr to a CHECKMSG
 ; @ Return:		BYTE:	al		-	check code
 	LOCAL cMsg:CHECKMSG, ptrCMsg:DWORD, kPc:BYTE
-	copyLocal SIZEOF CHECKMSG, eax, cMsg
+	copyStruct CHECKMSG, [eax], cMsg
 	MOV ptrCMsg, eax
 
 	MOV kPc, WKING					; Get the opposite color king

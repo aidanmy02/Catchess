@@ -21,7 +21,7 @@ getOpColorKingCoord MACRO piece, ptrCMsg
 	MOV al, piece
 	POP esi
 
-	copyStruct SIZEOF CHECKMSG, esi, OFFSET checkPass
+	copyStruct CHECKMSG, [esi], checkPass
 	MOV checkPass.uMsg, CP_KINGPOS
 	MOV ah, WKING
 	getOpColorPiece al, ah
