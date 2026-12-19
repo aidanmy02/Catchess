@@ -121,7 +121,7 @@ byteExchange MACRO val1:REQ, val2:REQ
 ENDM
 
 ; @ Desc:		Moves stack parameters of a procedure into registers/mem locations
-getParams MACRO paramPtr:REQ, rms:REQ
+getParams MACRO paramPtr:REQ, labels:REQ
 ; @ Args:		PTR:			paramPtr	-	ptr to stack according to STDCALL calling convention
 ;												([paramPtr + 8] points to first param)
 ;												Cannot be ebp due conflicts with macro args
@@ -132,12 +132,48 @@ getParams MACRO paramPtr:REQ, rms:REQ
 	PUSH paramPtr
 	ADD paramPtr, TYPE DWORD * 2	; Start at [paramPtr + 8]
 
-	FOR rm in <rms>
-		MOV rm, [paramPtr]			; Move param into reg/mem
+	FOR lbl in <labels>
+		
 		ADD paramPtr, TYPE paramPtr	; Increment ptr
 	ENDM
 
 	POP paramPtr
+ENDM
+
+; @ Desc:		Allocates a single local variable
+LOCALDEF MACRO lbl:REQ, type:REQ, stackPtr:REQ
+; @ Args:		LABEL:		labels		-	label for local variable
+;				TYPE:		types		-	type of local variable
+;				PTR:		stackPtr	-	register pointing to stack space
+; @ Return:		Size of allocated space
+	lbl TEXTEQU (type PTR [stackPtr])	; Allocate local variable
+	EXITM SIZEOF type
+ENDM
+
+; @ Desc:		Allocates local variables on stack according to STDCALL calling convention
+LOCALM MACRO vars:REQ, stackPtr
+; @ Args:		LIST:TEXT_LIT		vars		-	test literal with a label and type, e.g. < varName, DWORD >
+;				PTR:				stackPtr	-	register pointing to stack space
+;				BYTE|WORD|DWORD:	size		-	reg/mem to return local stack space size in
+; @ Result:		Local variables are allocated on the stack
+; @ Comments:	[stackPtr - 4] is always the total size on stack; parameters start after
+;				If stackPtr is not provided, the method assumes STDCALL convention and uses ebp
+;				If size is not provided, no size is returned in the register
+	LOCAL stackReg, size
+
+	IFNB <stackPtr>					; Set register used as stack base ptr
+		stackReg EQU <stackPtr>		;
+	ELSE							;
+		stackReg EQU <ebp>			;
+	ENDIF							;
+
+	SUB esp, 4
+	size EQU DWORD PTR [stackReg - 4]
+	FOR var, <vars>
+		curSize = LOCALDEF var, stackReg
+		ADD size, curSize
+	ENDM
+	POP ebx
 ENDM
 
 ; @ Desc:		produces absolute value of a value

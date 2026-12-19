@@ -27,11 +27,15 @@ EXTERN moveRet:MOVEMSG
 BishopMove PROC
 ; @ Params:		PTR:	[ebp + 8]	-	ptr to a MOVEMSG
 ; @ Return:		BYTE:	al			-	true if valid move, else false
-	LOCAL mMsg:MOVEMSG, ptrMMsg:DWORD, diff:BOARDCOORD
-	
 	PUSH ebp
 	MOV ebp, esp
-	MOV eax, [ebp + 8]		; Get ptr to MOVEMSG param
+	mMsg EQU (MOVEMSG PTR [ebp + 8]			; Get ptr to MOVEMSG param
+	ptrMMsg EQU DWORD PTR [ebp + 8]
+
+	SUB esp, SIZEOF BOARDCOORD + TYPE DWORD	; Create local board coord
+	dealloc EQU DWORD PTR [ebp - 4]			;
+	MOV dealloc
+	diff EQU (BOARDCOORD PTR [ebp - 6])		; 
 
 	copyStruct MOVEMSG, [eax], mMsg
 	PUSHM < edx, ecx, ebx >
@@ -89,7 +93,10 @@ BishopCheck PROC
 	
 	PUSH ebp
 	MOV ebp, esp
-	MOV eax, [ebp + 8]		; Get ptr to CHECKMSG param
+	cMsg EQU (CHECKMSG PTR [ebp + 8]	; Get ptr to CHECKMSG param
+	ptrCMsg EQU DWORD PTR [ebp + 8]
+
+	SUB esp, 6
 
 	copyStruct CHECKMSG, [eax], cMsg
 
